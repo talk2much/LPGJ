@@ -5,7 +5,11 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./src/styles.css",
+    "./styles/expert.css": "./src/styles/expert.css",
+    "./styles/merchant.css": "./src/styles/merchant.css",
+    "./styles/platform.css": "./src/styles/platform.css",
+    "./styles/ui-guidelines.css": "./src/styles/ui-guidelines.css"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",

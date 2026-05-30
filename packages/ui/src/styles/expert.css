@@ -1,0 +1,41 @@
+@import './base.css';
+
+:root {
+  --background: #111113;
+  --foreground: #f4f4f5;
+  --card: #202024;
+  --card-foreground: #f4f4f5;
+  --popover: #202024;
+  --popover-foreground: #f4f4f5;
+  --primary: #f4f4f5;
+  --primary-foreground: #111113;
+  --secondary: #18181b;
+  --secondary-foreground: #f4f4f5;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #2f2718;
+  --accent-foreground: #f4f4f5;
+  --border: #3f3f46;
+  --input: #3f3f46;
+  --ring: #b45309;
+}
+
+.dark {
+  --background: #111113;
+  --foreground: #f4f4f5;
+  --card: #202024;
+  --card-foreground: #f4f4f5;
+  --popover: #202024;
+  --popover-foreground: #f4f4f5;
+  --primary: #f4f4f5;
+  --primary-foreground: #111113;
+  --secondary: #18181b;
+  --secondary-foreground: #f4f4f5;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #2f2718;
+  --accent-foreground: #f4f4f5;
+  --border: #3f3f46;
+  --input: #3f3f46;
+  --ring: #b45309;
+}

@@ -1,0 +1,43 @@
+@import './base.css';
+
+@source "../../../../apps/merchant-desktop/src/**/*.{ts,tsx}";
+
+:root {
+  --background: #f7f7f4;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #18181b;
+  --primary-foreground: #ffffff;
+  --secondary: #efefea;
+  --secondary-foreground: #18181b;
+  --muted: #efefea;
+  --muted-foreground: #71717a;
+  --accent: #e9e4d8;
+  --accent-foreground: #18181b;
+  --border: #d8d6cf;
+  --input: #d8d6cf;
+  --ring: #a16207;
+}
+
+.dark {
+  --background: #18181b;
+  --foreground: #f4f4f5;
+  --card: #202024;
+  --card-foreground: #f4f4f5;
+  --popover: #202024;
+  --popover-foreground: #f4f4f5;
+  --primary: #f4f4f5;
+  --primary-foreground: #18181b;
+  --secondary: #27272a;
+  --secondary-foreground: #f4f4f5;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --accent: #3a3020;
+  --accent-foreground: #f4f4f5;
+  --border: #3f3f46;
+  --input: #3f3f46;
+  --ring: #d6a34a;
+}
