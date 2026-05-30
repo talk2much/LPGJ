@@ -1,6 +1,13 @@
 import { type CSSProperties, type ReactNode } from 'react'
 
 import {
+  defaultColorTokens,
+  radiusTokens,
+  spacingTokens,
+  themeColorTokens,
+  typographyTokens,
+} from '@lpgj/tokens'
+import {
   Badge,
   Button,
   Card,
@@ -38,8 +45,21 @@ import {
 } from 'lucide-react'
 
 import { type DesignScheme, type EndpointVariant, endpointLabels } from './design-schemes'
-import { endpointDescriptions, photoSeeds } from './guidelines-data'
+import { endpointDescriptions } from './guidelines-data'
 import { StatusBadge } from './status-display'
+
+const photoPrompts = [
+  'high-end destination wedding portrait by erhai lake, soft natural light, elegant styling, realistic photography, premium travel photography campaign',
+  'romantic couple in ancient town alley, editorial travel portrait, warm sunlight, cinematic realism, premium destination photography',
+  'seaside vow portrait with wind movement, refined color grading, realistic skin tones, luxury travel photography style',
+  'mountain meadow bridal portrait, soft sunset, layered depth, realistic destination wedding photo, premium editorial style',
+  'window light indoor portrait, soft highlights, clean composition, premium travel portrait photography, realistic details',
+  'lakeside flowing dress portrait, calm water reflection, golden hour, realistic destination editorial photo',
+]
+
+function createImageUrl(prompt: string, imageSize: string) {
+  return `https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=${encodeURIComponent(prompt)}&image_size=${imageSize}`
+}
 
 export function EndpointPreview({
   endpoint,
@@ -97,8 +117,222 @@ function PreviewFrame({
           <ArrowRight className="size-4" />
         </Button>
       </div>
-      <div className="border-t border-border bg-background p-4 md:p-5">{children}</div>
+      <div className="space-y-4 border-t border-border bg-background p-4 md:p-5">
+        <TokenShowcase endpoint={endpoint} />
+        {children}
+      </div>
     </article>
+  )
+}
+
+function TokenShowcase({ endpoint }: { endpoint: EndpointVariant }) {
+  const desktopEndpoint =
+    endpoint === 'merchant' || endpoint === 'platform' || endpoint === 'expert'
+  const colorItems = desktopEndpoint ? themeColorTokens[endpoint] : defaultColorTokens
+  const semanticColorPriority = [
+    'brand-primary',
+    'brand-primary-soft',
+    'state-processing',
+    'state-success',
+    'state-warning',
+    'state-risk',
+    'photo-raw',
+    'photo-standard',
+    'photo-master',
+    'surface-canvas',
+    'surface-panel',
+    'text-primary',
+  ]
+  const semanticColors = colorItems
+    .filter((item) => /^(brand-|state-|photo-|surface-|text-)/.test(item.name))
+    .sort((left, right) => {
+      const leftIndex = semanticColorPriority.indexOf(left.name)
+      const rightIndex = semanticColorPriority.indexOf(right.name)
+      const normalizedLeft = leftIndex === -1 ? semanticColorPriority.length : leftIndex
+      const normalizedRight = rightIndex === -1 ? semanticColorPriority.length : rightIndex
+      return normalizedLeft - normalizedRight || left.name.localeCompare(right.name)
+    })
+
+  return (
+    <section className="grid gap-4">
+      <div className="rounded-lg border border-dashed border-border bg-card/60 p-4 md:p-5">
+        <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-sm font-semibold">Token Showroom</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              用真实组件组合展示当前端的状态色、字阶、间距和圆角，而不是只看 token 名称。
+            </p>
+          </div>
+          <Badge variant="outline">{endpointLabels[endpoint]} 范例</Badge>
+        </div>
+      </div>
+
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.8fr)]">
+        <Card className="shadow-none">
+          <CardHeader className="p-4 pb-0">
+            <CardTitle>状态与语义颜色</CardTitle>
+            <CardDescription>同一块里同时看到 badge 的状态语义和底层 token 颜色。</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4 p-4">
+            <div className="flex flex-wrap gap-2">
+              {['处理中', '已完成', '待审核', '高风险', '草稿', '返修 x1'].map((label) => (
+                <StatusBadge key={label} label={label} />
+              ))}
+            </div>
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {semanticColors.slice(0, 12).map((item) => (
+                <div className="rounded-lg border border-border bg-background p-3" key={item.name}>
+                  <div className="flex items-center gap-3">
+                    <span
+                      className="size-9 rounded-md border border-border"
+                      style={{ backgroundColor: item.hex }}
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium">{item.name}</p>
+                      <p className="font-mono text-xs text-muted-foreground">{item.hex}</p>
+                    </div>
+                  </div>
+                  <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.usage}</p>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="shadow-none">
+          <CardHeader className="p-4 pb-0">
+            <CardTitle>字阶与字体</CardTitle>
+            <CardDescription>把标题、正文、说明和数字信息放进同一阅读层级中查看。</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3 p-4">
+            {typographyTokens.map((token) => (
+              <div className="rounded-lg border border-border bg-background p-3" key={token.token}>
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-medium">{token.name}</p>
+                    <p className="font-mono text-xs text-muted-foreground">{token.token}</p>
+                  </div>
+                  <p className="font-mono text-xs text-muted-foreground">
+                    {token.fontSize}/{token.lineHeight}px
+                  </p>
+                </div>
+                <p
+                  className="mt-3"
+                  style={{
+                    fontFamily: token.fontFamily,
+                    fontSize: `${token.fontSize}px`,
+                    lineHeight: `${token.lineHeight}px`,
+                    fontWeight: token.fontWeight,
+                  }}
+                >
+                  旅拍管家正在把照片资产、状态判断和经营动作组织成更清晰的界面语言。
+                </p>
+              </div>
+            ))}
+            <div className="grid gap-3 md:grid-cols-2">
+              <div className="rounded-lg border border-border bg-background p-3">
+                <p className="text-xs text-muted-foreground">Sans</p>
+                <p className="mt-2 text-sm">用于页面标题、正文、标签与业务说明。</p>
+              </div>
+              <div className="rounded-lg border border-border bg-background p-3">
+                <p className="text-xs text-muted-foreground">Mono</p>
+                <p className="mt-2 font-mono text-sm">LP20260531-0184 / ROI 2.84x / ¥19,360</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+        <Card className="shadow-none">
+          <CardHeader className="p-4 pb-0">
+            <CardTitle>间距节奏</CardTitle>
+            <CardDescription>
+              用组件密度、区块内边距和按钮组间距展示 spacing token 的用法。
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3 p-4">
+            {spacingTokens
+              .filter((item) =>
+                ['space-1', 'space-2', 'space-3', 'space-4', 'space-6', 'space-8'].includes(
+                  item.token,
+                ),
+              )
+              .map((item) => (
+                <div className="rounded-lg border border-border bg-background p-3" key={item.token}>
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-sm font-medium">{item.token}</p>
+                      <p className="text-xs text-muted-foreground">推荐用于模块留白与元素间距</p>
+                    </div>
+                    <p className="font-mono text-xs text-muted-foreground">{item.value}px</p>
+                  </div>
+                  <div
+                    className="mt-3 rounded-lg border border-border bg-card"
+                    style={{ padding: `${item.value}px` }}
+                  >
+                    <div className="flex flex-wrap items-center" style={{ gap: `${item.value}px` }}>
+                      <Badge variant="secondary">照片资产</Badge>
+                      <Badge variant="outline">订单推进</Badge>
+                      <Button size="sm" variant="outline">
+                        筛选
+                      </Button>
+                      <Button size="sm">继续处理</Button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+          </CardContent>
+        </Card>
+
+        <Card className="shadow-none">
+          <CardHeader className="p-4 pb-0">
+            <CardTitle>圆角层级</CardTitle>
+            <CardDescription>
+              不同圆角档位对应不同的组件气质，从结构件到沉浸式容器逐级展开。
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-3 p-4 sm:grid-cols-2">
+            {radiusTokens
+              .filter((item) =>
+                [
+                  'radius-none',
+                  'radius-xs',
+                  'radius-sm',
+                  'radius-md',
+                  'radius-lg',
+                  'radius-xl',
+                  'radius-2xl',
+                  'radius-full',
+                ].includes(item.token),
+              )
+              .map((item) => (
+                <div className="rounded-lg border border-border bg-background p-3" key={item.token}>
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-sm font-medium">{item.token}</p>
+                    <p className="font-mono text-xs text-muted-foreground">
+                      {item.value === 9999 ? 'full' : `${item.value}px`}
+                    </p>
+                  </div>
+                  <div className="mt-3 flex items-center gap-3">
+                    <div
+                      className="h-14 flex-1 border border-border bg-card"
+                      style={{ borderRadius: item.value === 9999 ? '9999px' : `${item.value}px` }}
+                    />
+                    <Badge
+                      className="border-border bg-background text-foreground"
+                      style={{ borderRadius: item.value === 9999 ? '9999px' : `${item.value}px` }}
+                      variant="outline"
+                    >
+                      {item.name}
+                    </Badge>
+                  </div>
+                </div>
+              ))}
+          </CardContent>
+        </Card>
+      </div>
+    </section>
   )
 }
 
@@ -206,8 +440,8 @@ function CustomerPreview() {
             <StatusBadge label="待确认 18/15" />
           </div>
           <div className="grid grid-cols-2 gap-2 px-3 pb-24">
-            {photoSeeds.map((seed, index) => (
-              <PhotoTile index={index} key={seed} seed={seed} />
+            {photoPrompts.map((prompt, index) => (
+              <PhotoTile index={index} key={prompt} prompt={prompt} />
             ))}
           </div>
           <div className="sticky bottom-0 border-t border-border bg-background/95 p-3 backdrop-blur">
@@ -294,7 +528,10 @@ function ExpertPreview() {
               <img
                 alt="专家工作台照片预览"
                 className="h-full w-full object-cover"
-                src="https://picsum.photos/seed/lpgj-expert-canvas/1100/825"
+                src={createImageUrl(
+                  'destination wedding portrait on a seaside cliff, refined retouch-ready image, balanced sky details, realistic editorial photography, premium travel photo',
+                  'landscape_4_3',
+                )}
               />
               <Badge className="absolute left-4 top-4" variant="secondary">
                 当前显示：大师修图版本
@@ -426,12 +663,12 @@ function GrowthPreview() {
               </p>
             </div>
             <div className="grid gap-3">
-              {photoSeeds.slice(0, 3).map((seed, index) => (
-                <Card className="overflow-hidden shadow-none" key={seed}>
+              {photoPrompts.slice(0, 3).map((prompt, index) => (
+                <Card className="overflow-hidden shadow-none" key={prompt}>
                   <img
                     alt={`增长专题照片 ${index + 1}`}
                     className="h-28 w-full object-cover"
-                    src={`https://picsum.photos/seed/${seed}-growth/640/360`}
+                    src={createImageUrl(prompt, 'landscape_16_9')}
                   />
                 </Card>
               ))}
@@ -500,7 +737,7 @@ function AssetRail() {
   )
 }
 
-function PhotoTile({ index, seed }: { index: number; seed: string }) {
+function PhotoTile({ index, prompt }: { index: number; prompt: string }) {
   const selected = index === 0 || index === 2
 
   return (
@@ -508,7 +745,7 @@ function PhotoTile({ index, seed }: { index: number; seed: string }) {
       <img
         alt={`相册照片 ${index + 1}`}
         className="aspect-[3/4] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-        src={`https://picsum.photos/seed/${seed}/360/480`}
+        src={createImageUrl(prompt, 'portrait_4_3')}
       />
       <Badge className="absolute left-2 top-2" variant={index % 3 === 0 ? 'default' : 'secondary'}>
         {index % 3 === 0 ? '大师' : index % 3 === 1 ? '精修' : '原片'}
