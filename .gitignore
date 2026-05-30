@@ -33,6 +33,7 @@ out/
 
 # Taro / miniapp
 .taro/
+.swc/
 miniprogram_dist/
 unpackage/
 project.private.config.json
