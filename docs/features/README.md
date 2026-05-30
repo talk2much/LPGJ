@@ -27,8 +27,8 @@ Feature packet 是面向 AI 实现的垂直功能上下文。它不复制完整 
 
 ## 当前功能包
 
-- [商家后台照片与相册管理](./merchant-photo-management/)：商家后台底片管理、批量上传、相册管理、标准精修选片和生产工单管理。
+- [商家后台照片、相册与经营工作台](./merchant-photo-management/)：商家后台照片、相册、生产与经营分析工作台。
 - [用户选片与交易](./customer-selection-commerce/)：用户小程序选片、加购、支付、下载和返修入口。
 - [修图生产](./retouching-production/)：AI 初修、大师精修、专家工作台和生产流水线。
-- [商家增长与数据](./merchant-growth-analytics/)：商家小程序数据看板、二销数据、经营提醒和 ROI。
+- [商家小程序移动经营助手](./merchant-growth-analytics/)：商家小程序移动经营摘要、进度查看、提醒和状态确认。
 - [平台运营](./platform-operations/)：商家/专家审核、质检、分账、提现、通知和运营配置。
