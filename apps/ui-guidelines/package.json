@@ -4,12 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
+    "dev": "pnpm --filter @lpgj/tokens build && vite",
+    "build": "pnpm --filter @lpgj/tokens build && tsc && vite build",
     "lint": "eslint . --max-warnings 0",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@lpgj/tokens": "workspace:*",
     "@lpgj/ui": "workspace:*",
     "lucide-react": "^1.17.0",
     "react": "^18.2.0",
