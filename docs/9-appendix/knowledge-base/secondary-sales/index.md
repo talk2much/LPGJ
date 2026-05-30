@@ -37,16 +37,16 @@
 
 ## 📈 关键指标
 
-| 指标 | 说明 | 目标值 |
-|:-----|:-----|:-------|
-| **加购转化率** | 加购用户占选片用户的比例 | > 40% |
-| **平均加购金额** | 每位加购用户的平均消费 | > 500 元 |
-| **客单价提升比** | 实际客单价 / 套餐原价 | > 1.25 |
+| 指标             | 说明                     | 目标值   |
+| :--------------- | :----------------------- | :------- |
+| **加购转化率**   | 加购用户占选片用户的比例 | > 40%    |
+| **平均加购金额** | 每位加购用户的平均消费   | > 500 元 |
+| **客单价提升比** | 实际客单价 / 套餐原价    | > 1.25   |
 
 ---
 
 ## 🔗 相关文档
 
-- [选片与用户交互](../1-product-design/1.2-functional-modules/selection-selection/index.md)
-- [售卖与交易体系](../1-product-design/1.2-functional-modules/commerce-sales/index.md)
-- [数据分析](../1-product-design/1.2-functional-modules/data-analytics/index.md)
+- [选片与用户交互](../../../0-product-design/capabilities/functional-modules/selection-selection/index.md)
+- [售卖与交易体系](../../../0-product-design/capabilities/functional-modules/commerce-sales/index.md)
+- [数据分析](../../../0-product-design/capabilities/functional-modules/data-analytics/index.md)
