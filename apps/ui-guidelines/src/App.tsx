@@ -23,6 +23,7 @@ import {
   createPreviewColors,
   createPreviewThemeStyle,
   getPreviewThemeTokens,
+  resolveEndpointPreviewMode,
   useResolvedThemeMode,
 } from './preview-theme'
 import {
@@ -41,6 +42,10 @@ function App() {
   const [contentTab, setContentTab] = useState<'spec' | 'examples'>('spec')
   const [contentSource, setContentSource] = useState<'endpoint' | 'shared-spec'>('endpoint')
   const resolvedMode = useResolvedThemeMode(theme)
+  const endpointPreviewMode = useMemo(
+    () => resolveEndpointPreviewMode(endpoint, resolvedMode),
+    [endpoint, resolvedMode],
+  )
   const activeScheme = useMemo<DesignScheme>(
     () => designSchemes.find((scheme) => scheme.variant === endpoint) ?? defaultScheme,
     [endpoint],
@@ -59,13 +64,13 @@ function App() {
   }, [referencedSpecs])
 
   const previewThemeTokens = useMemo(
-    () => getPreviewThemeTokens(endpoint, resolvedMode),
-    [endpoint, resolvedMode],
+    () => getPreviewThemeTokens(endpoint, endpointPreviewMode),
+    [endpoint, endpointPreviewMode],
   )
   const colors = useMemo(() => createPreviewColors(previewThemeTokens), [previewThemeTokens])
   const previewThemeStyle = useMemo(
-    () => createPreviewThemeStyle(previewThemeTokens.semantic, resolvedMode),
-    [previewThemeTokens, resolvedMode],
+    () => createPreviewThemeStyle(endpoint, previewThemeTokens.semantic, endpointPreviewMode),
+    [endpoint, previewThemeTokens, endpointPreviewMode],
   )
 
   return (

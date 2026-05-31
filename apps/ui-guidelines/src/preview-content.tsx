@@ -11,10 +11,6 @@ import {
   Badge,
   Button,
   Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
   Input,
   Label,
   Table,
@@ -87,7 +83,7 @@ function PreviewFrame({
   scheme,
   themeStyle,
 }: {
-  children: React.ReactNode
+  children: ReactNode
   endpoint: EndpointVariant
   scheme: DesignScheme
   themeStyle: CSSProperties
@@ -117,7 +113,7 @@ function PreviewFrame({
           <ArrowRight className="size-4" />
         </Button>
       </div>
-      <div className="space-y-4 border-t border-border bg-background p-4 md:p-5">
+      <div className="space-y-5 border-t border-border bg-background p-4 md:p-5">
         <TokenShowcase endpoint={endpoint} />
         {children}
       </div>
@@ -155,58 +151,58 @@ function TokenShowcase({ endpoint }: { endpoint: EndpointVariant }) {
 
   return (
     <section className="grid gap-4">
-      <div className="rounded-lg border border-dashed border-border bg-card/60 p-4 md:p-5">
-        <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-sm font-semibold">Token Showroom</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              用真实组件组合展示当前端的状态色、字阶、间距和圆角，而不是只看 token 名称。
-            </p>
-          </div>
-          <Badge variant="outline">{endpointLabels[endpoint]} 范例</Badge>
+      <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="text-sm font-semibold">Token Showroom</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            用真实组件组合展示当前端的状态色、字阶、间距和圆角，而不是再套一层 token 卡片。
+          </p>
         </div>
+        <Badge variant="outline">{endpointLabels[endpoint]} 范例</Badge>
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.8fr)]">
-        <Card className="shadow-none">
-          <CardHeader className="p-4 pb-0">
-            <CardTitle>状态与语义颜色</CardTitle>
-            <CardDescription>同一块里同时看到 badge 的状态语义和底层 token 颜色。</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4 p-4">
-            <div className="flex flex-wrap gap-2">
-              {['处理中', '已完成', '待审核', '高风险', '草稿', '返修 x1'].map((label) => (
-                <StatusBadge key={label} label={label} />
-              ))}
-            </div>
-            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {semanticColors.slice(0, 12).map((item) => (
-                <div className="rounded-lg border border-border bg-background p-3" key={item.name}>
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="size-9 rounded-md border border-border"
-                      style={{ backgroundColor: item.hex }}
-                    />
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium">{item.name}</p>
-                      <p className="font-mono text-xs text-muted-foreground">{item.hex}</p>
-                    </div>
+        <section className="rounded-xl border bg-card p-4 shadow-none md:p-5">
+          <div>
+            <h3 className="text-base font-semibold">状态与语义颜色</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              同一块里同时看到 badge 的状态语义和底层 token 颜色。
+            </p>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {['处理中', '已完成', '待审核', '高风险', '草稿', '返修 x1'].map((label) => (
+              <StatusBadge key={label} label={label} />
+            ))}
+          </div>
+          <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            {semanticColors.slice(0, 12).map((item) => (
+              <div className="rounded-lg bg-muted/35 p-3" key={item.name}>
+                <div className="flex items-center gap-3">
+                  <span
+                    className="size-9 rounded-md border border-border"
+                    style={{ backgroundColor: item.hex }}
+                  />
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium">{item.name}</p>
+                    <p className="font-mono text-xs text-muted-foreground">{item.hex}</p>
                   </div>
-                  <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.usage}</p>
                 </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+                <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.usage}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        <Card className="shadow-none">
-          <CardHeader className="p-4 pb-0">
-            <CardTitle>字阶与字体</CardTitle>
-            <CardDescription>把标题、正文、说明和数字信息放进同一阅读层级中查看。</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3 p-4">
+        <section className="rounded-xl border bg-card p-4 shadow-none md:p-5">
+          <div>
+            <h3 className="text-base font-semibold">字阶与字体</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              把标题、正文、说明和数字信息放进同一阅读层级中查看。
+            </p>
+          </div>
+          <div className="mt-4 space-y-3">
             {typographyTokens.map((token) => (
-              <div className="rounded-lg border border-border bg-background p-3" key={token.token}>
+              <div className="rounded-lg bg-muted/35 p-3" key={token.token}>
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-sm font-medium">{token.name}</p>
@@ -230,28 +226,28 @@ function TokenShowcase({ endpoint }: { endpoint: EndpointVariant }) {
               </div>
             ))}
             <div className="grid gap-3 md:grid-cols-2">
-              <div className="rounded-lg border border-border bg-background p-3">
+              <div className="rounded-lg bg-muted/35 p-3">
                 <p className="text-xs text-muted-foreground">Sans</p>
                 <p className="mt-2 text-sm">用于页面标题、正文、标签与业务说明。</p>
               </div>
-              <div className="rounded-lg border border-border bg-background p-3">
+              <div className="rounded-lg bg-muted/35 p-3">
                 <p className="text-xs text-muted-foreground">Mono</p>
                 <p className="mt-2 font-mono text-sm">LP20260531-0184 / ROI 2.84x / ¥19,360</p>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-        <Card className="shadow-none">
-          <CardHeader className="p-4 pb-0">
-            <CardTitle>间距节奏</CardTitle>
-            <CardDescription>
+        <section className="rounded-xl border bg-card p-4 shadow-none md:p-5">
+          <div>
+            <h3 className="text-base font-semibold">间距节奏</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
               用组件密度、区块内边距和按钮组间距展示 spacing token 的用法。
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3 p-4">
+            </p>
+          </div>
+          <div className="mt-4 space-y-3">
             {spacingTokens
               .filter((item) =>
                 ['space-1', 'space-2', 'space-3', 'space-4', 'space-6', 'space-8'].includes(
@@ -259,7 +255,7 @@ function TokenShowcase({ endpoint }: { endpoint: EndpointVariant }) {
                 ),
               )
               .map((item) => (
-                <div className="rounded-lg border border-border bg-background p-3" key={item.token}>
+                <div className="rounded-lg bg-muted/35 p-3" key={item.token}>
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p className="text-sm font-medium">{item.token}</p>
@@ -268,11 +264,20 @@ function TokenShowcase({ endpoint }: { endpoint: EndpointVariant }) {
                     <p className="font-mono text-xs text-muted-foreground">{item.value}px</p>
                   </div>
                   <div
-                    className="mt-3 rounded-lg border border-border bg-card"
+                    className="mt-3 rounded-lg bg-background px-3 py-3"
                     style={{ padding: `${item.value}px` }}
                   >
                     <div className="flex flex-wrap items-center" style={{ gap: `${item.value}px` }}>
-                      <Badge variant="secondary">照片资产</Badge>
+                      <Badge
+                        style={{
+                          backgroundColor: 'var(--brand-primary-soft)',
+                          borderColor: 'var(--brand-primary-soft)',
+                          color: 'var(--brand-primary)',
+                        }}
+                        variant="outline"
+                      >
+                        照片资产
+                      </Badge>
                       <Badge variant="outline">订单推进</Badge>
                       <Button size="sm" variant="outline">
                         筛选
@@ -282,17 +287,17 @@ function TokenShowcase({ endpoint }: { endpoint: EndpointVariant }) {
                   </div>
                 </div>
               ))}
-          </CardContent>
-        </Card>
+          </div>
+        </section>
 
-        <Card className="shadow-none">
-          <CardHeader className="p-4 pb-0">
-            <CardTitle>圆角层级</CardTitle>
-            <CardDescription>
+        <section className="rounded-xl border bg-card p-4 shadow-none md:p-5">
+          <div>
+            <h3 className="text-base font-semibold">圆角层级</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
               不同圆角档位对应不同的组件气质，从结构件到沉浸式容器逐级展开。
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-3 p-4 sm:grid-cols-2">
+            </p>
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {radiusTokens
               .filter((item) =>
                 [
@@ -307,7 +312,7 @@ function TokenShowcase({ endpoint }: { endpoint: EndpointVariant }) {
                 ].includes(item.token),
               )
               .map((item) => (
-                <div className="rounded-lg border border-border bg-background p-3" key={item.token}>
+                <div className="rounded-lg bg-muted/35 p-3" key={item.token}>
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm font-medium">{item.token}</p>
                     <p className="font-mono text-xs text-muted-foreground">
@@ -316,7 +321,7 @@ function TokenShowcase({ endpoint }: { endpoint: EndpointVariant }) {
                   </div>
                   <div className="mt-3 flex items-center gap-3">
                     <div
-                      className="h-14 flex-1 border border-border bg-card"
+                      className="h-14 flex-1 bg-background"
                       style={{ borderRadius: item.value === 9999 ? '9999px' : `${item.value}px` }}
                     />
                     <Badge
@@ -329,8 +334,8 @@ function TokenShowcase({ endpoint }: { endpoint: EndpointVariant }) {
                   </div>
                 </div>
               ))}
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       </div>
     </section>
   )
@@ -345,25 +350,23 @@ function MerchantPreview() {
 
   return (
     <div className="grid gap-4 xl:grid-cols-[220px_minmax(0,1fr)_300px]">
-      <Card className="hidden xl:block">
-        <CardContent className="p-3">
-          {['经营概览', '订单中心', '照片资产', '生产工单', '二销策略', '财务结算'].map(
-            (item, index) => (
-              <button
-                className="mb-1 flex h-9 w-full items-center gap-2 rounded-md px-3 text-left text-sm transition-colors hover:bg-muted"
-                key={item}
-                data-active={index === 0}
-                type="button"
-              >
-                <PanelLeft className="size-4" />
-                <span className={index === 0 ? 'text-foreground' : 'text-muted-foreground'}>
-                  {item}
-                </span>
-              </button>
-            ),
-          )}
-        </CardContent>
-      </Card>
+      <aside className="hidden rounded-xl bg-muted/35 p-2 xl:block">
+        {['经营概览', '订单中心', '照片资产', '生产工单', '二销策略', '财务结算'].map(
+          (item, index) => (
+            <button
+              className="mb-1 flex h-9 w-full items-center gap-2 rounded-md px-3 text-left text-sm transition-colors hover:bg-background data-[active=true]:bg-background"
+              key={item}
+              data-active={index === 0}
+              type="button"
+            >
+              <PanelLeft className="size-4" />
+              <span className={index === 0 ? 'text-foreground' : 'text-muted-foreground'}>
+                {item}
+              </span>
+            </button>
+          ),
+        )}
+      </aside>
       <section className="min-w-0 space-y-4">
         <div className="grid gap-3 md:grid-cols-4">
           <MetricCard icon={<Banknote className="size-4" />} label="今日营收" value="¥38,472.6" />
@@ -371,11 +374,13 @@ function MerchantPreview() {
           <MetricCard icon={<LineChart className="size-4" />} label="二销 ROI" value="2.84x" />
           <MetricCard icon={<WalletCards className="size-4" />} label="可提现" value="¥92,618.3" />
         </div>
-        <Card>
-          <CardHeader className="flex flex-row items-start justify-between gap-3 border-b border-border p-4">
+        <section className="overflow-hidden rounded-xl border bg-card">
+          <div className="flex flex-row items-start justify-between gap-3 border-b border-border p-4">
             <div>
-              <CardTitle>订单与照片资产队列</CardTitle>
-              <CardDescription>状态、金额、资产层级和下一步动作同屏可见。</CardDescription>
+              <h3 className="text-base font-semibold">订单与照片资产队列</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                状态、金额、资产层级和下一步动作同屏可见。
+              </p>
             </div>
             <div className="flex gap-2">
               <Button size="sm" variant="outline">
@@ -387,8 +392,8 @@ function MerchantPreview() {
                 上传底片
               </Button>
             </div>
-          </CardHeader>
-          <CardContent className="p-0">
+          </div>
+          <div className="p-0">
             <Table className="min-w-[720px]">
               <TableHeader>
                 <TableRow>
@@ -419,8 +424,8 @@ function MerchantPreview() {
                 ))}
               </TableBody>
             </Table>
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       </section>
       <AssetRail />
     </div>
@@ -484,17 +489,15 @@ function CustomerPreview() {
 
 function ExpertPreview() {
   return (
-    <Card className="grid overflow-hidden lg:grid-cols-[240px_minmax(0,1fr)_300px]">
+    <section className="grid overflow-hidden rounded-xl border bg-card lg:grid-cols-[240px_minmax(0,1fr)_300px]">
       <aside className="border-b border-border p-4 lg:border-b-0 lg:border-r">
         <h3 className="text-sm font-semibold">反馈与版本</h3>
-        <Card className="mt-4 shadow-none">
-          <CardContent className="p-3">
-            <StatusBadge label="返修 x1" />
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              降低面部锐化，加强天空层次，保留胶片颗粒。
-            </p>
-          </CardContent>
-        </Card>
+        <div className="mt-4 rounded-lg bg-muted/35 p-3">
+          <StatusBadge label="返修 x1" />
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            降低面部锐化，加强天空层次，保留胶片颗粒。
+          </p>
+        </div>
         <div className="mt-4 space-y-3">
           {['原片导入', '大师初稿', '用户拒绝版本', '当前调整'].map((item, index) => (
             <div className="flex items-center gap-3" key={item}>
@@ -522,53 +525,50 @@ function ExpertPreview() {
             <Button size="sm">提交定稿</Button>
           </div>
         </div>
-        <Card className="mt-4 grid min-h-[420px] place-items-center shadow-none">
-          <CardContent className="grid w-full place-items-center p-4">
-            <div className="relative aspect-[4/3] w-full max-w-3xl overflow-hidden rounded-md border border-border bg-background">
-              <img
-                alt="专家工作台照片预览"
-                className="h-full w-full object-cover"
-                src={createImageUrl(
-                  'destination wedding portrait on a seaside cliff, refined retouch-ready image, balanced sky details, realistic editorial photography, premium travel photo',
-                  'landscape_4_3',
-                )}
-              />
-              <Badge className="absolute left-4 top-4" variant="secondary">
-                当前显示：大师修图版本
-              </Badge>
-              <Badge className="absolute bottom-4 right-4" variant="outline">
-                长按或快捷键 \ 对比原图
-              </Badge>
-            </div>
-          </CardContent>
-        </Card>
+        <div className="mt-4 grid min-h-[420px] place-items-center rounded-xl bg-muted/25 p-4">
+          <div className="relative aspect-[4/3] w-full max-w-3xl overflow-hidden rounded-md border border-border bg-background">
+            <img
+              alt="专家工作台照片预览"
+              className="h-full w-full object-cover"
+              src={createImageUrl(
+                'destination wedding portrait on a seaside cliff, refined retouch-ready image, balanced sky details, realistic editorial photography, premium travel photo',
+                'landscape_4_3',
+              )}
+            />
+            <Badge className="absolute left-4 top-4" variant="secondary">
+              当前显示：大师修图版本
+            </Badge>
+            <Badge className="absolute bottom-4 right-4" variant="outline">
+              长按或快捷键 \ 对比原图
+            </Badge>
+          </div>
+        </div>
       </section>
       <aside className="border-t border-border p-4 lg:border-l lg:border-t-0">
         <h3 className="text-sm font-semibold">语义控制台</h3>
         <div className="mt-4 space-y-3">
           {['降低锐化强度', '保留肤色通透', '增强天空层次'].map((item, index) => (
-            <Card key={item} className="shadow-none">
-              <CardContent className="flex items-center justify-between gap-3 p-3">
-                <span className="text-sm">{item}</span>
-                <Badge variant={index === 0 ? 'default' : 'secondary'}>
-                  {index === 0 ? '已启用' : '建议'}
-                </Badge>
-              </CardContent>
-            </Card>
+            <div
+              className="flex items-center justify-between gap-3 rounded-lg bg-muted/35 p-3"
+              key={item}
+            >
+              <span className="text-sm">{item}</span>
+              <Badge variant={index === 0 ? 'default' : 'secondary'}>
+                {index === 0 ? '已启用' : '建议'}
+              </Badge>
+            </div>
           ))}
         </div>
-        <Card className="mt-4 shadow-none">
-          <CardContent className="p-3">
-            <Label htmlFor="semantic-command">语义指令</Label>
-            <Input
-              className="mt-2"
-              defaultValue="按用户意见降低面部锐化，同时让天空更有层次。"
-              id="semantic-command"
-            />
-          </CardContent>
-        </Card>
+        <div className="mt-4 rounded-lg bg-muted/35 p-3">
+          <Label htmlFor="semantic-command">语义指令</Label>
+          <Input
+            className="mt-2"
+            defaultValue="按用户意见降低面部锐化，同时让天空更有层次。"
+            id="semantic-command"
+          />
+        </div>
       </aside>
-    </Card>
+    </section>
   )
 }
 
@@ -582,11 +582,13 @@ function PlatformPreview() {
 
   return (
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
-      <Card>
-        <CardHeader className="flex flex-row items-start justify-between gap-3 border-b border-border p-4">
+      <section className="overflow-hidden rounded-xl border bg-card">
+        <div className="flex flex-row items-start justify-between gap-3 border-b border-border p-4">
           <div>
-            <CardTitle>审核与风险队列</CardTitle>
-            <CardDescription>严重程度、责任方、处理时限和下一步动作同屏。</CardDescription>
+            <h3 className="text-base font-semibold">审核与风险队列</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              严重程度、责任方、处理时限和下一步动作同屏。
+            </p>
           </div>
           <div className="flex gap-2">
             <Button size="sm" variant="outline">
@@ -597,8 +599,8 @@ function PlatformPreview() {
               批量处理
             </Button>
           </div>
-        </CardHeader>
-        <CardContent className="p-0">
+        </div>
+        <div className="p-0">
           <Table className="min-w-[760px]">
             <TableHeader>
               <TableRow>
@@ -629,8 +631,8 @@ function PlatformPreview() {
               ))}
             </TableBody>
           </Table>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
       <section className="space-y-4">
         <GuidelineCard
           icon={<ShieldCheck className="size-4" />}
@@ -650,37 +652,35 @@ function PlatformPreview() {
 function GrowthPreview() {
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)]">
-      <Card className="relative min-h-[440px] overflow-hidden">
-        <CardContent className="p-5">
-          <div className="grid gap-4 md:grid-cols-[1.1fr_0.9fr]">
-            <div>
-              <Badge>二销复盘</Badge>
-              <h3 className="mt-5 max-w-xl text-3xl font-semibold leading-tight md:text-5xl">
-                大师精修让高意向照片转化提升 2.84x
-              </h3>
-              <p className="mt-4 max-w-lg text-sm leading-6 text-muted-foreground">
-                用照片热力、收藏行为和支付转化解释策略，而不是只展示最终收入数字。
-              </p>
-            </div>
-            <div className="grid gap-3">
-              {photoPrompts.slice(0, 3).map((prompt, index) => (
-                <Card className="overflow-hidden shadow-none" key={prompt}>
-                  <img
-                    alt={`增长专题照片 ${index + 1}`}
-                    className="h-28 w-full object-cover"
-                    src={createImageUrl(prompt, 'landscape_16_9')}
-                  />
-                </Card>
-              ))}
-            </div>
+      <section className="relative min-h-[440px] overflow-hidden rounded-xl border bg-card p-5">
+        <div className="grid gap-4 md:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <Badge>二销复盘</Badge>
+            <h3 className="mt-5 max-w-xl text-3xl font-semibold leading-tight md:text-5xl">
+              大师精修让高意向照片转化提升 2.84x
+            </h3>
+            <p className="mt-4 max-w-lg text-sm leading-6 text-muted-foreground">
+              用照片热力、收藏行为和支付转化解释策略，而不是只展示最终收入数字。
+            </p>
           </div>
-          <div className="mt-6 grid gap-3 md:grid-cols-3">
-            <MetricCard icon={<LineChart className="size-4" />} label="加购转化" value="28.4%" />
-            <MetricCard icon={<Eye className="size-4" />} label="高停留照片" value="146" />
-            <MetricCard icon={<Sparkles className="size-4" />} label="大师溢价" value="¥19,360" />
+          <div className="grid gap-3">
+            {photoPrompts.slice(0, 3).map((prompt, index) => (
+              <figure className="overflow-hidden rounded-lg bg-muted/35" key={prompt}>
+                <img
+                  alt={`增长专题照片 ${index + 1}`}
+                  className="h-28 w-full object-cover"
+                  src={createImageUrl(prompt, 'landscape_16_9')}
+                />
+              </figure>
+            ))}
           </div>
-        </CardContent>
-      </Card>
+        </div>
+        <div className="mt-6 grid gap-3 md:grid-cols-3">
+          <MetricCard icon={<LineChart className="size-4" />} label="加购转化" value="28.4%" />
+          <MetricCard icon={<Eye className="size-4" />} label="高停留照片" value="146" />
+          <MetricCard icon={<Sparkles className="size-4" />} label="大师溢价" value="¥19,360" />
+        </div>
+      </section>
       <section className="space-y-4">
         <GuidelineCard
           icon={<Camera className="size-4" />}
@@ -710,30 +710,31 @@ function AssetRail() {
   ]
 
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-start justify-between gap-3 p-4">
+    <section className="rounded-xl border bg-card p-4">
+      <div className="flex flex-row items-start justify-between gap-3">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <CardTitle>照片资产轨道</CardTitle>
-            <CardDescription>三层资产关系必须可见。</CardDescription>
+            <h3 className="text-base font-semibold">照片资产轨道</h3>
+            <p className="mt-1 text-sm text-muted-foreground">三层资产关系必须可见。</p>
           </div>
           <Clock3 className="size-4 text-muted-foreground" />
         </div>
-      </CardHeader>
-      <CardContent className="space-y-3 p-4 pt-0">
+      </div>
+      <div className="mt-4 space-y-3">
         {stages.map(([label, value, status]) => (
-          <Card className="shadow-none" key={label}>
-            <CardContent className="flex items-center justify-between gap-3 p-3">
-              <div>
-                <p className="text-sm font-medium">{label}</p>
-                <p className="font-mono text-xs text-muted-foreground">{value}</p>
-              </div>
-              <StatusBadge label={status} />
-            </CardContent>
-          </Card>
+          <div
+            className="flex items-center justify-between gap-3 rounded-lg bg-muted/35 p-3"
+            key={label}
+          >
+            <div>
+              <p className="text-sm font-medium">{label}</p>
+              <p className="font-mono text-xs text-muted-foreground">{value}</p>
+            </div>
+            <StatusBadge label={status} />
+          </div>
         ))}
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   )
 }
 
@@ -741,7 +742,7 @@ function PhotoTile({ index, prompt }: { index: number; prompt: string }) {
   const selected = index === 0 || index === 2
 
   return (
-    <Card className="group relative overflow-hidden rounded-lg text-left shadow-none">
+    <div className="group relative overflow-hidden rounded-lg text-left">
       <img
         alt={`相册照片 ${index + 1}`}
         className="aspect-[3/4] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -755,21 +756,19 @@ function PhotoTile({ index, prompt }: { index: number; prompt: string }) {
           已选
         </Badge>
       ) : null}
-    </Card>
+    </div>
   )
 }
 
 function MetricCard({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return (
-    <Card className="shadow-none">
-      <CardContent className="p-3">
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-sm text-muted-foreground">{label}</p>
-          <span className="text-muted-foreground">{icon}</span>
-        </div>
-        <p className="mt-3 font-mono text-xl font-semibold">{value}</p>
-      </CardContent>
-    </Card>
+    <div className="rounded-xl border border-border bg-muted/35 p-3">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm text-muted-foreground">{label}</p>
+        <span className="text-muted-foreground">{icon}</span>
+      </div>
+      <p className="mt-3 font-mono text-xl font-semibold">{value}</p>
+    </div>
   )
 }
 
@@ -783,18 +782,16 @@ function GuidelineCard({
   title: string
 }) {
   return (
-    <Card className="shadow-none">
-      <CardHeader className="flex flex-row items-center gap-2 space-y-0 p-4 pb-0">
+    <article className="rounded-xl bg-muted/35 p-4">
+      <div className="flex items-center gap-2">
         <span className="text-primary">{icon}</span>
-        <CardTitle>{title}</CardTitle>
-      </CardHeader>
-      <CardContent className="pt-4">
-        <ul className="space-y-2 text-sm text-muted-foreground">
-          {lines.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      </CardContent>
-    </Card>
+        <h3 className="text-base font-semibold">{title}</h3>
+      </div>
+      <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+        {lines.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+    </article>
   )
 }

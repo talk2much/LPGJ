@@ -48,7 +48,7 @@ export function EndpointDirectory({
       </div>
       <div className="mt-4 space-y-2">
         {endpointFamilies.map((family) => (
-          <div className="rounded-md border bg-background p-3" key={family.id}>
+          <div className="rounded-lg bg-muted/35 p-3" key={family.id}>
             <div className="flex items-center justify-between gap-3">
               <p className="text-sm font-semibold">{family.title}</p>
               <Badge variant="outline">{family.endpoints.length} 个端</Badge>
@@ -59,7 +59,7 @@ export function EndpointDirectory({
                 const scheme = designSchemes.find((entry) => entry.variant === item)
                 return (
                   <button
-                    className="group w-full rounded-md border bg-card p-3 text-left transition-colors hover:bg-muted data-[active=true]:border-transparent data-[active=true]:bg-accent data-[active=true]:text-accent-foreground"
+                    className="group w-full rounded-md bg-background px-3 py-3 text-left transition-colors hover:bg-card data-[active=true]:bg-accent data-[active=true]:text-accent-foreground"
                     data-active={activeEndpoint === item}
                     key={item}
                     onClick={() => onSelect(item)}
@@ -113,7 +113,7 @@ export function ReferenceSummary({
       <div className="mt-4 space-y-2">
         {references.map((item) => (
           <button
-            className="w-full rounded-md border bg-background p-3 text-left transition-colors hover:bg-muted data-[active=true]:border-transparent data-[active=true]:bg-accent data-[active=true]:text-accent-foreground"
+            className="w-full rounded-md bg-muted/35 px-3 py-3 text-left transition-colors hover:bg-muted/50 data-[active=true]:bg-accent data-[active=true]:text-accent-foreground"
             data-active={selectedReference?.id === item.id}
             key={item.id}
             onClick={() => onSelect(item.id)}
@@ -164,11 +164,11 @@ export function SharedSpecContent({
       </div>
 
       <div className="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1.1fr)_340px]">
-        <div className="rounded-md border bg-background p-4">
+        <div className="rounded-lg bg-muted/30 p-4">
           <h3 className="font-semibold">规范定义</h3>
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             {reference.bullets.map((line) => (
-              <li className="flex items-start gap-3 rounded-md border bg-card p-3" key={line}>
+              <li className="flex items-start gap-3 rounded-md bg-background p-3" key={line}>
                 <span className="mt-1 size-2 rounded-full bg-primary/80" />
                 <span className="leading-6">{line}</span>
               </li>
@@ -177,14 +177,14 @@ export function SharedSpecContent({
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-md border bg-background p-4">
+          <div className="rounded-lg bg-muted/30 p-4">
             <h3 className="font-semibold">适用范围</h3>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
               该共享规范当前作用于“{endpointLabels[endpoint]}
               ”的规范页面，用来约束信息密度、交互状态和基础设计语言。
             </p>
           </div>
-          <div className="rounded-md border bg-background p-4">
+          <div className="rounded-lg bg-muted/30 p-4">
             <h3 className="font-semibold">使用方式</h3>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li>查看共享约束时，从左侧点击对应共享规范卡片。</li>
@@ -210,7 +210,7 @@ export function DesignLookupPanel({ spec }: { spec: EndpointSpec }) {
       </p>
       <div className="mt-4 space-y-2">
         {spec.relatedApps.map((item) => (
-          <div className="rounded-md border bg-background px-3 py-2" key={item}>
+          <div className="rounded-md bg-muted/35 px-3 py-2" key={item}>
             <p className="truncate text-sm font-medium">{item}</p>
           </div>
         ))}
@@ -346,7 +346,7 @@ export function FoundationOverview({ endpoint }: { endpoint: EndpointVariant }) 
       </div>
 
       <div className="mt-4 space-y-4">
-        <div className="rounded-md border bg-background p-4">
+        <div className="rounded-lg bg-muted/30 p-4">
           <h3 className="font-semibold">颜色</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             当前展示的是当前端实际使用的颜色 token，全量保留真实 token 名，例如
@@ -354,7 +354,7 @@ export function FoundationOverview({ endpoint }: { endpoint: EndpointVariant }) 
           </p>
           <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {colorItems.map((item) => (
-              <div className="rounded-md border bg-card p-3" key={item.name}>
+              <div className="rounded-md bg-background p-3" key={item.name}>
                 <div className="flex items-center gap-3">
                   <span
                     className="size-10 rounded-md border"
@@ -371,14 +371,14 @@ export function FoundationOverview({ endpoint }: { endpoint: EndpointVariant }) 
           </div>
         </div>
 
-        <div className="rounded-md border bg-background p-4">
+        <div className="rounded-lg bg-muted/30 p-4">
           <h3 className="font-semibold">字体</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             展示真实字体相关 token，包括字体族、字号、行高和字重。
           </p>
           <div className="mt-4 grid gap-3 md:grid-cols-2">
             {fontTokens.map((item) => (
-              <div className="rounded-md border bg-card p-3" key={item.name}>
+              <div className="rounded-md bg-background p-3" key={item.name}>
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-sm font-medium">{item.name}</p>
@@ -450,7 +450,7 @@ export function ComponentLanguage({
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="rounded-md border bg-background p-4">
+        <div className="rounded-lg bg-muted/30 p-4">
           <h3 className="font-semibold">状态徽标</h3>
           <div className="mt-3 flex flex-wrap gap-2">
             {statusSamples.map(([, label]) => (
@@ -480,7 +480,7 @@ export function ComponentLanguage({
           </div>
         </div>
 
-        <div className="rounded-md border bg-background p-4">
+        <div className="rounded-lg bg-muted/30 p-4">
           <h3 className="font-semibold">当前端关键规则</h3>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             {spec.rules.map((item) => (
@@ -533,12 +533,12 @@ function DimensionScaleCard({
   variant: 'spacing' | 'radius'
 }) {
   return (
-    <div className="rounded-md border bg-background p-4">
+    <div className="rounded-lg bg-muted/30 p-4">
       <h3 className="font-semibold">{title}</h3>
       <p className="mt-1 text-sm text-muted-foreground">{description}</p>
       <div className="mt-4 space-y-3">
         {tokens.map((item) => (
-          <div className="rounded-md border bg-card p-3" key={item.token}>
+          <div className="rounded-md bg-background p-3" key={item.token}>
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-medium">{item.name}</p>
