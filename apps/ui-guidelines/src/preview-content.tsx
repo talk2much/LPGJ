@@ -19,6 +19,10 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
 } from '@lpgj/ui'
 import {
   ArrowRight,
@@ -114,8 +118,19 @@ function PreviewFrame({
         </Button>
       </div>
       <div className="space-y-5 border-t border-border bg-background p-4 md:p-5">
+        <section className="grid gap-4">
+          <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-sm font-semibold">模板示例</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                先看当前端的页面骨架和模块关系，再往下查具体 token 用法。
+              </p>
+            </div>
+            <Badge variant="outline">当前端模板</Badge>
+          </div>
+          {children}
+        </section>
         <TokenShowcase endpoint={endpoint} />
-        {children}
       </div>
     </article>
   )
@@ -149,112 +164,132 @@ function TokenShowcase({ endpoint }: { endpoint: EndpointVariant }) {
       return normalizedLeft - normalizedRight || left.name.localeCompare(right.name)
     })
 
+  const spacingScale = spacingTokens.filter((item) =>
+    ['space-1', 'space-2', 'space-3', 'space-4', 'space-6', 'space-8'].includes(item.token),
+  )
+  const radiusScale = radiusTokens.filter((item) =>
+    [
+      'radius-none',
+      'radius-xs',
+      'radius-sm',
+      'radius-md',
+      'radius-lg',
+      'radius-xl',
+      'radius-2xl',
+      'radius-full',
+    ].includes(item.token),
+  )
+
   return (
     <section className="grid gap-4">
       <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-sm font-semibold">Token Showroom</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            用真实组件组合展示当前端的状态色、字阶、间距和圆角，而不是再套一层 token 卡片。
+            按类型查看颜色、字体、间距和节奏，让 token 浏览更聚焦，不再一屏拉到底。
           </p>
         </div>
         <Badge variant="outline">{endpointLabels[endpoint]} 范例</Badge>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.8fr)]">
-        <section className="rounded-xl border bg-card p-4 shadow-none md:p-5">
-          <div>
-            <h3 className="text-base font-semibold">状态与语义颜色</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              同一块里同时看到 badge 的状态语义和底层 token 颜色。
-            </p>
-          </div>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {['处理中', '已完成', '待审核', '高风险', '草稿', '返修 x1'].map((label) => (
-              <StatusBadge key={label} label={label} />
-            ))}
-          </div>
-          <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {semanticColors.slice(0, 12).map((item) => (
-              <div className="rounded-lg bg-muted/35 p-3" key={item.name}>
-                <div className="flex items-center gap-3">
-                  <span
-                    className="size-9 rounded-md border border-border"
-                    style={{ backgroundColor: item.hex }}
-                  />
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium">{item.name}</p>
-                    <p className="font-mono text-xs text-muted-foreground">{item.hex}</p>
-                  </div>
-                </div>
-                <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.usage}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+      <Tabs className="grid gap-4" defaultValue="color">
+        <TabsList className="h-auto w-full justify-start overflow-x-auto">
+          <TabsTrigger value="color">颜色</TabsTrigger>
+          <TabsTrigger value="type">字体</TabsTrigger>
+          <TabsTrigger value="space">间距</TabsTrigger>
+          <TabsTrigger value="rhythm">节奏</TabsTrigger>
+        </TabsList>
 
-        <section className="rounded-xl border bg-card p-4 shadow-none md:p-5">
-          <div>
-            <h3 className="text-base font-semibold">字阶与字体</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              把标题、正文、说明和数字信息放进同一阅读层级中查看。
-            </p>
-          </div>
-          <div className="mt-4 space-y-3">
-            {typographyTokens.map((token) => (
-              <div className="rounded-lg bg-muted/35 p-3" key={token.token}>
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-sm font-medium">{token.name}</p>
-                    <p className="font-mono text-xs text-muted-foreground">{token.token}</p>
+        <TabsContent className="mt-0" value="color">
+          <section className="rounded-xl border bg-card p-4 shadow-none md:p-5">
+            <div>
+              <h3 className="text-base font-semibold">状态与语义颜色</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                同一块里同时看到 badge 的状态语义和底层 token 颜色。
+              </p>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {['处理中', '已完成', '待审核', '高风险', '草稿', '返修 x1'].map((label) => (
+                <StatusBadge key={label} label={label} />
+              ))}
+            </div>
+            <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {semanticColors.slice(0, 12).map((item) => (
+                <div className="rounded-lg bg-muted/35 p-3" key={item.name}>
+                  <div className="flex items-center gap-3">
+                    <span
+                      className="size-9 rounded-md border border-border"
+                      style={{ backgroundColor: item.hex }}
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium">{item.name}</p>
+                      <p className="font-mono text-xs text-muted-foreground">{item.hex}</p>
+                    </div>
                   </div>
-                  <p className="font-mono text-xs text-muted-foreground">
-                    {token.fontSize}/{token.lineHeight}px
+                  <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.usage}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        </TabsContent>
+
+        <TabsContent className="mt-0" value="type">
+          <section className="rounded-xl border bg-card p-4 shadow-none md:p-5">
+            <div>
+              <h3 className="text-base font-semibold">字阶与字体</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                把标题、正文、说明和数字信息放进同一阅读层级中查看。
+              </p>
+            </div>
+            <div className="mt-4 space-y-3">
+              {typographyTokens.map((token) => (
+                <div className="rounded-lg bg-muted/35 p-3" key={token.token}>
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-sm font-medium">{token.name}</p>
+                      <p className="font-mono text-xs text-muted-foreground">{token.token}</p>
+                    </div>
+                    <p className="font-mono text-xs text-muted-foreground">
+                      {token.fontSize}/{token.lineHeight}px
+                    </p>
+                  </div>
+                  <p
+                    className="mt-3"
+                    style={{
+                      fontFamily: token.fontFamily,
+                      fontSize: `${token.fontSize}px`,
+                      lineHeight: `${token.lineHeight}px`,
+                      fontWeight: token.fontWeight,
+                    }}
+                  >
+                    旅拍管家正在把照片资产、状态判断和经营动作组织成更清晰的界面语言。
                   </p>
                 </div>
-                <p
-                  className="mt-3"
-                  style={{
-                    fontFamily: token.fontFamily,
-                    fontSize: `${token.fontSize}px`,
-                    lineHeight: `${token.lineHeight}px`,
-                    fontWeight: token.fontWeight,
-                  }}
-                >
-                  旅拍管家正在把照片资产、状态判断和经营动作组织成更清晰的界面语言。
-                </p>
-              </div>
-            ))}
-            <div className="grid gap-3 md:grid-cols-2">
-              <div className="rounded-lg bg-muted/35 p-3">
-                <p className="text-xs text-muted-foreground">Sans</p>
-                <p className="mt-2 text-sm">用于页面标题、正文、标签与业务说明。</p>
-              </div>
-              <div className="rounded-lg bg-muted/35 p-3">
-                <p className="text-xs text-muted-foreground">Mono</p>
-                <p className="mt-2 font-mono text-sm">LP20260531-0184 / ROI 2.84x / ¥19,360</p>
+              ))}
+              <div className="grid gap-3 md:grid-cols-2">
+                <div className="rounded-lg bg-muted/35 p-3">
+                  <p className="text-xs text-muted-foreground">Sans</p>
+                  <p className="mt-2 text-sm">用于页面标题、正文、标签与业务说明。</p>
+                </div>
+                <div className="rounded-lg bg-muted/35 p-3">
+                  <p className="text-xs text-muted-foreground">Mono</p>
+                  <p className="mt-2 font-mono text-sm">LP20260531-0184 / ROI 2.84x / ¥19,360</p>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
-      </div>
+          </section>
+        </TabsContent>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-        <section className="rounded-xl border bg-card p-4 shadow-none md:p-5">
-          <div>
-            <h3 className="text-base font-semibold">间距节奏</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              用组件密度、区块内边距和按钮组间距展示 spacing token 的用法。
-            </p>
-          </div>
-          <div className="mt-4 space-y-3">
-            {spacingTokens
-              .filter((item) =>
-                ['space-1', 'space-2', 'space-3', 'space-4', 'space-6', 'space-8'].includes(
-                  item.token,
-                ),
-              )
-              .map((item) => (
+        <TabsContent className="mt-0" value="space">
+          <section className="rounded-xl border bg-card p-4 shadow-none md:p-5">
+            <div>
+              <h3 className="text-base font-semibold">间距刻度</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                拆开查看常用 spacing token，快速感知模块留白与元素间距的尺度。
+              </p>
+            </div>
+            <div className="mt-4 grid gap-3 lg:grid-cols-2">
+              {spacingScale.map((item) => (
                 <div className="rounded-lg bg-muted/35 p-3" key={item.token}>
                   <div className="flex items-center justify-between gap-3">
                     <div>
@@ -263,80 +298,112 @@ function TokenShowcase({ endpoint }: { endpoint: EndpointVariant }) {
                     </div>
                     <p className="font-mono text-xs text-muted-foreground">{item.value}px</p>
                   </div>
-                  <div
-                    className="mt-3 rounded-lg bg-background px-3 py-3"
-                    style={{ padding: `${item.value}px` }}
-                  >
+                  <div className="mt-4 flex items-center gap-4">
+                    <div className="w-24 rounded-full bg-background px-3 py-2">
+                      <div
+                        className="h-2 rounded-full bg-primary"
+                        style={{ width: `${Math.max(item.value * 4, 8)}px` }}
+                      />
+                    </div>
                     <div className="flex flex-wrap items-center" style={{ gap: `${item.value}px` }}>
-                      <Badge
-                        style={{
-                          backgroundColor: 'var(--brand-primary-soft)',
-                          borderColor: 'var(--brand-primary-soft)',
-                          color: 'var(--brand-primary)',
-                        }}
-                        variant="outline"
-                      >
-                        照片资产
-                      </Badge>
+                      <Badge variant="outline">照片资产</Badge>
                       <Badge variant="outline">订单推进</Badge>
                       <Button size="sm" variant="outline">
                         筛选
                       </Button>
-                      <Button size="sm">继续处理</Button>
                     </div>
                   </div>
                 </div>
               ))}
-          </div>
-        </section>
+            </div>
+          </section>
+        </TabsContent>
 
-        <section className="rounded-xl border bg-card p-4 shadow-none md:p-5">
-          <div>
-            <h3 className="text-base font-semibold">圆角层级</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              不同圆角档位对应不同的组件气质，从结构件到沉浸式容器逐级展开。
-            </p>
-          </div>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {radiusTokens
-              .filter((item) =>
-                [
-                  'radius-none',
-                  'radius-xs',
-                  'radius-sm',
-                  'radius-md',
-                  'radius-lg',
-                  'radius-xl',
-                  'radius-2xl',
-                  'radius-full',
-                ].includes(item.token),
-              )
-              .map((item) => (
-                <div className="rounded-lg bg-muted/35 p-3" key={item.token}>
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="text-sm font-medium">{item.token}</p>
-                    <p className="font-mono text-xs text-muted-foreground">
-                      {item.value === 9999 ? 'full' : `${item.value}px`}
-                    </p>
-                  </div>
-                  <div className="mt-3 flex items-center gap-3">
+        <TabsContent className="mt-0" value="rhythm">
+          <div className="grid gap-4 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+            <section className="rounded-xl border bg-card p-4 shadow-none md:p-5">
+              <div>
+                <h3 className="text-base font-semibold">组件节奏</h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  用区块内边距、标签间距和按钮组关系展示后台界面的密度节奏。
+                </p>
+              </div>
+              <div className="mt-4 space-y-3">
+                {spacingScale.slice(1).map((item) => (
+                  <div className="rounded-lg bg-muted/35 p-3" key={item.token}>
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <p className="text-sm font-medium">{item.token}</p>
+                        <p className="text-xs text-muted-foreground">模块内节奏参考</p>
+                      </div>
+                      <p className="font-mono text-xs text-muted-foreground">{item.value}px</p>
+                    </div>
                     <div
-                      className="h-14 flex-1 bg-background"
-                      style={{ borderRadius: item.value === 9999 ? '9999px' : `${item.value}px` }}
-                    />
-                    <Badge
-                      className="border-border bg-background text-foreground"
-                      style={{ borderRadius: item.value === 9999 ? '9999px' : `${item.value}px` }}
-                      variant="outline"
+                      className="mt-3 rounded-lg bg-background px-3 py-3"
+                      style={{ padding: `${item.value}px` }}
                     >
-                      {item.name}
-                    </Badge>
+                      <div
+                        className="flex flex-wrap items-center"
+                        style={{ gap: `${item.value}px` }}
+                      >
+                        <Badge
+                          style={{
+                            backgroundColor: 'var(--brand-primary-soft)',
+                            borderColor: 'var(--brand-primary-soft)',
+                            color: 'var(--brand-primary)',
+                          }}
+                          variant="outline"
+                        >
+                          照片资产
+                        </Badge>
+                        <Badge variant="outline">订单推进</Badge>
+                        <Button size="sm" variant="outline">
+                          筛选
+                        </Button>
+                        <Button size="sm">继续处理</Button>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
+            </section>
+
+            <section className="rounded-xl border bg-card p-4 shadow-none md:p-5">
+              <div>
+                <h3 className="text-base font-semibold">圆角层级</h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  不同圆角档位对应不同的组件气质，从结构件到沉浸式容器逐级展开。
+                </p>
+              </div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {radiusScale.map((item) => (
+                  <div className="rounded-lg bg-muted/35 p-3" key={item.token}>
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="text-sm font-medium">{item.token}</p>
+                      <p className="font-mono text-xs text-muted-foreground">
+                        {item.value === 9999 ? 'full' : `${item.value}px`}
+                      </p>
+                    </div>
+                    <div className="mt-3 flex items-center gap-3">
+                      <div
+                        className="h-14 flex-1 bg-background"
+                        style={{ borderRadius: item.value === 9999 ? '9999px' : `${item.value}px` }}
+                      />
+                      <Badge
+                        className="border-border bg-background text-foreground"
+                        style={{ borderRadius: item.value === 9999 ? '9999px' : `${item.value}px` }}
+                        variant="outline"
+                      >
+                        {item.name}
+                      </Badge>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
           </div>
-        </section>
-      </div>
+        </TabsContent>
+      </Tabs>
     </section>
   )
 }
@@ -350,11 +417,11 @@ function MerchantPreview() {
 
   return (
     <div className="grid gap-4 xl:grid-cols-[220px_minmax(0,1fr)_300px]">
-      <aside className="hidden rounded-xl bg-muted/35 p-2 xl:block">
+      <aside className="hidden rounded-xl border border-border bg-card p-2 shadow-sm xl:block">
         {['经营概览', '订单中心', '照片资产', '生产工单', '二销策略', '财务结算'].map(
           (item, index) => (
             <button
-              className="mb-1 flex h-9 w-full items-center gap-2 rounded-md px-3 text-left text-sm transition-colors hover:bg-background data-[active=true]:bg-background"
+              className="mb-1 flex h-9 w-full items-center gap-2 rounded-md border border-transparent px-3 text-left text-sm transition-colors hover:border-border hover:bg-muted/55 data-[active=true]:border-border data-[active=true]:bg-muted/70"
               key={item}
               data-active={index === 0}
               type="button"

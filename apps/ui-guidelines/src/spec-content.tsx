@@ -17,21 +17,12 @@ import {
   SlidersHorizontal,
 } from 'lucide-react'
 
-import {
-  type DesignScheme,
-  type EndpointVariant,
-  designSchemes,
-  endpointLabels,
-} from './design-schemes'
-import {
-  type EndpointSpec,
-  type SharedSpec,
-  endpointFamilies,
-  endpointSpecs,
-  statusSamples,
-} from './guidelines-data'
+import { type DesignScheme, type EndpointVariant, endpointLabels } from './design-schemes'
+import { type EndpointSpec, type SharedSpec, statusSamples } from './guidelines-data'
 import { type ColorMap } from './preview-theme'
 import { StatusBadge } from './status-display'
+
+const sidebarEndpoints: EndpointVariant[] = ['merchant', 'expert', 'platform', 'customer']
 
 export function EndpointDirectory({
   activeEndpoint,
@@ -41,179 +32,80 @@ export function EndpointDirectory({
   onSelect: (endpoint: EndpointVariant) => void
 }) {
   return (
-    <section className="rounded-lg border bg-card p-4 shadow-sm">
-      <div className="flex items-center gap-2">
+    <section className="rounded-lg border bg-card p-3 shadow-sm">
+      <div className="flex items-center gap-2 px-1 pb-2">
         <SlidersHorizontal className="size-4 text-muted-foreground" />
-        <h2 className="text-sm font-semibold">端级目录</h2>
+        <h2 className="text-sm font-semibold">端入口</h2>
       </div>
-      <div className="mt-4 space-y-2">
-        {endpointFamilies.map((family) => (
-          <div className="rounded-lg bg-muted/35 p-3" key={family.id}>
-            <div className="flex items-center justify-between gap-3">
-              <p className="text-sm font-semibold">{family.title}</p>
-              <Badge variant="outline">{family.endpoints.length} 个端</Badge>
-            </div>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">{family.summary}</p>
-            <div className="mt-3 space-y-2">
-              {family.endpoints.map((item) => {
-                const scheme = designSchemes.find((entry) => entry.variant === item)
-                return (
-                  <button
-                    className="group w-full rounded-md bg-background px-3 py-3 text-left transition-colors hover:bg-card data-[active=true]:bg-accent data-[active=true]:text-accent-foreground"
-                    data-active={activeEndpoint === item}
-                    key={item}
-                    onClick={() => onSelect(item)}
-                    type="button"
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="text-sm font-semibold">{endpointLabels[item]}</p>
-                      <Badge
-                        className="group-data-[active=true]:border-transparent"
-                        variant="outline"
-                      >
-                        {endpointSpecs[item].theme}
-                      </Badge>
-                    </div>
-                    <p className="mt-1 text-xs leading-5 opacity-70">
-                      {scheme?.tagline ?? endpointSpecs[item].summary}
-                    </p>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-export function ReferenceSummary({
-  onSelect,
-  references,
-  selectedId,
-  spec,
-}: {
-  onSelect: (id: string) => void
-  references: SharedSpec[]
-  selectedId: string | null
-  spec: EndpointSpec
-}) {
-  const selectedReference = references.find((item) => item.id === selectedId) ?? references[0]
-
-  return (
-    <section className="rounded-lg border bg-card p-4 shadow-sm">
-      <div className="flex items-center gap-2">
-        <Layers3 className="size-4 text-muted-foreground" />
-        <h2 className="text-sm font-semibold">共享规范引用</h2>
-      </div>
-      <p className="mt-2 text-sm text-muted-foreground">
-        {spec.title} 不重复展示全部基础规则，只引用当前端实际依赖的共享规范。
-      </p>
-      <div className="mt-4 space-y-2">
-        {references.map((item) => (
+      <div className="space-y-1.5">
+        {sidebarEndpoints.map((item) => (
           <button
-            className="w-full rounded-md bg-muted/35 px-3 py-3 text-left transition-colors hover:bg-muted/50 data-[active=true]:bg-accent data-[active=true]:text-accent-foreground"
-            data-active={selectedReference?.id === item.id}
-            key={item.id}
-            onClick={() => onSelect(item.id)}
+            className="flex w-full items-center rounded-md px-3 py-3 text-left text-sm font-medium transition-colors hover:bg-muted/60 data-[active=true]:bg-accent data-[active=true]:text-accent-foreground"
+            data-active={activeEndpoint === item}
+            key={item}
+            onClick={() => onSelect(item)}
             type="button"
           >
-            <p className="text-sm font-semibold">{item.title}</p>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground data-[active=true]:text-accent-foreground/80">
-              {item.summary}
-            </p>
+            {endpointLabels[item]}
           </button>
         ))}
       </div>
-      {selectedReference ? (
-        <p className="mt-4 text-xs leading-5 text-muted-foreground">
-          点击卡片后，右侧内容区会切换到对应规范定义。
-        </p>
-      ) : null}
     </section>
   )
 }
 
-export function SharedSpecContent({
-  endpoint,
-  reference,
+export function EndpointReferencePanel({
+  references,
+  spec,
 }: {
-  endpoint: EndpointVariant
-  reference?: SharedSpec
+  references: SharedSpec[]
+  spec: EndpointSpec
 }) {
-  if (!reference) {
-    return null
-  }
-
   return (
     <section className="rounded-lg border bg-card p-4 shadow-sm md:p-5">
-      <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.15fr)_320px]">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline">{endpointLabels[endpoint]}</Badge>
-            <Badge variant="secondary">共享规范</Badge>
+          <div className="flex items-center gap-2">
+            <Layers3 className="size-4 text-muted-foreground" />
+            <h2 className="text-sm font-semibold">共享规范</h2>
           </div>
-          <h2 className="mt-3 text-2xl font-semibold tracking-normal md:text-3xl">
-            {reference.title}
-          </h2>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
-            {reference.summary}
+          <p className="mt-2 text-sm text-muted-foreground">
+            左侧只保留端入口，当前端依赖的基础约束统一收纳在这里查看。
           </p>
-        </div>
-      </div>
-
-      <div className="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1.1fr)_340px]">
-        <div className="rounded-lg bg-muted/30 p-4">
-          <h3 className="font-semibold">规范定义</h3>
-          <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-            {reference.bullets.map((line) => (
-              <li className="flex items-start gap-3 rounded-md bg-background p-3" key={line}>
-                <span className="mt-1 size-2 rounded-full bg-primary/80" />
-                <span className="leading-6">{line}</span>
-              </li>
+          <div className="mt-4 grid gap-3 lg:grid-cols-2">
+            {references.map((item) => (
+              <article className="rounded-lg bg-muted/30 p-4" key={item.id}>
+                <p className="text-sm font-semibold">{item.title}</p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.summary}</p>
+                <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                  {item.bullets.slice(0, 2).map((line) => (
+                    <li className="flex items-start gap-2" key={line}>
+                      <span className="mt-1.5 size-1.5 rounded-full bg-primary/80" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
             ))}
-          </ul>
-        </div>
-
-        <div className="space-y-4">
-          <div className="rounded-lg bg-muted/30 p-4">
-            <h3 className="font-semibold">适用范围</h3>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              该共享规范当前作用于“{endpointLabels[endpoint]}
-              ”的规范页面，用来约束信息密度、交互状态和基础设计语言。
-            </p>
-          </div>
-          <div className="rounded-lg bg-muted/30 p-4">
-            <h3 className="font-semibold">使用方式</h3>
-            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-              <li>查看共享约束时，从左侧点击对应共享规范卡片。</li>
-              <li>回到端级规范时，从左侧重新点击某个端入口。</li>
-              <li>范例 Tab 仍保留当前端的真实界面示例，不跟随共享规范切换。</li>
-            </ul>
           </div>
         </div>
-      </div>
-    </section>
-  )
-}
 
-export function DesignLookupPanel({ spec }: { spec: EndpointSpec }) {
-  return (
-    <section className="rounded-lg border bg-card p-4 shadow-sm">
-      <div className="flex items-center gap-2">
-        <PanelLeft className="size-4 text-muted-foreground" />
-        <h2 className="text-sm font-semibold">设计规范查阅</h2>
-      </div>
-      <p className="mt-2 text-sm text-muted-foreground">
-        当前查看的是 {spec.title}，以下入口用于定位当前端对应的实现或文档。
-      </p>
-      <div className="mt-4 space-y-2">
-        {spec.relatedApps.map((item) => (
-          <div className="rounded-md bg-muted/35 px-3 py-2" key={item}>
-            <p className="truncate text-sm font-medium">{item}</p>
+        <aside className="rounded-lg bg-muted/30 p-4">
+          <div className="flex items-center gap-2">
+            <PanelLeft className="size-4 text-muted-foreground" />
+            <h2 className="text-sm font-semibold">查阅入口</h2>
           </div>
-        ))}
+          <p className="mt-2 text-sm text-muted-foreground">
+            当前查看的是 {spec.title}，以下入口用于定位对应实现或文档。
+          </p>
+          <div className="mt-4 space-y-2">
+            {spec.relatedApps.map((item) => (
+              <div className="rounded-md bg-background px-3 py-2" key={item}>
+                <p className="truncate text-sm font-medium">{item}</p>
+              </div>
+            ))}
+          </div>
+        </aside>
       </div>
     </section>
   )

@@ -32,7 +32,7 @@ export type DesignScheme = {
 }
 
 export const endpointLabels: Record<EndpointVariant, string> = {
-  merchant: '商家后台',
+  merchant: '商家工作台',
   customer: '用户小程序',
   expert: '专家工作台',
   platform: '平台后台',
