@@ -34,7 +34,7 @@
 - [摄影资产管理](../../0-product-design/capabilities/functional-modules/photo-management/index.md)
 - [专家修图旅程](../../0-product-design/flows/user-journeys/expert/retouching-workflow.md)
 - [专家工作台 UI 设计](../../0-product-design/user-interfaces/phase-1/expert-station/design-spec.md)
-- [商家后台 UI 设计](../../0-product-design/user-interfaces/phase-1/merchant-portal/design-spec.md)
+- [商家工作台 UI 事实源](../../0-product-design/ui-facts/merchant-portal.md)
 
 ### 领域与事件
 

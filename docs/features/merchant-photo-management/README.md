@@ -42,8 +42,7 @@
 - [售卖与交易体系](../../0-product-design/capabilities/functional-modules/commerce-sales/index.md)
 - [商家业务生命周期](../../0-product-design/flows/user-journeys/merchant/business-lifecycle.md)
 - [商家营销活动配置流](../../0-product-design/flows/user-journeys/merchant/marketing-campaign.md)
-- [商家后台 UI 设计](../../0-product-design/user-interfaces/phase-1/merchant-portal/design-spec.md)
-- [二销商家后台补充](../../0-product-design/user-interfaces/phase-1-secondary-sales/merchant-portal/ui-supplement.md)
+- [商家工作台 UI 事实源](../../0-product-design/ui-facts/merchant-portal.md)
 - [指标定义](../../9-appendix/metrics.md)
 - [二销知识库](../../9-appendix/knowledge-base/secondary-sales/)
 
