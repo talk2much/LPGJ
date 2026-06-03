@@ -23,6 +23,7 @@ import { DatePicker } from '@lpgj/ui'
 - `disabledDates`: 禁用日期规则
 - `clearable`: 是否允许清空
 - `startMonth` / `endMonth`: 月份导航边界
+- `readOnly`: 只读展示，保留已选值但不允许重新打开或清空
 
 ## 示例
 
@@ -39,4 +40,5 @@ import { DatePicker } from '@lpgj/ui'
 ## 当前实现说明
 
 - 当前实现基于 `Popover + react-day-picker`，在保持维护成本可控的前提下同时支持单日和区间。
+- 区间模式采用“先选开始，再选结束，完成后自动关闭”的交互；已有完整区间时再次点击会从新的开始日期重选。
 - 日历面板复用统一按钮与输入 token 语言，不再单独发明一套日期控件视觉规则。

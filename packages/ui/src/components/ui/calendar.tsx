@@ -45,7 +45,7 @@ function Calendar({
         dropdowns: cn('flex items-center gap-2', defaultClassNames.dropdowns),
         dropdown_root: cn('relative', defaultClassNames.dropdown_root),
         dropdown: cn(
-          'h-8 rounded-[var(--control-radius-sm)] border border-input bg-background px-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+          'h-8 rounded-[var(--control-radius-sm)] border border-input bg-card px-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
           defaultClassNames.dropdown,
         ),
         month_grid: cn('w-full border-collapse space-y-1', defaultClassNames.month_grid),
@@ -54,11 +54,11 @@ function Calendar({
         week: cn('mt-2 flex w-full', defaultClassNames.week),
         day: cn('h-9 w-9 p-0 text-center text-sm', defaultClassNames.day),
         day_button: cn(
-          'size-9 rounded-[var(--control-radius-sm)] p-0 font-normal transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+          'size-9 rounded-[var(--control-radius-sm)] bg-transparent p-0 font-normal transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
           defaultClassNames.day_button,
         ),
         selected: cn(
-          'bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground',
+          '[&>button]:bg-primary [&>button]:text-primary-foreground [&>button:hover]:bg-primary [&>button:hover]:text-primary-foreground [&>button:focus]:bg-primary [&>button:focus]:text-primary-foreground',
           defaultClassNames.selected,
         ),
         today: cn('font-semibold text-primary', defaultClassNames.today),
@@ -66,15 +66,15 @@ function Calendar({
         disabled: cn('text-muted-foreground opacity-40', defaultClassNames.disabled),
         hidden: cn('invisible', defaultClassNames.hidden),
         range_start: cn(
-          'bg-primary text-primary-foreground rounded-l-[var(--control-radius-sm)] rounded-r-none',
+          'rounded-l-[var(--control-radius-sm)] rounded-r-none bg-accent [&>button]:rounded-l-[var(--control-radius-sm)] [&>button]:rounded-r-none [&>button]:bg-primary [&>button]:text-primary-foreground',
           defaultClassNames.range_start,
         ),
         range_end: cn(
-          'bg-primary text-primary-foreground rounded-r-[var(--control-radius-sm)] rounded-l-none',
+          'rounded-r-[var(--control-radius-sm)] rounded-l-none bg-accent [&>button]:rounded-r-[var(--control-radius-sm)] [&>button]:rounded-l-none [&>button]:bg-primary [&>button]:text-primary-foreground',
           defaultClassNames.range_end,
         ),
         range_middle: cn(
-          'bg-accent text-accent-foreground rounded-none',
+          'rounded-none bg-accent text-accent-foreground [&>button]:rounded-none [&>button]:bg-transparent [&>button]:text-foreground',
           defaultClassNames.range_middle,
         ),
         ...classNames,

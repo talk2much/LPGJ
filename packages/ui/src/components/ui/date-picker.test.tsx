@@ -1,3 +1,4 @@
+import * as React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 import assert from 'node:assert/strict'
@@ -21,6 +22,7 @@ test('single date picker renders selected value and clear action', () => {
 
   assert.match(html, /2026\/06\/02/)
   assert.match(html, /aria-label="清空日期"/)
+  assert.match(html, /bg-card/)
   assert.match(html, /CalendarDays|calendar-days|lucide-calendar-days/)
 })
 
@@ -36,4 +38,11 @@ test('range date picker renders formatted range text', () => {
   )
 
   assert.match(html, /2026\/06\/01 - 2026\/06\/07/)
+})
+
+test('readonly date picker exposes readonly semantics', () => {
+  const html = renderToStaticMarkup(<DatePicker readOnly value={new Date('2026-06-02')} />)
+
+  assert.match(html, /aria-readonly="true"/)
+  assert.match(html, /data-readonly="true"/)
 })

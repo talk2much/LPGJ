@@ -28,9 +28,9 @@ export const States: Story = {
   render: (args) => (
     <div className="flex max-w-md flex-col gap-4">
       <Input {...args} />
-      <Input defaultValue="LP20260602001" readOnly />
+      <Input defaultValue="LP20260602001（只读）" readOnly />
       <Input aria-invalid defaultValue="格式错误的订单号" />
-      <Input disabled placeholder="不可编辑状态" />
+      <Input disabled placeholder="禁用状态" />
     </div>
   ),
 }

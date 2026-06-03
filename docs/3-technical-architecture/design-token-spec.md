@@ -20,13 +20,14 @@
 
 ## 2. Token 分层
 
-推荐按 5 层组织：
+推荐按 6 层组织：
 
 1. `foundation`：原始设计材料，如颜色、字号、间距、圆角、阴影、动效。
 2. `semantic`：设计系统通用语义，如 surface、text、border、brand、state。
-3. `domain`：旅拍业务稳定语义，如照片资产层级、工单状态、价格与风险。
-4. `component`：高频组件别名，如 button、input、table、badge、dialog。
-5. `theme`：端级别 alias，如 merchant、customer、expert、platform、growth。
+3. `shared web baseline`：跨 Web 基础控件共用的控制语言，如高度、圆角、字号、icon 尺寸。
+4. `domain`：旅拍业务稳定语义，如照片资产层级、工单状态、价格与风险。
+5. `component`：高频组件别名，如 button、input、table、badge、dialog。
+6. `theme`：端级别 alias，如 merchant、customer、expert、platform、growth。
 
 ## 3. AI Usage Contract
 
@@ -35,6 +36,7 @@ AI 在设计与实现时必须遵守以下规则：
 - 禁止直接把 `foundation.color.*` 当成业务页面 token 使用，除非在 token 定义文件内部。
 - 禁止在产品页面和共享组件中直接写十六进制颜色，实验区除外。
 - 禁止跳过 `semantic` 直接新增业务组件私有色。
+- 共享 Web 控件语言应先沉淀到 shared web baseline，再由 `component.*` 做 alias 或局部特化。
 - 如果找不到合适 token，先提出缺口并补 token 设计，再继续实现。
 - 涉及 dark mode 时，必须同时检查 surface、text、border、state、focus 的成对可读性。
 
@@ -315,6 +317,40 @@ semantic:
 - `text` 至少保留 4 档，不要把辅助信息和禁用信息混成一档。
 - `processing` 不等于 `info`，它是旅拍管家高频业务状态，应单独存在。
 
+### 5.2 Shared Web Baseline Tokens
+
+这一层用于承载多个 Web 基础控件共用的控制语言，例如 `Button / Input / TabsTrigger / SelectTrigger`。
+
+```yaml
+sharedWeb:
+  control:
+    height:
+      default: ''
+      sm: ''
+      lg: ''
+    radius:
+      sm: ''
+      default: ''
+      lg: ''
+    fontSize:
+      default: ''
+    iconSize:
+      default: ''
+```
+
+适用场景：
+
+- 多个基础控件都使用同一高度，如 `32 / 28 / 36`
+- 多个基础控件共享同一套与尺寸联动的圆角档位，如 `8 / 10 / 10`
+- 多个基础控件默认使用同一字号，如 `14px`
+- icon-only 控件共享同一 icon 尺寸
+
+落地约束：
+
+- shared web baseline 只定义跨控件稳定共享的规格，不承载组件私有状态色。
+- 当某个组件需要长期偏离共享基线时，优先在 `component.*` 层做 alias 或覆盖，不直接回写裸值到组件。
+- shared web baseline 与 `component.*` 可以共存，但都必须落在同一个 `tokens.json` 唯一源文件中。
+
 ## 6. Domain Tokens
 
 该层用于承载旅拍业务的稳定语义，避免每次在页面里重新发明颜色含义。
@@ -375,6 +411,25 @@ domain:
 ```yaml
 component:
   button:
+    height:
+      default: '{sharedWeb.control.height.default}'
+      sm: '{sharedWeb.control.height.sm}'
+      lg: '{sharedWeb.control.height.lg}'
+    radius:
+      sm: '{sharedWeb.control.radius.sm}'
+      default: '{sharedWeb.control.radius.default}'
+      lg: '{sharedWeb.control.radius.lg}'
+      icon: '{sharedWeb.control.radius.default}'
+    fontSize:
+      default: '{sharedWeb.control.fontSize.default}'
+      sm: ''
+    paddingX:
+      default: ''
+      sm: ''
+      lg: ''
+    gap: ''
+    iconSize: '{sharedWeb.control.iconSize.default}'
+    spinnerSize: ''
     primary:
       bg: ''
       text: ''
@@ -432,6 +487,12 @@ component:
     border: ''
     overlay: ''
 ```
+
+约束建议：
+
+- `component.*` 优先作为 alias 层，复用 shared web baseline 与 semantic token，而不是复制第二份事实值。
+- 只有组件独有或未来需要单独演进的规格，才应该放在 `component.*`，例如 `button.gap`、`button.spinnerSize`。
+- 组件颜色别名如果没有长期独立维护需求，可继续直接消费 semantic token。
 
 ## 8. Theme Alias Tokens
 
@@ -513,8 +574,9 @@ theme:
 
 1. 设计师先填写 `foundation.color`、`semantic.surface/text/brand/state`。
 2. AI 协助检查命名、dark mode 完整性与语义缺口。
-3. 再补 `domain` 与 `theme alias`，收敛多端差异。
-4. 最后补 `component` 与 implementation mapping，把规范映射到代码。
+3. 再补 shared web baseline，沉淀跨 Web 基础控件共用的控制语言。
+4. 再补 `domain` 与 `theme alias`，收敛多端差异。
+5. 最后补 `component` 与 implementation mapping，把规范映射到代码。
 
 ## 12. 待填写区
 

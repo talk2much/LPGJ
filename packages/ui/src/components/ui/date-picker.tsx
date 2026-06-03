@@ -1,18 +1,19 @@
 import * as React from 'react'
 import type { DateRange, Matcher } from 'react-day-picker'
 
-import * as PopoverPrimitive from '@radix-ui/react-popover'
 import { CalendarDays, X } from 'lucide-react'
 
 import { cn } from '../../lib/utils'
 import { Calendar } from './calendar'
 import { formControlTriggerClasses } from './form-control'
+import { Popover, PopoverContent, PopoverTrigger } from './popover'
 
 type DatePickerSharedProps = {
   className?: string
   calendarClassName?: string
   placeholder?: string
   disabled?: boolean
+  readOnly?: boolean
   disabledDates?: Matcher | Matcher[]
   clearable?: boolean
   defaultMonth?: Date
@@ -67,6 +68,7 @@ function DatePicker(props: DatePickerProps) {
     calendarClassName,
     placeholder,
     disabled = false,
+    readOnly = false,
     disabledDates,
     clearable = true,
     defaultMonth,
@@ -76,6 +78,7 @@ function DatePicker(props: DatePickerProps) {
   } = props
   const isRange = props.mode === 'range'
   const isControlled = Object.prototype.hasOwnProperty.call(props, 'value')
+  const isNonInteractive = disabled || readOnly
   const [open, setOpen] = React.useState(false)
   const [singleValue, setSingleValue] = React.useState<Date | undefined>(
     props.mode === 'range' ? undefined : props.defaultValue,
@@ -135,7 +138,7 @@ function DatePicker(props: DatePickerProps) {
       event.preventDefault()
       event.stopPropagation()
 
-      if (disabled) {
+      if (isNonInteractive) {
         return
       }
 
@@ -155,33 +158,36 @@ function DatePicker(props: DatePickerProps) {
 
       setOpen(false)
     },
-    [disabled, isControlled, isRange, props],
+    [isControlled, isNonInteractive, isRange, props],
   )
 
   return (
-    <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={setOpen}>
       <div className="relative w-full">
-        <PopoverPrimitive.Trigger asChild>
+        <PopoverTrigger asChild>
           <button
             className={cn(
               formControlTriggerClasses,
               'justify-start py-1.5 text-left font-normal',
               !hasValue && 'text-muted-foreground',
+              isNonInteractive && '[&_svg]:text-[color:var(--text-disabled)]',
               hasValue && clearable && 'pr-10',
               className,
             )}
-            disabled={disabled}
+            aria-readonly={readOnly || undefined}
+            data-readonly={readOnly ? 'true' : undefined}
+            disabled={isNonInteractive}
             type="button"
           >
             <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
             <span className="truncate">{triggerText}</span>
           </button>
-        </PopoverPrimitive.Trigger>
+        </PopoverTrigger>
         {hasValue && clearable ? (
           <button
             aria-label="清空日期"
             className="absolute top-1/2 right-3 inline-flex size-4 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            disabled={disabled}
+            disabled={isNonInteractive}
             onClick={handleClear}
             type="button"
           >
@@ -189,41 +195,37 @@ function DatePicker(props: DatePickerProps) {
           </button>
         ) : null}
       </div>
-      <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Content
-          align="start"
-          className="z-50 w-auto rounded-[var(--control-radius-default)] border bg-popover p-0 text-popover-foreground shadow-md outline-none"
-          sideOffset={4}
-        >
-          {isRange ? (
-            <Calendar
-              captionLayout={captionLayout}
-              className={calendarClassName}
-              defaultMonth={calendarDefaultMonth}
-              disabled={disabledDates}
-              mode="range"
-              numberOfMonths={2}
-              endMonth={endMonth}
-              selected={selectedRangeValue}
-              startMonth={startMonth}
-              onSelect={handleRangeSelect}
-            />
-          ) : (
-            <Calendar
-              captionLayout={captionLayout}
-              className={calendarClassName}
-              defaultMonth={calendarDefaultMonth}
-              disabled={disabledDates}
-              endMonth={endMonth}
-              mode="single"
-              selected={selectedSingleValue}
-              startMonth={startMonth}
-              onSelect={handleSingleSelect}
-            />
-          )}
-        </PopoverPrimitive.Content>
-      </PopoverPrimitive.Portal>
-    </PopoverPrimitive.Root>
+      <PopoverContent align="start" className="w-auto p-0" sideOffset={4}>
+        {isRange ? (
+          <Calendar
+            captionLayout={captionLayout}
+            className={calendarClassName}
+            defaultMonth={calendarDefaultMonth}
+            disabled={disabledDates}
+            excludeDisabled
+            mode="range"
+            numberOfMonths={2}
+            resetOnSelect
+            endMonth={endMonth}
+            selected={selectedRangeValue}
+            startMonth={startMonth}
+            onSelect={handleRangeSelect}
+          />
+        ) : (
+          <Calendar
+            captionLayout={captionLayout}
+            className={calendarClassName}
+            defaultMonth={calendarDefaultMonth}
+            disabled={disabledDates}
+            endMonth={endMonth}
+            mode="single"
+            selected={selectedSingleValue}
+            startMonth={startMonth}
+            onSelect={handleSingleSelect}
+          />
+        )}
+      </PopoverContent>
+    </Popover>
   )
 }
 

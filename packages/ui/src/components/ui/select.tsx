@@ -7,7 +7,18 @@ import { cn } from '../../lib/utils'
 import { formControlTriggerClasses } from './form-control'
 
 const Select = SelectPrimitive.Root
-const SelectValue = SelectPrimitive.Value
+
+const SelectValue = React.forwardRef<
+  React.ElementRef<typeof SelectPrimitive.Value>,
+  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Value>
+>(({ className, ...props }, ref) => (
+  <SelectPrimitive.Value
+    className={cn('text-foreground data-[placeholder]:text-muted-foreground', className)}
+    ref={ref}
+    {...props}
+  />
+))
+SelectValue.displayName = SelectPrimitive.Value.displayName
 
 const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,

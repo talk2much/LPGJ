@@ -28,11 +28,11 @@ export const States: Story = {
     <div className="flex max-w-xl flex-col gap-4">
       <Textarea {...args} />
       <Textarea
-        defaultValue="客户希望整体肤色更通透，保留衣服纹理，脸部痘印轻微处理即可。"
+        defaultValue="客户希望整体肤色更通透，保留衣服纹理，脸部痘印轻微处理即可。（只读）"
         readOnly
       />
       <Textarea aria-invalid defaultValue="请尽快处理" />
-      <Textarea disabled defaultValue="该字段当前不可编辑" />
+      <Textarea disabled defaultValue="该字段当前已禁用" />
     </div>
   ),
 }

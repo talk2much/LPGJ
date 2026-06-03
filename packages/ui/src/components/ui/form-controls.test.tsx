@@ -15,6 +15,7 @@ test('input aligns with shared form control baseline', () => {
 
   assert.match(html, /--control-height-default/)
   assert.match(html, /--control-radius-default/)
+  assert.match(html, /bg-card/)
   assert.match(html, /placeholder="请输入客户姓名"/)
 })
 
@@ -23,6 +24,7 @@ test('textarea uses multiline form control baseline', () => {
 
   assert.match(html, /min-h-24/)
   assert.match(html, /leading-6/)
+  assert.match(html, /bg-card/)
 })
 
 test('checkbox, radio and switch render accessible primitives', () => {
@@ -55,5 +57,9 @@ test('select trigger reuses shared form trigger classes', () => {
 
   assert.match(html, /--control-height-default/)
   assert.match(html, /--control-radius-default/)
+  assert.match(html, /bg-card/)
+  assert.match(html, /data-\[disabled\]:bg-muted/)
+  assert.match(html, /data-\[disabled\]:\[&_svg\]:text-\[color:var\(--text-disabled\)\]/)
+  assert.match(html, /text-foreground data-\[placeholder\]:text-muted-foreground/)
   assert.match(html, /请选择处理状态/)
 })

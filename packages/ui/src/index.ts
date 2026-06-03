@@ -33,6 +33,17 @@ export {
   DialogTrigger,
 } from './components/ui/dialog'
 export {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+  type DrawerContentProps,
+} from './components/ui/drawer'
+export {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -53,6 +64,7 @@ export {
 export { Separator } from './components/ui/separator'
 export { Skeleton } from './components/ui/skeleton'
 export { Switch } from './components/ui/switch'
+export { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from './components/ui/popover'
 export {
   Table,
   TableBody,
