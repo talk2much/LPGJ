@@ -1,43 +1,4 @@
 @import './base.css';
+@import './generated/platform-tokens.css';
 
 @source "../../../../apps/admin-web/src/**/*.{ts,tsx}";
-
-:root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #1e3a8a;
-  --primary-foreground: #ffffff;
-  --secondary: #e9eef5;
-  --secondary-foreground: #0f172a;
-  --muted: #e9eef5;
-  --muted-foreground: #64748b;
-  --accent: #dbeafe;
-  --accent-foreground: #1e3a8a;
-  --border: #dde3ea;
-  --input: #dde3ea;
-  --ring: #1e3a8a;
-}
-
-.dark {
-  --background: #0f172a;
-  --foreground: #f8fafc;
-  --card: #111827;
-  --card-foreground: #f8fafc;
-  --popover: #111827;
-  --popover-foreground: #f8fafc;
-  --primary: #93c5fd;
-  --primary-foreground: #0f172a;
-  --secondary: #1e293b;
-  --secondary-foreground: #f8fafc;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #172554;
-  --accent-foreground: #dbeafe;
-  --border: #334155;
-  --input: #334155;
-  --ring: #93c5fd;
-}

@@ -1,0 +1,13 @@
+{
+  "name": "@lpgj/tokens",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/generated/index.ts",
+    "./source": "./src/tokens.json"
+  },
+  "scripts": {
+    "build": "node ./scripts/build.mjs"
+  }
+}

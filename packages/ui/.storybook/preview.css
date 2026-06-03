@@ -1,0 +1,17 @@
+.sb-show-main,
+.sb-main-padded,
+.sbdocs,
+.sbdocs-wrapper,
+.sbdocs-preview,
+.docs-story {
+  background: var(--storybook-preview-bg, #fff);
+  color: var(--storybook-preview-fg, #0f172a);
+}
+
+.docs-story,
+.docs-story > div,
+.docs-story > div > div,
+#storybook-root {
+  min-height: 0 !important;
+  height: auto !important;
+}
