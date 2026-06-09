@@ -1,0 +1,9 @@
+.index-page {
+  padding: 40rpx;
+}
+
+.hello-text {
+  color: #1f2937;
+  font-size: 32rpx;
+  line-height: 1.5;
+}

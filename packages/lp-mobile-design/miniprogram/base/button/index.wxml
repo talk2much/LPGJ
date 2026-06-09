@@ -1,0 +1,9 @@
+<button
+  class="lp-mobile-button lp-mobile-button--{{variant}} lp-mobile-button--{{size}} {{block ? 'lp-mobile-button--block' : ''}}"
+  disabled="{{disabled || loading}}"
+  loading="{{loading}}"
+  open-type="{{openType}}"
+  bindtap="handleTap"
+>
+  <slot>{{text}}</slot>
+</button>

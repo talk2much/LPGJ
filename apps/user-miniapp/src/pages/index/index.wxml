@@ -1,0 +1,3 @@
+<view class="index-page">
+  <text class="hello-text">{{message}}</text>
+</view>

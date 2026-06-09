@@ -2,38 +2,14 @@
   "name": "staff-miniapp",
   "version": "1.0.0",
   "private": true,
-  "description": "Taro project",
-  "templateInfo": {
-    "name": "default",
-    "typescript": true,
-    "css": "sass"
-  },
+  "description": "Native WeChat Mini Program project",
   "scripts": {
-    "build:weapp": "taro build --type weapp",
-    "dev:weapp": "taro build --type weapp --watch",
-    "dev:h5": "taro build --type h5"
+    "build:weapp": "echo \"staff-miniapp native sources are not scaffolded yet\"",
+    "dev:weapp": "echo \"Open this native miniapp with WeChat DevTools after sources are scaffolded\""
   },
   "dependencies": {
-    "@antmjs/vantui": "^3.0.0",
     "@lpgj/contracts": "workspace:*",
     "@lpgj/miniapp-common": "workspace:*",
-    "@lpgj/miniapp-ui": "workspace:*",
-    "@tarojs/components": "^3.6.0",
-    "@tarojs/helper": "^3.6.0",
-    "@tarojs/react": "3.6.38",
-    "@tarojs/runtime": "^3.6.0",
-    "@tarojs/shared": "3.6.38",
-    "@tarojs/taro": "^3.6.0",
-    "react": "^18.0.0"
-  },
-  "devDependencies": {
-    "@tarojs/cli": "^3.6.0",
-    "@tarojs/plugin-framework-react": "^3.6.38",
-    "@tarojs/plugin-platform-h5": "^3.6.38",
-    "@tarojs/plugin-platform-weapp": "3.6.38",
-    "@tarojs/router": "^3.6.38",
-    "@tarojs/webpack5-runner": "^3.6.38",
-    "react-dom": "^18.0.0",
-    "typescript": "^5.0.0"
+    "@lpgj/lp-mobile-design": "workspace:*"
   }
 }

@@ -1,7 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 
-import { ThemeProvider, Toaster } from '@lpgj/ui'
+import { ThemeProvider, Toaster } from '@lpgj/lp-design'
 
 import App from './App'
 import './index.css'

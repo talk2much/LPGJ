@@ -1,0 +1,19 @@
+{
+  "name": "@lpgj/lp-mobile-design",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Native WeChat Mini Program design components",
+  "scripts": {
+    "build": "node scripts/verify-package.mjs",
+    "test": "vitest run"
+  },
+  "miniprogram": "miniprogram",
+  "files": [
+    "miniprogram"
+  ],
+  "devDependencies": {
+    "jsdom": "^21.1.2",
+    "miniprogram-simulate": "^1.6.1",
+    "vitest": "^2.1.9"
+  }
+}

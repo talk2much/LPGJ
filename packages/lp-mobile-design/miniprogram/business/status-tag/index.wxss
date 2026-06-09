@@ -1,0 +1,30 @@
+.lp-mobile-status-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44rpx;
+  padding: 0 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.lp-mobile-status-tag--neutral {
+  color: #374151;
+  background: #f3f4f6;
+}
+
+.lp-mobile-status-tag--success {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.lp-mobile-status-tag--warning {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.lp-mobile-status-tag--danger {
+  color: #991b1b;
+  background: #fee2e2;
+}

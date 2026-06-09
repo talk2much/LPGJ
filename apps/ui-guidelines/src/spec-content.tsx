@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 
+import { Badge, Button, Separator, Tooltip, TooltipContent, TooltipTrigger } from '@lpgj/lp-design'
 import {
   defaultColorTokens,
   fontTokens,
@@ -7,7 +8,6 @@ import {
   spacingTokens,
   themeColorTokens,
 } from '@lpgj/tokens'
-import { Badge, Button, Separator, Tooltip, TooltipContent, TooltipTrigger } from '@lpgj/ui'
 import {
   AlertTriangle,
   CheckCircle2,

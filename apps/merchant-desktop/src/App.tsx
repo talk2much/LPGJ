@@ -8,7 +8,7 @@ import {
   CardTitle,
   ModeToggle,
   Separator,
-} from '@lpgj/ui'
+} from '@lpgj/lp-design'
 
 function App() {
   return (
@@ -38,7 +38,7 @@ function App() {
             <CardContent className="space-y-4">
               <Separator />
               <div className="rounded-md border bg-muted p-3 text-sm text-muted-foreground">
-                后续业务页面优先从 @lpgj/ui 复用组件，避免各端重复维护 UI 基础设施。
+                后续业务页面优先从 @lpgj/lp-design 复用组件，避免各端重复维护 UI 基础设施。
               </div>
               <Button variant="outline">准备接入业务功能</Button>
             </CardContent>

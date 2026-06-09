@@ -8,7 +8,7 @@ import {
   CardTitle,
   ModeToggle,
   Separator,
-} from '@lpgj/ui'
+} from '@lpgj/lp-design'
 
 import { apiClient } from './api'
 

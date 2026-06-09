@@ -1,0 +1,11 @@
+<view class="lp-mobile-page-shell">
+  <view wx:if="{{title}}" class="lp-mobile-page-shell__title">{{title}}</view>
+  <slot name="header"></slot>
+  <view wx:if="{{loading}}" class="lp-mobile-page-shell__state">加载中</view>
+  <view wx:elif="{{errorText}}" class="lp-mobile-page-shell__state lp-mobile-page-shell__state--error">{{errorText}}</view>
+  <view wx:elif="{{emptyText}}" class="lp-mobile-page-shell__state">{{emptyText}}</view>
+  <view wx:else class="lp-mobile-page-shell__body">
+    <slot></slot>
+  </view>
+  <slot name="footer"></slot>
+</view>

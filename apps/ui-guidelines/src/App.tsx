@@ -9,7 +9,7 @@ import {
   TabsTrigger,
   TooltipProvider,
   useTheme,
-} from '@lpgj/ui'
+} from '@lpgj/lp-design'
 
 import {
   type DesignScheme,

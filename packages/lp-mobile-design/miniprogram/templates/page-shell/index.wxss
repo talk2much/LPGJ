@@ -1,0 +1,33 @@
+.lp-mobile-page-shell {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 32rpx;
+  color: #111827;
+  background: #f9fafb;
+}
+
+.lp-mobile-page-shell__title {
+  margin-bottom: 24rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lp-mobile-page-shell__body {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.lp-mobile-page-shell__state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320rpx;
+  color: #6b7280;
+  font-size: 28rpx;
+}
+
+.lp-mobile-page-shell__state--error {
+  color: #b91c1c;
+}

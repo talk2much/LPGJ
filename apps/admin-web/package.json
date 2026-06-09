@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@lpgj/contracts": "workspace:*",
-    "@lpgj/ui": "workspace:*",
+    "@lpgj/lp-design": "workspace:*",
     "@tanstack/react-query": "^5.90.21",
     "@ts-rest/core": "^3.0.0",
     "@ts-rest/react-query": "^3.52.1",

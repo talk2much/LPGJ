@@ -9,6 +9,8 @@
     "typecheck": "turbo typecheck",
     "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
     "prepare": "husky",
+    "test:frontend": "turbo test --filter=@lpgj/lp-design --filter=@lpgj/lp-mobile-design",
+    "test:backend": "turbo test --filter=server",
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui"
   },

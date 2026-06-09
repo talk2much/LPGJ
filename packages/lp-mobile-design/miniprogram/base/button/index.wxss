@@ -1,0 +1,60 @@
+.lp-mobile-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 176rpx;
+  min-height: 80rpx;
+  margin: 0;
+  padding: 0 32rpx;
+  border: 0;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.lp-mobile-button::after {
+  border: 0;
+}
+
+.lp-mobile-button--block {
+  display: flex;
+  width: 100%;
+}
+
+.lp-mobile-button--sm {
+  min-width: 128rpx;
+  min-height: 64rpx;
+  padding: 0 24rpx;
+  font-size: 24rpx;
+}
+
+.lp-mobile-button--md {
+  min-height: 80rpx;
+}
+
+.lp-mobile-button--lg {
+  min-height: 96rpx;
+  font-size: 30rpx;
+}
+
+.lp-mobile-button--primary {
+  color: #ffffff;
+  background: #111827;
+}
+
+.lp-mobile-button--secondary {
+  color: #111827;
+  background: #f3f4f6;
+}
+
+.lp-mobile-button--ghost {
+  color: #111827;
+  background: transparent;
+}
+
+.lp-mobile-button[disabled] {
+  color: #9ca3af;
+  background: #f3f4f6;
+}

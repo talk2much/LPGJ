@@ -1,13 +1,6 @@
 import { type CSSProperties, type ReactNode } from 'react'
 
 import {
-  defaultColorTokens,
-  radiusTokens,
-  spacingTokens,
-  themeColorTokens,
-  typographyTokens,
-} from '@lpgj/tokens'
-import {
   Badge,
   Button,
   Card,
@@ -23,7 +16,14 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from '@lpgj/ui'
+} from '@lpgj/lp-design'
+import {
+  defaultColorTokens,
+  radiusTokens,
+  spacingTokens,
+  themeColorTokens,
+  typographyTokens,
+} from '@lpgj/tokens'
 import {
   ArrowRight,
   Banknote,

@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@lpgj/contracts": "workspace:*",
-    "@lpgj/ui": "workspace:*",
+    "@lpgj/lp-design": "workspace:*",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },

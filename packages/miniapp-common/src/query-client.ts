@@ -1,18 +1,40 @@
-import Taro from '@tarojs/taro'
 import { ApiFetcher } from '@ts-rest/core'
 
-export const taroFetch: ApiFetcher = async (args) => {
-  const response = await Taro.request({
-    url: args.path,
-    method: args.method as any,
-    data: args.body,
-    header: args.headers,
+type WxRequestHeader = Record<string, string>
+type WxRequestMethod = 'OPTIONS' | 'GET' | 'HEAD' | 'POST' | 'PUT' | 'DELETE' | 'TRACE' | 'CONNECT'
+
+declare const wx: {
+  request: (options: {
+    url: string
+    method: WxRequestMethod
+    data?: unknown
+    header?: WxRequestHeader
+    success: (response: { statusCode: number; data: unknown; header?: WxRequestHeader }) => void
+    fail: (error: unknown) => void
+  }) => void
+  reLaunch: (options: { url: string }) => void
+}
+
+export const wxFetch: ApiFetcher = async (args) => {
+  const response = await new Promise<{
+    statusCode: number
+    data: unknown
+    header?: WxRequestHeader
+  }>((resolve, reject) => {
+    wx.request({
+      url: args.path,
+      method: normalizeRequestMethod(args.method),
+      data: args.body,
+      header: normalizeHeaders(args.headers),
+      success: resolve,
+      fail: reject,
+    })
   })
 
   return {
     status: response.statusCode,
     body: response.data,
-    headers: new Headers(response.header as Record<string, string>),
+    headers: new Headers(response.header || {}),
   }
 }
 
@@ -26,6 +48,45 @@ const normalizeBody = (body: any) => {
   } catch {
     return body
   }
+}
+
+const normalizeHeaders = (headers: HeadersInit | undefined): WxRequestHeader => {
+  if (!headers) return {}
+
+  if (headers instanceof Headers) {
+    const normalizedHeaders: WxRequestHeader = {}
+    headers.forEach((value, key) => {
+      normalizedHeaders[key] = value
+    })
+    return normalizedHeaders
+  }
+
+  if (Array.isArray(headers)) {
+    return headers.reduce<WxRequestHeader>((normalizedHeaders, [key, value]) => {
+      normalizedHeaders[key] = value
+      return normalizedHeaders
+    }, {})
+  }
+
+  return headers as WxRequestHeader
+}
+
+const normalizeRequestMethod = (method: string): WxRequestMethod => {
+  const normalizedMethod = method.toUpperCase()
+  if (
+    normalizedMethod === 'OPTIONS' ||
+    normalizedMethod === 'GET' ||
+    normalizedMethod === 'HEAD' ||
+    normalizedMethod === 'POST' ||
+    normalizedMethod === 'PUT' ||
+    normalizedMethod === 'DELETE' ||
+    normalizedMethod === 'TRACE' ||
+    normalizedMethod === 'CONNECT'
+  ) {
+    return normalizedMethod
+  }
+
+  return 'GET'
 }
 
 const isUnauthorizedResponse = (statusCode: number, body: any) => {
@@ -54,9 +115,9 @@ const getCurrentMiniappPath = (fallbackPath: string) => {
   }
 }
 
-export const createTaroApiAdapter = () => ({
+export const createNativeMiniappApiAdapter = () => ({
   baseHeaders: {},
-  api: taroFetch,
+  api: wxFetch,
 })
 
 interface AuthApiAdapterOptions {
@@ -86,17 +147,9 @@ export const createMiniappAuthApiAdapter = (options: AuthApiAdapterOptions) => {
     const redirectPath = currentPath === loginPagePath ? fallbackRedirectPath : currentPath
 
     try {
-      const navResult = Taro.reLaunch({
+      wx.reLaunch({
         url: `${loginPagePath}?redirect=${encodeURIComponent(redirectPath)}`,
       })
-      if (navResult && typeof navResult.finally === 'function') {
-        navResult.finally(() => {
-          setTimeout(() => {
-            isAuthRedirecting = false
-          }, 300)
-        })
-        return
-      }
     } catch {
       // no-op
     }
@@ -111,15 +164,23 @@ export const createMiniappAuthApiAdapter = (options: AuthApiAdapterOptions) => {
     api: async (args: Parameters<ApiFetcher>[0]): ReturnType<ApiFetcher> => {
       const accessToken = getAccessToken()
       const header = {
-        ...(args.headers || {}),
+        ...normalizeHeaders(args.headers),
         ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
       }
 
-      const response = await Taro.request({
-        url: args.path,
-        method: args.method as any,
-        data: normalizeBody(args.body),
-        header,
+      const response = await new Promise<{
+        statusCode: number
+        data: unknown
+        header?: WxRequestHeader
+      }>((resolve, reject) => {
+        wx.request({
+          url: args.path,
+          method: normalizeRequestMethod(args.method),
+          data: normalizeBody(args.body),
+          header,
+          success: resolve,
+          fail: reject,
+        })
       })
 
       if (isUnauthorizedResponse(response.statusCode, response.data)) {
@@ -129,7 +190,7 @@ export const createMiniappAuthApiAdapter = (options: AuthApiAdapterOptions) => {
       return {
         status: response.statusCode,
         body: response.data,
-        headers: new Headers(response.header as Record<string, string>),
+        headers: new Headers(response.header || {}),
       }
     },
   }

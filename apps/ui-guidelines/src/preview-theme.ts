@@ -1,7 +1,7 @@
 import { type CSSProperties, useEffect, useState } from 'react'
 
+import { type Theme } from '@lpgj/lp-design'
 import { type ThemeSemanticTokens, desktopThemeTokens, semanticThemeTokens } from '@lpgj/tokens'
-import { type Theme } from '@lpgj/ui'
 
 import { type EndpointVariant } from './design-schemes'
 

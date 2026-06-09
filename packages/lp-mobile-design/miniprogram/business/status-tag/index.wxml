@@ -1,0 +1,3 @@
+<view class="lp-mobile-status-tag lp-mobile-status-tag--{{tone}}">
+  <slot>{{text}}</slot>
+</view>

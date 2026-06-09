@@ -1,4 +1,4 @@
-import { Badge } from '@lpgj/ui'
+import { Badge } from '@lpgj/lp-design'
 
 import { type StatusTone } from './guidelines-data'
 

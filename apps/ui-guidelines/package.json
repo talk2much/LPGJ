@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@lpgj/tokens": "workspace:*",
-    "@lpgj/ui": "workspace:*",
+    "@lpgj/lp-design": "workspace:*",
     "lucide-react": "^1.17.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"

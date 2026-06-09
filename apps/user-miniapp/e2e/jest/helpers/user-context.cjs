@@ -81,11 +81,31 @@ const createUserE2EContext = () => {
     return null
   }
 
+  const waitForText = async (page, selector, expectedText, timeout = 12000) => {
+    const start = Date.now()
+    while (Date.now() - start < timeout) {
+      const el = await page.$(selector)
+      if (el) {
+        const text = await el.text()
+        if (text.includes(expectedText)) {
+          return { el, text }
+        }
+      }
+      await sleep(500)
+    }
+    const el = await page.$(selector)
+    const text = el ? await el.text() : ''
+    throw new Error(
+      `节点 ${selector} 在 ${timeout}ms 内未出现文本 ${expectedText}，当前文本: ${text || '<empty>'}`,
+    )
+  }
+
   return {
     setup,
     miniProgram: () => miniProgram,
     waitForPath,
     waitForSelector,
+    waitForText,
   }
 }
 
