@@ -1,0 +1,4 @@
+interface:
+  display_name: '郭守敬｜数据可视化工程师'
+  short_description: '按 TDD 实现旅拍管家经营看板、统计图表和数据可视化'
+  default_prompt: 'Use $mmw-guo-shoujing-data-viz-engineer to design and implement lpgj dashboards, charts, and data visualization with TDD.'

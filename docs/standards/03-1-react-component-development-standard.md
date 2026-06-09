@@ -2,15 +2,17 @@
 
 主责 Skill：`$mmw-wang-xizhi-ui-system-engineer`
 
-协作 Skill：`$mmw-lu-ban-frontend-lead`、`$mmw-zhang-zeduan-web-desktop-engineer`、`$mmw-bi-sheng-routing-form-engineer`
+协作 Skill：`$mmw-lu-ban-frontend-lead`、`$mmw-zhang-zeduan-web-desktop-engineer`、`$mmw-bi-sheng-routing-form-engineer`、`$mmw-guo-shoujing-data-viz-engineer`
 
 ## 适用范围
 
 - `packages/lp-design/src/base`、`src/business`、`src/templates` 中的 React 组件。
 - Web、Admin、Electron 共享组件。
 - 跨页面稳定复用的业务组件。
+- 跨页面稳定复用的图表容器、图例、tooltip、指标卡或数据可视化辅助组件。
 
 页面局部组件先留在目标 app 或页面目录；只有跨页面复用稳定、API 清晰、状态和文案完整后，才上移到 `packages/lp-design`。
+经营看板和具体图表表达先由 `$mmw-guo-shoujing-data-viz-engineer` 判断图表类型、数据状态和交互；需要沉淀通用组件时，再进入本规范。
 
 ## 先读什么
 

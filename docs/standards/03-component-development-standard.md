@@ -2,7 +2,7 @@
 
 主责 Skill：`$mmw-wang-xizhi-ui-system-engineer`
 
-协作 Skill：`$mmw-lu-ban-frontend-lead`、`$mmw-zhang-zeduan-web-desktop-engineer`、`$mmw-cai-lun-miniapp-engineer`、`$mmw-bi-sheng-routing-form-engineer`
+协作 Skill：`$mmw-lu-ban-frontend-lead`、`$mmw-zhang-zeduan-web-desktop-engineer`、`$mmw-cai-lun-miniapp-engineer`、`$mmw-bi-sheng-routing-form-engineer`、`$mmw-guo-shoujing-data-viz-engineer`
 
 ## 先读什么
 
@@ -27,12 +27,13 @@
 
 ## 组件分类
 
-| 类型         | 归属                                                | 示例                               |
-| ------------ | --------------------------------------------------- | ---------------------------------- |
-| 基础 UI 组件 | `packages/lp-design` 或 `packages/lp-mobile-design` | Button、Input、Dialog、Badge       |
-| 业务通用组件 | 共享包或业务模块                                    | StatusBadge、PhotoGrid、MetricCard |
-| 页面局部组件 | 页面目录                                            | 只服务单页的工具条、局部列表       |
-| 表单机制组件 | `$mmw-bi-sheng-routing-form-engineer`               | FormField、校验提示、提交状态      |
+| 类型         | 归属                                                                      | 示例                                    |
+| ------------ | ------------------------------------------------------------------------- | --------------------------------------- |
+| 基础 UI 组件 | `packages/lp-design` 或 `packages/lp-mobile-design`                       | Button、Input、Dialog、Badge            |
+| 业务通用组件 | 共享包或业务模块                                                          | StatusBadge、PhotoGrid、MetricCard      |
+| 图表辅助组件 | `$mmw-guo-shoujing-data-viz-engineer` 先定表达，再由本 Skill 判断是否上移 | ChartFrame、Legend、Tooltip、MetricCard |
+| 页面局部组件 | 页面目录                                                                  | 只服务单页的工具条、局部列表            |
+| 表单机制组件 | `$mmw-bi-sheng-routing-form-engineer`                                     | FormField、校验提示、提交状态           |
 
 ## 包分层
 

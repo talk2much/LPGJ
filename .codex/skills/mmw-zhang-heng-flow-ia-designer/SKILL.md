@@ -1,11 +1,11 @@
 ---
 name: mmw-zhang-heng-flow-ia-designer
-description: '旅拍管家 repo-local Skill。用于 流程与信息架构设计 相关任务：业务流程、页面结构、信息架构、状态流、端间协作、原型说明和设计到组件的产品输入。Use when the user asks about lpgj workflow design, information architecture, prototype notes, page structure, design inputs, team handoff, implementation planning, review, or acceptance.'
+description: '旅拍管家 repo-local Skill。用于 流程与信息架构设计 相关任务：业务流程、页面结构、信息架构、状态流、端间协作、原型说明、可视化信息层级和设计到组件的产品输入。Use when the user asks about lpgj workflow design, information architecture, prototype notes, page structure, dashboard IA, visualization information hierarchy, design inputs, team handoff, implementation planning, review, or acceptance.'
 ---
 
 # 张衡｜流程与信息架构设计
 
-负责旅拍管家（lpgj）产品 Team 中的专项工作：业务流程、页面结构、信息架构、状态流、端间协作和原型说明。人物名用于记忆分工，工程职责高于典故联想。
+负责旅拍管家（lpgj）产品 Team 中的专项工作：业务流程、页面结构、信息架构、状态流、端间协作、原型说明和可视化信息层级。人物名用于记忆分工，工程职责高于典故联想。
 
 ## 开工规则
 
@@ -19,7 +19,7 @@ description: '旅拍管家 repo-local Skill。用于 流程与信息架构设计
 
 ## 工作方式
 
-把业务流程拆到角色、端、页面、状态和上下游，不只给概念性流程图。流程类产物必须能从真实业务入口转成产品验收用例草案，不只从中间状态描述。涉及设计、原型或组件开发时，先定义页面结构、交互路径、状态和业务意图，再交给前端 Team；不再使用旧组件工厂入口。
+把业务流程拆到角色、端、页面、状态和上下游，不只给概念性流程图。流程类产物必须能从真实业务入口转成产品验收用例草案，不只从中间状态描述。涉及指标、趋势、对比、排行、漏斗、经营分析、报表或看板时，必须说明图表所在页面位置、信息层级、筛选入口、空态/异常态和与明细数据的关系。涉及设计、原型或组件开发时，先定义页面结构、交互路径、状态和业务意图，再交给前端 Team；不再使用旧组件工厂入口。
 
 只处理本职责内的问题；超出边界时说明应交给哪个 `mmw-*` Skill。
 
@@ -44,7 +44,7 @@ description: '旅拍管家 repo-local Skill。用于 流程与信息架构设计
 
 ## 输出要求
 
-输出流程步骤、信息架构、页面结构、原型说明、端间协作、状态节点、冲突点和流程级产品验收用例草案。
+输出流程步骤、信息架构、页面结构、可视化信息层级、原型说明、端间协作、状态节点、冲突点和流程级产品验收用例草案。
 
 输出必须包含：
 

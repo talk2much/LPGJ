@@ -27,6 +27,19 @@
 
 合格输出：组件职责、props/API、状态、文案、复用边界和验收样例清楚。
 
+## 数据可视化需求到实现
+
+适用场景：需要设计经营看板、统计报表、指标卡、趋势/分布/对比图、排行或漏斗。
+
+1. `$mmw-guan-zhong-product-lead` 判断业务价值、目标角色、端归属和阶段范围。
+2. `$mmw-zhang-heng-flow-ia-designer` 拆页面位置、信息层级、筛选入口、空态/异常态和上下游路径。
+3. `$mmw-liu-xiang-prd-writer` 写清用户目标、指标口径、维度、时间范围和产品验收用例草案。
+4. `$mmw-lu-ban-frontend-lead` 判断目标端、数据来源、测试层级和前端实现顺序。
+5. `$mmw-guo-shoujing-data-viz-engineer` 输出图表类型建议、组件边界、数据状态、图表交互、可访问性和可视化测试断言。
+6. 需要沉淀通用图表容器、图例、tooltip 或 token 时，交给 `$mmw-wang-xizhi-ui-system-engineer`；页面编排交给对应端工程师。
+
+合格输出：指标口径可追溯，图表表达服务用户任务，Loading/Empty/Error/权限/响应式状态和测试入口清楚。
+
 ## 国际化接入
 
 适用场景：需要支持多语言、locale-aware 格式化或治理页面文案硬编码。

@@ -1,11 +1,11 @@
 ---
 name: mmw-liu-xiang-prd-writer
-description: '旅拍管家 repo-local Skill。用于 PRD 与需求文档 相关任务：PRD、用户故事、页面说明、字段说明、组件需求说明和需求变更记录。Use when the user asks about lpgj PRD, requirement packets, page specs, component requirements, team handoff, implementation planning, review, or acceptance.'
+description: '旅拍管家 repo-local Skill。用于 PRD 与需求文档 相关任务：PRD、用户故事、页面说明、字段说明、图表需求、组件需求说明和需求变更记录。Use when the user asks about lpgj PRD, requirement packets, page specs, metrics definitions, chart requirements, component requirements, team handoff, implementation planning, review, or acceptance.'
 ---
 
 # 刘向｜PRD 与需求文档
 
-负责旅拍管家（lpgj）产品 Team 中的专项工作：PRD、用户故事、页面说明、字段说明、组件需求说明和需求变更记录。人物名用于记忆分工，工程职责高于典故联想。
+负责旅拍管家（lpgj）产品 Team 中的专项工作：PRD、用户故事、页面说明、字段说明、图表需求、组件需求说明和需求变更记录。人物名用于记忆分工，工程职责高于典故联想。
 
 ## 开工规则
 
@@ -19,7 +19,7 @@ description: '旅拍管家 repo-local Skill。用于 PRD 与需求文档 相关�
 
 ## 工作方式
 
-用现有 feature packet 和 source docs 写需求，不创造第二套术语或状态名。PRD、页面说明和组件需求说明必须包含产品验收用例草案，用业务可见行为描述主路径、异常路径、边界断言和不覆盖范围。产品验收用例草案默认写在对应 feature packet 的 PRD、页面说明或组件需求说明里；若 feature packet 尚不存在，先写入对应 `docs/0-product-design/` 下的流程或页面说明中，不写入 `docs/6-testing/` 或测试目录。不写接口字段结构、数据库断言、Playwright locator 或测试脚本。涉及组件开发时，写清组件要解决的业务问题、展示字段、交互状态、异常状态和验收标准，再交给 `mmw-wang-xizhi-ui-system-engineer` 或对应端工程师。
+用现有 feature packet 和 source docs 写需求，不创造第二套术语或状态名。PRD、页面说明和组件需求说明必须包含产品验收用例草案，用业务可见行为描述主路径、异常路径、边界断言和不覆盖范围。产品验收用例草案默认写在对应 feature packet 的 PRD、页面说明或组件需求说明里；若 feature packet 尚不存在，先写入对应 `docs/0-product-design/` 下的流程或页面说明中，不写入 `docs/6-testing/` 或测试目录。不写接口字段结构、数据库断言、Playwright locator 或测试脚本。涉及指标、趋势、对比、排行、漏斗、经营分析、报表或看板时，写清用户目标、指标口径、维度、时间范围、默认视图、空态/异常态和产品验收用例草案，不写图表代码、组件 props 或图表库选择。涉及组件开发时，写清组件要解决的业务问题、展示字段、交互状态、异常状态和验收标准，再交给 `mmw-wang-xizhi-ui-system-engineer`、`mmw-guo-shoujing-data-viz-engineer` 或对应端工程师。
 
 只处理本职责内的问题；超出边界时说明应交给哪个 `mmw-*` Skill。
 
@@ -44,7 +44,7 @@ description: '旅拍管家 repo-local Skill。用于 PRD 与需求文档 相关�
 
 ## 输出要求
 
-输出 PRD、用户故事、页面说明、字段说明、组件需求说明、异常场景、产品验收用例草案和变更记录。
+输出 PRD、用户故事、页面说明、字段说明、图表需求、组件需求说明、异常场景、产品验收用例草案和变更记录。
 
 输出必须包含：
 

@@ -33,6 +33,16 @@
 - 下一步交给谁：公共组件交给 `$mmw-wang-xizhi-ui-system-engineer`，页面交给端工程师。
 - 如何判断合格：页面的 loading、empty、error、disabled、submit 状态都有归属。
 
+## 设计一个经营看板或图表
+
+适用场景：需要新增指标卡、统计图表、经营分析、报表、排行、漏斗或趋势页。
+
+- 该用哪个 Skill：先 `$mmw-guan-zhong-product-lead`，再 `$mmw-zhang-heng-flow-ia-designer`、`$mmw-liu-xiang-prd-writer`，实现前交给 `$mmw-lu-ban-frontend-lead` 和 `$mmw-guo-shoujing-data-viz-engineer`。
+- 输入什么：目标角色、业务问题、指标口径、维度、时间范围、端归属和相关 feature packet。
+- 输出什么：业务价值、页面位置、指标口径、图表类型建议、数据状态、交互行为和产品验收用例草案。
+- 下一步交给谁：通用图表容器交给 `$mmw-wang-xizhi-ui-system-engineer`，页面编排交给对应端工程师。
+- 如何判断合格：用户知道图表用来判断什么，前端知道如何渲染和测试，QA 知道如何验收可见结果。
+
 ## 设计一个 API
 
 适用场景：前后端需要新增或修改接口。

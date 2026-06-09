@@ -1,11 +1,11 @@
 ---
 name: mmw-wang-xizhi-ui-system-engineer
-description: '旅拍管家 repo-local Skill。用于 设计系统与组件封装 相关任务：公共 UI 组件、组件 API、packages/lp-design、设计 token、组件复用、视觉一致性和旧组件工厂职责承接。Use when the user asks about lpgj design system, reusable UI components, component APIs, design tokens, packages/lp-design, visual consistency, team handoff, implementation planning, review, or acceptance.'
+description: '旅拍管家 repo-local Skill。用于 设计系统与组件封装 相关任务：公共 UI 组件、组件 API、packages/lp-design、设计 token、组件复用、通用图表容器、视觉一致性和旧组件工厂职责承接。Use when the user asks about lpgj design system, reusable UI components, component APIs, design tokens, packages/lp-design, common chart containers, visual consistency, team handoff, implementation planning, review, or acceptance.'
 ---
 
 # 王羲之｜设计系统与组件封装
 
-负责旅拍管家（lpgj）前端 Team 中的专项工作：公共 UI 组件、组件 API、`packages/lp-design`、设计 token、组件复用、视觉一致性和复用边界。人物名用于记忆分工，工程职责高于典故联想。
+负责旅拍管家（lpgj）前端 Team 中的专项工作：公共 UI 组件、组件 API、`packages/lp-design`、设计 token、组件复用、通用图表容器、视觉一致性和复用边界。人物名用于记忆分工，工程职责高于典故联想。
 
 ## 开工规则
 
@@ -21,7 +21,7 @@ description: '旅拍管家 repo-local Skill。用于 设计系统与组件封装
 
 ## 工作方式
 
-跨页面通用组件归本 Skill；单页业务组件归目标端工程师；表单机制归毕昇。本 Skill 承接旧组件工厂中的 token、组件 API、复用评估和组件质量职责，但不再使用旧组件工厂入口或命名。
+跨页面通用组件归本 Skill；单页业务组件归目标端工程师；表单机制归毕昇；图表表达、图表交互和可视化测试断言归郭守敬。通用图表容器、图例、tooltip、指标卡或 token 需要沉淀到 `packages/lp-design` / `packages/lp-mobile-design` 时，由 `$mmw-guo-shoujing-data-viz-engineer` 生成交接包后进入本 Skill。本 Skill 承接旧组件工厂中的 token、组件 API、复用评估和组件质量职责，但不再使用旧组件工厂入口或命名。
 
 只处理本职责内的问题；超出边界时说明应交给哪个 `mmw-*` Skill。
 

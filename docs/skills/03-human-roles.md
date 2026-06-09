@@ -15,23 +15,23 @@
 
 ## 产品经理
 
-适用场景：需求判断、端边界、流程、PRD、文案。
+适用场景：需求判断、端边界、流程、PRD、文案、数据可视化业务口径。
 
 - 先叫：`$mmw-guan-zhong-product-lead`
-- 常用协作：`$mmw-zhang-heng-flow-ia-designer`、`$mmw-liu-xiang-prd-writer`、`$mmw-li-qingzhao-copywriter`
+- 常用协作：`$mmw-zhang-heng-flow-ia-designer`、`$mmw-liu-xiang-prd-writer`、`$mmw-li-qingzhao-copywriter`；涉及指标、趋势、报表或经营看板时交给 `$mmw-guo-shoujing-data-viz-engineer`
 - 输入：用户诉求、业务背景、产品总览、feature packet。
-- 输出：产品结论、页面结构、PRD、文案和验收口径。
+- 输出：产品结论、页面结构、PRD、文案、指标口径和验收口径。
 - 下一步：交给后端、前端、测试 Lead。
 - 合格标准：能回答做什么、给谁用、放哪端、为什么。
 
 ## 设计师
 
-适用场景：页面结构、原型说明、组件需求、状态文案。
+适用场景：页面结构、原型说明、组件需求、状态文案、可视化信息层级。
 
 - 先叫：`$mmw-zhang-heng-flow-ia-designer`
-- 常用协作：`$mmw-liu-xiang-prd-writer`、`$mmw-li-qingzhao-copywriter`、`$mmw-wang-xizhi-ui-system-engineer`
+- 常用协作：`$mmw-liu-xiang-prd-writer`、`$mmw-li-qingzhao-copywriter`、`$mmw-wang-xizhi-ui-system-engineer`、`$mmw-guo-shoujing-data-viz-engineer`
 - 输入：用户路径、页面目标、状态、已有 UI spec。
-- 输出：页面结构、交互状态、组件需求、文案。
+- 输出：页面结构、交互状态、组件需求、图表信息层级、文案。
 - 下一步：交给前端 Lead 或组件 Skill。
 - 合格标准：前端能据此拆页面和组件，测试能据此写验收。
 
@@ -48,12 +48,12 @@
 
 ## 前端工程师
 
-适用场景：页面、组件、表单、路由、小程序。
+适用场景：页面、组件、表单、路由、小程序、数据可视化。
 
 - 先叫：`$mmw-lu-ban-frontend-lead`
-- 常用协作：`$mmw-wang-xizhi-ui-system-engineer`、`$mmw-zhang-zeduan-web-desktop-engineer`、`$mmw-cai-lun-miniapp-engineer`、`$mmw-bi-sheng-routing-form-engineer`
+- 常用协作：`$mmw-wang-xizhi-ui-system-engineer`、`$mmw-zhang-zeduan-web-desktop-engineer`、`$mmw-cai-lun-miniapp-engineer`、`$mmw-bi-sheng-routing-form-engineer`、`$mmw-guo-shoujing-data-viz-engineer`
 - 输入：PRD、UI spec、API 契约、页面状态。
-- 输出：组件拆分、页面方案、状态管理、表单机制和验证命令。
+- 输出：组件拆分、页面方案、状态管理、表单机制、图表交互和验证命令。
 - 下一步：交给测试或后端联调。
 - 合格标准：端边界清楚，状态、空态、错误态完整。
 

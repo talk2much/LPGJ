@@ -2,7 +2,7 @@
 
 主责 Skill：`$mmw-lu-ban-frontend-lead`
 
-协作 Skill：`$mmw-li-qingzhao-copywriter`、`$mmw-wang-xizhi-ui-system-engineer`、`$mmw-zhang-zeduan-web-desktop-engineer`、`$mmw-cai-lun-miniapp-engineer`、`$mmw-bao-zheng-qa-lead`
+协作 Skill：`$mmw-li-qingzhao-copywriter`、`$mmw-wang-xizhi-ui-system-engineer`、`$mmw-zhang-zeduan-web-desktop-engineer`、`$mmw-cai-lun-miniapp-engineer`、`$mmw-guo-shoujing-data-viz-engineer`、`$mmw-bao-zheng-qa-lead`
 
 ## 定位
 
@@ -18,6 +18,7 @@
 | `$mmw-wang-xizhi-ui-system-engineer`     | 维护 `packages/lp-design` / `packages/lp-mobile-design` 默认文案、fallback 和组件级格式化 | 不把业务页面文案固化进基础组件               |
 | `$mmw-zhang-zeduan-web-desktop-engineer` | 在 Web/Admin/Electron 页面中使用 app messages 和 `I18nProvider`                           | 不在页面 JSX 中散落可翻译硬编码              |
 | `$mmw-cai-lun-miniapp-engineer`          | 在原生小程序侧规划 locale 数据结构和组件默认文案                                          | 不照搬 React i18n API 到小程序               |
+| `$mmw-guo-shoujing-data-viz-engineer`    | 规划图表标题、图例、tooltip、时间范围、数字/金额/百分比格式化的 locale 边界               | 不把指标口径或翻译资源写进图表组件           |
 | `$mmw-bao-zheng-qa-lead`                 | 验收 locale、fallback、日期/金额格式、长文案布局和硬编码风险                              | 不替产品或前端补翻译                         |
 
 ## 实现原则
@@ -32,6 +33,7 @@
 - 翻译 key 使用稳定命名，例如 `admin.api.refresh`、`merchant.card.title`。
 - 缺失翻译时 fallback 顺序为：当前 locale app messages、当前 locale 默认 messages、`zh-CN` app messages、`zh-CN` 默认 messages、原 key。
 - 日期、时间、金额、数字不得手写字符串拼接格式；应通过 locale-aware formatter。
+- 图表标题、图例、tooltip、坐标轴、数据标签和时间范围文案不得手写固定语言或固定格式。
 - 英文文案不得作为中文默认页面的替代品；中文基准文案仍由产品文案负责。
 
 ## 组件要求
