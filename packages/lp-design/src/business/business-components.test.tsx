@@ -131,13 +131,13 @@ describe('business components', () => {
       />,
     )
 
-    await user.click(screen.getByRole('button', { name: '选择文件夹' }))
+    expect(screen.getByRole('button', { name: '选择文件夹' })).toBeDisabled()
     await user.click(screen.getByRole('button', { name: '重试' }))
     await user.click(screen.getByRole('button', { name: '移除' }))
 
     expect(screen.getByRole('region', { name: '底片上传' })).toBeVisible()
     expect(screen.getByText('订单已归档，不能继续上传')).toBeVisible()
-    expect(onBrowse).toHaveBeenCalledTimes(1)
+    expect(onBrowse).not.toHaveBeenCalled()
     expect(onRetry).toHaveBeenCalledTimes(1)
     expect(onRemove).toHaveBeenCalledTimes(1)
   })

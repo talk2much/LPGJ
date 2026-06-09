@@ -12,7 +12,7 @@ last_updated: 2026-06-09
 
 ## 1. 结论
 
-`packages/lp-design` 继续保持 `base / business / templates` 三层。本轮只规划组件职责、复用边界和验收口径，不实现组件，不改 token，不做 Demo。
+`packages/lp-design` 继续保持 `base / business / templates` 三层。本文档记录组件职责、复用边界和验收口径；当前本轮规划组件已进入实现范围，但仍不改 token，不做 Demo。
 
 产品侧组件需求说明见 [lp-design 组件需求说明](./lp-design-component-requirements.md)。后续公共组件实现必须先能追溯到该需求说明或等价页面说明，再进入组件 API、TSDoc 和测试断言设计。
 

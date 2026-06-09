@@ -51,6 +51,8 @@ function UploadDropzone({
   uploading = false,
   ...props
 }: UploadDropzoneProps) {
+  const isBrowseDisabled = disabled || uploading || Boolean(disabledReason)
+
   return (
     <div
       aria-busy={uploading || undefined}
@@ -67,7 +69,7 @@ function UploadDropzone({
         <p className="text-sm font-medium text-foreground">拖拽底片到这里，或选择文件夹</p>
         {disabledReason ? <p className="text-sm text-muted-foreground">{disabledReason}</p> : null}
         <Button
-          disabled={disabled || uploading}
+          disabled={isBrowseDisabled}
           loading={uploading}
           onClick={onBrowse}
           variant="outline"
