@@ -15,6 +15,7 @@
 - 后端 Team 的实现型任务默认采用 TDD：先读取 `docs/standards/16-backend-testing-standard.md` 并选定 16-x 子规范，把业务规则、API 契约、权限、状态机和数据一致性要求转成测试断言，先写或更新失败测试，再写实现，最后重构和跑最小验证。
 - 前端 Team 只在接口调用、表单提交、错误映射和联调时读取 contracts，不重新定义 API。
 - 前端 Team 的实现型任务严格采用 TDD：先把组件状态、页面行为、表单校验、API 错误映射、权限可见性和小程序端能力转成测试断言，先写或更新失败测试，再写实现，最后重构和跑最小验证。
+- 涉及国际化、多语言、日期/金额/数字格式或界面文案承载时，读取 `docs/standards/17-internationalization-standard.md`；默认语言仍为简体中文，但 app 和共享组件必须保留 locale、messages 和 fallback 边界。
 - 测试 Team 只在契约一致性、接口断言和联调验证时读取 contracts。
 - 运维 Team 关注环境、CI、部署、监控、备份、发布和回滚。
 - 涉及产物规范时，读取 `docs/standards/README.md` 并进入对应 Team 的规范。
@@ -46,14 +47,14 @@ mmw
 
 ## Team 与工作规范
 
-| Team          | 必读规范                                                                                                                                                                                                                                                           | 适用 Skill                                                                                                                                                                     |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 产品 Team     | `docs/standards/01-product-prd-standard.md`、`docs/standards/02-design-handoff-standard.md`、`docs/standards/11-copywriting-standard.md`                                                                                                                           | `mmw-guan-zhong-product-lead`、`mmw-zhang-heng-flow-ia-designer`、`mmw-liu-xiang-prd-writer`、`mmw-li-qingzhao-copywriter`                                                     |
-| 项目管理 Team | `docs/standards/10-project-management-standard.md`                                                                                                                                                                                                                 | `mmw-shang-yang-project-lead`、`mmw-fan-li-roadmap-planner`、`mmw-zhang-yi-change-manager`、`mmw-su-qin-stakeholder-coordinator`、`mmw-wei-zheng-risk-auditor`                 |
-| 后端 Team     | `docs/standards/05-backend-implementation-standard.md`、`docs/standards/06-api-contract-standard.md`、`docs/standards/07-database-modeling-standard.md`、`docs/standards/16-backend-testing-standard.md`                                                           | `mmw-zhuge-liang-backend-lead`、`mmw-liu-hui-database-architect`、`mmw-shen-kuo-api-engineer`、`mmw-han-fei-permission-engineer`、`mmw-li-bing-domain-state-engineer`          |
-| 前端 Team     | `docs/standards/03-component-development-standard.md`、`docs/standards/04-frontend-implementation-standard.md`、`docs/standards/13-page-development-standard.md`、`docs/standards/14-form-development-standard.md`、`docs/standards/02-design-handoff-standard.md` | `mmw-lu-ban-frontend-lead`、`mmw-wang-xizhi-ui-system-engineer`、`mmw-zhang-zeduan-web-desktop-engineer`、`mmw-cai-lun-miniapp-engineer`、`mmw-bi-sheng-routing-form-engineer` |
-| 测试 Team     | `docs/standards/08-qa-acceptance-standard.md`                                                                                                                                                                                                                      | `mmw-bao-zheng-qa-lead`、`mmw-di-renjie-acceptance-planner`、`mmw-ji-yun-contract-tester`、`mmw-bian-que-regression-diagnostician`、`mmw-sima-qian-evidence-archivist`         |
-| 运维 Team     | `docs/standards/09-release-ops-standard.md`                                                                                                                                                                                                                        | `mmw-yu-the-great-ops-lead`、`mmw-li-shizhen-env-config`、`mmw-cai-xiang-ci-engineer`、`mmw-xu-guangqi-observability`、`mmw-yan-zhenqing-release-archivist`                    |
+| Team          | 必读规范                                                                                                                                                                                                                                                                                                                 | 适用 Skill                                                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 产品 Team     | `docs/standards/01-product-prd-standard.md`、`docs/standards/02-design-handoff-standard.md`、`docs/standards/11-copywriting-standard.md`                                                                                                                                                                                 | `mmw-guan-zhong-product-lead`、`mmw-zhang-heng-flow-ia-designer`、`mmw-liu-xiang-prd-writer`、`mmw-li-qingzhao-copywriter`                                                     |
+| 项目管理 Team | `docs/standards/10-project-management-standard.md`                                                                                                                                                                                                                                                                       | `mmw-shang-yang-project-lead`、`mmw-fan-li-roadmap-planner`、`mmw-zhang-yi-change-manager`、`mmw-su-qin-stakeholder-coordinator`、`mmw-wei-zheng-risk-auditor`                 |
+| 后端 Team     | `docs/standards/05-backend-implementation-standard.md`、`docs/standards/06-api-contract-standard.md`、`docs/standards/07-database-modeling-standard.md`、`docs/standards/16-backend-testing-standard.md`                                                                                                                 | `mmw-zhuge-liang-backend-lead`、`mmw-liu-hui-database-architect`、`mmw-shen-kuo-api-engineer`、`mmw-han-fei-permission-engineer`、`mmw-li-bing-domain-state-engineer`          |
+| 前端 Team     | `docs/standards/03-component-development-standard.md`、`docs/standards/04-frontend-implementation-standard.md`、`docs/standards/13-page-development-standard.md`、`docs/standards/14-form-development-standard.md`、`docs/standards/02-design-handoff-standard.md`、`docs/standards/17-internationalization-standard.md` | `mmw-lu-ban-frontend-lead`、`mmw-wang-xizhi-ui-system-engineer`、`mmw-zhang-zeduan-web-desktop-engineer`、`mmw-cai-lun-miniapp-engineer`、`mmw-bi-sheng-routing-form-engineer` |
+| 测试 Team     | `docs/standards/08-qa-acceptance-standard.md`                                                                                                                                                                                                                                                                            | `mmw-bao-zheng-qa-lead`、`mmw-di-renjie-acceptance-planner`、`mmw-ji-yun-contract-tester`、`mmw-bian-que-regression-diagnostician`、`mmw-sima-qian-evidence-archivist`         |
+| 运维 Team     | `docs/standards/09-release-ops-standard.md`                                                                                                                                                                                                                                                                              | `mmw-yu-the-great-ops-lead`、`mmw-li-shizhen-env-config`、`mmw-cai-xiang-ci-engineer`、`mmw-xu-guangqi-observability`、`mmw-yan-zhenqing-release-archivist`                    |
 
 ## 设计、原型和组件开发归属
 
@@ -88,6 +89,17 @@ mmw
 | QA 验收  | `mmw-bao-zheng-qa-lead`                                                       | 组件验收结论：测试命令、覆盖率四项数据、未覆盖范围、风险判断、通过/有条件通过/不通过        | 不替前端改组件 API，不用产品验收用例草案替代正式测试计划和执行证据 |
 
 公共组件进入 `packages/lp-design` 或 `packages/lp-mobile-design` 前，必须先有产品侧组件需求说明或等价页面说明；缺少产品输入时，前端 Team 只能提出待确认项，不能自行补写业务规则。组件实现完成后，QA Team 的验收结论必须引用实际测试输出；`lp-design` 的 coverage 门禁按 `docs/standards/15-2-web-component-testing-standard.md` 执行。
+
+## 国际化职责链路
+
+国际化相关任务按以下职责拆分：
+
+- 产品负责人裁决支持哪些语言、端和阶段范围。
+- 文案负责人输出中文基准文案、术语表和翻译语气。
+- 前端负责人统筹 app 级 `I18nProvider`、messages、locale 传递和验证命令。
+- 设计系统工程师维护 `lp-design` / `lp-mobile-design` 的通用 fallback 文案与组件级格式化。
+- 端工程师把页面文案放入 app messages，不把可翻译文本散落在 JSX。
+- QA 负责人验收 locale、fallback、格式化、长文案布局和硬编码风险。
 
 ## 与保留旧技能的关系
 

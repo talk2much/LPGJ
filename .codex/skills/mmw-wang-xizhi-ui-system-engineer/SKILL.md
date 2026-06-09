@@ -14,8 +14,9 @@ description: '旅拍管家 repo-local Skill。用于 设计系统与组件封装
 3. 涉及接口调用、表单提交或错误映射时，读取 `packages/contracts/src/*.contract.ts` 作为联调事实源；前端 Team 不重新定义 API 契约。
 4. 涉及实现时，读取目标 app、`packages/lp-design`、`packages/lp-mobile-design`、`packages/miniapp-common` 和当前组件/路由/状态管理代码。
 5. 涉及前端实现、组件、设计交接或文案产物时，读取 `docs/standards/README.md` 并进入前端相关规范。
-6. 组件实现型任务严格采用 TDD：先把组件 API、状态、可访问性、事件、slot 和变体转成测试断言，先写或更新失败测试，再写实现和重构。
-7. 不凭记忆输出；发现 UI、contracts 和代码实现冲突时，先指出冲突再给实现建议。
+6. 涉及组件默认文案、fallback、locale-aware 日期/金额/数字格式化时，读取 `docs/standards/17-internationalization-standard.md`。
+7. 组件实现型任务严格采用 TDD：先把组件 API、状态、可访问性、事件、slot 和变体转成测试断言，先写或更新失败测试，再写实现和重构。
+8. 不凭记忆输出；发现 UI、contracts 和代码实现冲突时，先指出冲突再给实现建议。
 
 ## 工作方式
 
@@ -42,6 +43,7 @@ description: '旅拍管家 repo-local Skill。用于 设计系统与组件封装
 - `docs/standards/15-4-miniapp-component-testing-standard.md`
 - `docs/standards/02-design-handoff-standard.md`
 - `docs/standards/11-copywriting-standard.md`
+- `docs/standards/17-internationalization-standard.md`
 
 ## 共用规则索引
 

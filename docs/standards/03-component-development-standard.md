@@ -61,6 +61,7 @@
 - 状态清单：Default、Loading、Empty、Error、Disabled、Selected / Active、Readonly 中适用的状态。
 - 交互行为：用户动作、反馈、确认、取消、失败后保留什么。
 - 文案：标题、按钮、空态、错误态、禁用原因和确认提示。
+- 国际化边界：默认 fallback 文案、页面传入文案、locale-aware 日期/金额/数字格式化。
 - 视觉规则或 token：设计 token、尺寸、密度、可访问性要求。
 - 不应内置的业务规则：API 请求、权限、状态机、计费、租户、订单流转和持久化边界。
 - 验收口径：产品验收用例草案、组件测试范围、最小验证命令。
@@ -79,7 +80,7 @@
 - Selected / Active。
 - Readonly。
 
-状态文案由 `$mmw-li-qingzhao-copywriter` 提供或校验。
+状态文案由 `$mmw-li-qingzhao-copywriter` 提供或校验。带默认文案的 Web 共享组件必须通过 `packages/lp-design` 的 i18n 能力读取 fallback；业务语境强的文案由页面 messages 传入。
 
 ## 可访问性规范
 

@@ -35,6 +35,7 @@
 | 公共组件、组件 API、设计系统 | `docs/standards/03-component-development-standard.md` | `$mmw-wang-xizhi-ui-system-engineer`                                      |
 | 页面结构、页面状态、端适配   | `docs/standards/13-page-development-standard.md`      | `$mmw-zhang-zeduan-web-desktop-engineer`、`$mmw-cai-lun-miniapp-engineer` |
 | 表单 schema、校验、提交反馈  | `docs/standards/14-form-development-standard.md`      | `$mmw-bi-sheng-routing-form-engineer`                                     |
+| 国际化、messages、格式化     | `docs/standards/17-internationalization-standard.md`  | `$mmw-lu-ban-frontend-lead`、对应端工程师、组件 Skill                     |
 
 实现型任务还必须先按 `docs/standards/15-frontend-testing-standard.md` 选定测试层级：Web 组件、Web 页面行为、小程序组件实例行为或 E2E。
 
@@ -49,7 +50,8 @@
 5. 状态处理。
 6. 表单和校验。
 7. 权限和可见性。
-8. 验证命令。
+8. 国际化：locale、messages、fallback、日期/金额/数字格式化。
+9. 验证命令。
 
 ## 端技术边界
 
@@ -64,6 +66,7 @@
 - 不在公共展示组件内请求业务 API。
 - 不把页面局部组件提前放进 design 包；只有跨页面复用稳定后才上移。
 - 错误态、空态、加载态、禁用态和提交态必须有明确处理。
+- Web/Admin/Electron 页面新增可见文案时，必须进入 app messages 或组件语义 props，不在 JSX 中散落可翻译硬编码。
 - 接口字段、表单提交和错误映射必须对齐 `packages/contracts/src/*.contract.ts`。
 - 实现代码必须有先于实现或同步补齐的测试断言；无测试时必须记录原因和补测入口。
 

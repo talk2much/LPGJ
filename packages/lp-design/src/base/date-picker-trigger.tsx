@@ -21,6 +21,8 @@ type DatePickerTriggerProps = {
   readOnly: boolean
   /** 点击清空按钮时触发。 */
   onClear: (event: React.MouseEvent<HTMLButtonElement>) => void
+  /** 清空按钮可访问名称。 */
+  clearLabel: string
 }
 
 /** DatePicker 内部使用的触发器和清空按钮组合。 */
@@ -32,6 +34,7 @@ function DatePickerTrigger({
   onClear,
   readOnly,
   triggerText,
+  clearLabel,
 }: DatePickerTriggerProps) {
   const isNonInteractive = disabled || readOnly
 
@@ -58,7 +61,7 @@ function DatePickerTrigger({
       </PopoverTrigger>
       {hasValue && clearable ? (
         <button
-          aria-label="清空日期"
+          aria-label={clearLabel}
           className="absolute top-1/2 right-3 inline-flex size-4 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           disabled={isNonInteractive}
           onClick={onClear}

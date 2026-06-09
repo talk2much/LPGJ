@@ -6,18 +6,19 @@ Skill 是角色化工作流入口，不是事实源。事实源仍然是仓库�
 
 ## 快速选择
 
-| 我要做什么                     | 先叫哪个 Skill                      | 常见后续 Skill                                                                 |
-| ------------------------------ | ----------------------------------- | ------------------------------------------------------------------------------ |
-| 判断功能该不该做、放在哪端     | `$mmw-guan-zhong-product-lead`      | `$mmw-zhang-heng-flow-ia-designer`、`$mmw-liu-xiang-prd-writer`                |
-| 调研旅拍行业或竞品做法         | `$mmw-xu-xiake-business-researcher` | `$mmw-guan-zhong-product-lead`                                                 |
-| 设计流程、页面结构或原型说明   | `$mmw-zhang-heng-flow-ia-designer`  | `$mmw-liu-xiang-prd-writer`、`$mmw-lu-ban-frontend-lead`                       |
-| 写 PRD、页面说明、组件需求     | `$mmw-liu-xiang-prd-writer`         | `$mmw-wang-xizhi-ui-system-engineer`、`$mmw-zhang-zeduan-web-desktop-engineer` |
-| 写页面、按钮、状态、错误文案   | `$mmw-li-qingzhao-copywriter`       | `$mmw-wang-xizhi-ui-system-engineer`、`$mmw-cai-lun-miniapp-engineer`          |
-| 拆项目计划、里程碑、风险       | `$mmw-shang-yang-project-lead`      | `$mmw-fan-li-roadmap-planner`、`$mmw-wei-zheng-risk-auditor`                   |
-| 设计后端模型、接口、权限、状态 | `$mmw-zhuge-liang-backend-lead`     | `$mmw-liu-hui-database-architect`、`$mmw-shen-kuo-api-engineer`                |
-| 实现页面、组件、小程序能力     | `$mmw-lu-ban-frontend-lead`         | `$mmw-wang-xizhi-ui-system-engineer`、`$mmw-cai-lun-miniapp-engineer`          |
-| 做验收计划、回归、证据报告     | `$mmw-bao-zheng-qa-lead`            | `$mmw-di-renjie-acceptance-planner`、`$mmw-sima-qian-evidence-archivist`       |
-| 准备环境、发布、监控、回滚     | `$mmw-yu-the-great-ops-lead`        | `$mmw-cai-xiang-ci-engineer`、`$mmw-xu-guangqi-observability`                  |
+| 我要做什么                     | 先叫哪个 Skill                      | 常见后续 Skill                                                                                |
+| ------------------------------ | ----------------------------------- | --------------------------------------------------------------------------------------------- |
+| 判断功能该不该做、放在哪端     | `$mmw-guan-zhong-product-lead`      | `$mmw-zhang-heng-flow-ia-designer`、`$mmw-liu-xiang-prd-writer`                               |
+| 调研旅拍行业或竞品做法         | `$mmw-xu-xiake-business-researcher` | `$mmw-guan-zhong-product-lead`                                                                |
+| 设计流程、页面结构或原型说明   | `$mmw-zhang-heng-flow-ia-designer`  | `$mmw-liu-xiang-prd-writer`、`$mmw-lu-ban-frontend-lead`                                      |
+| 写 PRD、页面说明、组件需求     | `$mmw-liu-xiang-prd-writer`         | `$mmw-wang-xizhi-ui-system-engineer`、`$mmw-zhang-zeduan-web-desktop-engineer`                |
+| 写页面、按钮、状态、错误文案   | `$mmw-li-qingzhao-copywriter`       | `$mmw-wang-xizhi-ui-system-engineer`、`$mmw-cai-lun-miniapp-engineer`                         |
+| 做国际化、语言包、locale 接入  | `$mmw-lu-ban-frontend-lead`         | `$mmw-li-qingzhao-copywriter`、`$mmw-wang-xizhi-ui-system-engineer`、`$mmw-bao-zheng-qa-lead` |
+| 拆项目计划、里程碑、风险       | `$mmw-shang-yang-project-lead`      | `$mmw-fan-li-roadmap-planner`、`$mmw-wei-zheng-risk-auditor`                                  |
+| 设计后端模型、接口、权限、状态 | `$mmw-zhuge-liang-backend-lead`     | `$mmw-liu-hui-database-architect`、`$mmw-shen-kuo-api-engineer`                               |
+| 实现页面、组件、小程序能力     | `$mmw-lu-ban-frontend-lead`         | `$mmw-wang-xizhi-ui-system-engineer`、`$mmw-cai-lun-miniapp-engineer`                         |
+| 做验收计划、回归、证据报告     | `$mmw-bao-zheng-qa-lead`            | `$mmw-di-renjie-acceptance-planner`、`$mmw-sima-qian-evidence-archivist`                      |
+| 准备环境、发布、监控、回滚     | `$mmw-yu-the-great-ops-lead`        | `$mmw-cai-xiang-ci-engineer`、`$mmw-xu-guangqi-observability`                                 |
 
 ## 手册目录
 

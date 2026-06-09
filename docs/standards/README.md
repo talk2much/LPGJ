@@ -29,6 +29,7 @@
 | [表单开发规范](./14-form-development-standard.md)                    | `$mmw-bi-sheng-routing-form-engineer`                                     | `$mmw-lu-ban-frontend-lead`、`$mmw-wang-xizhi-ui-system-engineer`、`$mmw-shen-kuo-api-engineer`                                                                                  | 表单 schema、校验、提交态、错误映射      |
 | [前端测试规范入口](./15-frontend-testing-standard.md)                | `$mmw-lu-ban-frontend-lead`                                               | `$mmw-wang-xizhi-ui-system-engineer`、`$mmw-zhang-zeduan-web-desktop-engineer`、`$mmw-cai-lun-miniapp-engineer`、`$mmw-bi-sheng-routing-form-engineer`、`$mmw-bao-zheng-qa-lead` | 前端测试入口、分层子规范、TDD 和验证命令 |
 | [后端测试规范入口](./16-backend-testing-standard.md)                 | `$mmw-zhuge-liang-backend-lead`                                           | `$mmw-shen-kuo-api-engineer`、`$mmw-liu-hui-database-architect`、`$mmw-han-fei-permission-engineer`、`$mmw-li-bing-domain-state-engineer`、`$mmw-ji-yun-contract-tester`         | 后端测试入口、分层子规范、TDD 和验证命令 |
+| [国际化实现规范](./17-internationalization-standard.md)              | `$mmw-lu-ban-frontend-lead`                                               | `$mmw-li-qingzhao-copywriter`、`$mmw-wang-xizhi-ui-system-engineer`、`$mmw-zhang-zeduan-web-desktop-engineer`、`$mmw-cai-lun-miniapp-engineer`、`$mmw-bao-zheng-qa-lead`         | locale、messages、fallback、格式化和验收 |
 
 ## 外部最佳实践来源
 

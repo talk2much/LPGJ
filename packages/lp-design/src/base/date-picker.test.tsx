@@ -2,11 +2,13 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
+import { I18nProvider } from '../i18n/i18n-provider'
 import { DatePicker, formatDateRangeValue, formatDateValue } from './date-picker'
 
 describe('date picker formatting helpers', () => {
   it('formats single date and complete range text', () => {
     expect(formatDateValue(new Date('2026-06-02'))).toBe('2026/06/02')
+    expect(formatDateValue(new Date('2026-06-02'), 'en-US')).toBe('06/02/2026')
     expect(
       formatDateRangeValue({
         from: new Date('2026-06-02'),
@@ -21,6 +23,14 @@ describe('date picker formatting helpers', () => {
         from: new Date('2026-06-02'),
       }),
     ).toBe('2026/06/02 - 结束日期')
+    expect(
+      formatDateRangeValue(
+        {
+          from: new Date('2026-06-02'),
+        },
+        'en-US',
+      ),
+    ).toBe('06/02/2026 - End date')
   })
 
   it('formats missing single and range values as empty text', () => {
@@ -72,6 +82,19 @@ describe('DatePicker', () => {
 
     expect(screen.getByRole('button', { name: '选择日期' })).toBeVisible()
     expect(screen.getByRole('button', { name: '选择日期范围' })).toBeVisible()
+  })
+
+  it('uses localized placeholders and clear action labels', () => {
+    render(
+      <I18nProvider locale="en-US">
+        <DatePicker value={new Date('2026-06-02')} />
+        <DatePicker mode="range" />
+      </I18nProvider>,
+    )
+
+    expect(screen.getByRole('button', { name: '06/02/2026' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Clear date' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Select date range' })).toBeVisible()
   })
 
   it('clears uncontrolled single and range values back to their placeholders', async () => {

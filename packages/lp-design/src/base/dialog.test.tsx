@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
+import { I18nProvider } from '../i18n/i18n-provider'
 import {
   Dialog,
   DialogContent,
@@ -38,5 +39,27 @@ describe('Dialog', () => {
     expect(screen.getByText('提交后不可撤回。')).toBeVisible()
     expect(screen.getByText('底部操作')).toBeVisible()
     expect(screen.getByRole('button', { name: '关闭' })).toBeVisible()
+  })
+
+  it('uses localized close label from the i18n provider', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <I18nProvider locale="en-US">
+        <Dialog>
+          <DialogTrigger>Open dialog</DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Archive merchant</DialogTitle>
+              <DialogDescription>Archive the selected merchant.</DialogDescription>
+            </DialogHeader>
+          </DialogContent>
+        </Dialog>
+      </I18nProvider>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Open dialog' }))
+
+    expect(screen.getByRole('button', { name: 'Close' })).toBeVisible()
   })
 })

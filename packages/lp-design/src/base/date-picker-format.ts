@@ -1,25 +1,36 @@
 import type { DateRange } from 'react-day-picker'
 
-const dateFormatter = new Intl.DateTimeFormat('zh-CN', {
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-})
+import type { Locale } from '../i18n'
 
-function formatDateValue(value?: Date) {
-  return value ? dateFormatter.format(value) : ''
+const defaultLocale: Locale = 'zh-CN'
+
+const rangeEndLabels: Record<Locale, string> = {
+  'en-US': 'End date',
+  'zh-CN': '结束日期',
 }
 
-function formatDateRangeValue(value?: DateRange) {
+function createDateFormatter(locale: Locale) {
+  return new Intl.DateTimeFormat(locale, {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  })
+}
+
+function formatDateValue(value?: Date, locale: Locale = defaultLocale) {
+  return value ? createDateFormatter(locale).format(value) : ''
+}
+
+function formatDateRangeValue(value?: DateRange, locale: Locale = defaultLocale) {
   if (!value?.from) {
     return ''
   }
 
   if (!value.to) {
-    return `${formatDateValue(value.from)} - 结束日期`
+    return `${formatDateValue(value.from, locale)} - ${rangeEndLabels[locale]}`
   }
 
-  return `${formatDateValue(value.from)} - ${formatDateValue(value.to)}`
+  return `${formatDateValue(value.from, locale)} - ${formatDateValue(value.to, locale)}`
 }
 
 export { formatDateRangeValue, formatDateValue }

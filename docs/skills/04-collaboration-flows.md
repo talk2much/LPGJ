@@ -27,6 +27,19 @@
 
 合格输出：组件职责、props/API、状态、文案、复用边界和验收样例清楚。
 
+## 国际化接入
+
+适用场景：需要支持多语言、locale-aware 格式化或治理页面文案硬编码。
+
+1. `$mmw-guan-zhong-product-lead` 裁决支持语言、端范围和阶段边界。
+2. `$mmw-li-qingzhao-copywriter` 输出中文基准文案、术语表和翻译语气。
+3. `$mmw-lu-ban-frontend-lead` 设计 app 级 locale、messages、fallback 和验证命令。
+4. `$mmw-wang-xizhi-ui-system-engineer` 处理共享组件默认文案和组件级格式化。
+5. 对应端工程师接入 app messages，不把可翻译文案散落在 JSX。
+6. `$mmw-bao-zheng-qa-lead` 验收 locale 切换、fallback、日期/金额/数字格式和长文案布局。
+
+合格输出：默认简体中文不受影响，目标 locale 可切换，缺失 key 有 fallback，新增文案有明确归属和测试入口。
+
 ## API 到前端联调
 
 适用场景：一个功能需要接口和前端页面协作。

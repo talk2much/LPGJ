@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
+import { I18nProvider } from '../i18n/i18n-provider'
 import { ConfirmDialog } from './confirm-dialog'
 
 describe('ConfirmDialog', () => {
@@ -72,5 +73,24 @@ describe('ConfirmDialog', () => {
 
     expect(onOpenChange).toHaveBeenCalledWith(false)
     expect(onConfirm).not.toHaveBeenCalled()
+  })
+
+  it('uses localized fallback labels for cancel and loading states', () => {
+    render(
+      <I18nProvider locale="en-US">
+        <ConfirmDialog
+          confirmLabel="Force complete"
+          description="This operation skips remaining production steps."
+          isSubmitting
+          onConfirm={vi.fn()}
+          onOpenChange={vi.fn()}
+          open
+          title="Force complete task?"
+        />
+      </I18nProvider>,
+    )
+
+    expect(screen.getByRole('button', { name: 'Cancel' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: /Processing/ })).toBeDisabled()
   })
 })

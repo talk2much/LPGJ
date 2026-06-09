@@ -8,11 +8,13 @@ import {
   CardTitle,
   ModeToggle,
   Separator,
+  useI18n,
 } from '@lpgj/lp-design'
 
 import { apiClient } from './api'
 
 function App() {
+  const { t } = useI18n()
   const { data, isLoading, refetch } = apiClient.hello.getHello.useQuery(['hello'])
   const apiStatus = data?.body ? 'connected' : 'pending'
 
@@ -21,8 +23,8 @@ function App() {
       <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-6 py-6">
         <header className="flex items-center justify-between border-b pb-5">
           <div>
-            <h1 className="text-xl font-semibold tracking-normal">Admin Web</h1>
-            <p className="mt-1 text-sm text-muted-foreground">后台管理入口</p>
+            <h1 className="text-xl font-semibold tracking-normal">{t('admin.shell.title')}</h1>
+            <p className="mt-1 text-sm text-muted-foreground">{t('admin.shell.subtitle')}</p>
           </div>
           <ModeToggle />
         </header>
@@ -32,21 +34,21 @@ function App() {
             <CardHeader>
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <CardTitle>API 连接状态</CardTitle>
-                  <CardDescription>当前页面保留原有 hello 接口探活能力。</CardDescription>
+                  <CardTitle>{t('admin.api.title')}</CardTitle>
+                  <CardDescription>{t('admin.api.description')}</CardDescription>
                 </div>
                 <Badge variant={apiStatus === 'connected' ? 'default' : 'secondary'}>
-                  {apiStatus === 'connected' ? '已连接' : '待确认'}
+                  {apiStatus === 'connected' ? t('admin.api.connected') : t('admin.api.pending')}
                 </Badge>
               </div>
             </CardHeader>
             <CardContent className="space-y-4">
               <Separator />
               <pre className="min-h-20 overflow-auto rounded-md border bg-muted p-3 text-sm text-muted-foreground">
-                {isLoading ? '请求中...' : JSON.stringify(data?.body ?? null, null, 2)}
+                {isLoading ? t('admin.api.loading') : JSON.stringify(data?.body ?? null, null, 2)}
               </pre>
               <Button onClick={() => refetch()} variant="outline">
-                重新检查
+                {t('admin.api.refresh')}
               </Button>
             </CardContent>
           </Card>

@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useI18n } from '../i18n'
 import { Button } from './button'
 import {
   Dialog,
@@ -37,7 +38,7 @@ type ConfirmDialogProps = {
 
 /** 用于冻结、下线、强制完成等高风险操作二次确认的弹窗组件。 */
 function ConfirmDialog({
-  cancelLabel = '取消',
+  cancelLabel,
   confirmLabel,
   description,
   disabledReason,
@@ -49,8 +50,10 @@ function ConfirmDialog({
   title,
   variant = 'default',
 }: ConfirmDialogProps) {
+  const { t } = useI18n()
   const disabledReasonId = React.useId()
   const isConfirmDisabled = isSubmitting || Boolean(disabledReason)
+  const fallbackCancelLabel = cancelLabel ?? t('common.cancel')
 
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
@@ -69,13 +72,13 @@ function ConfirmDialog({
         ) : null}
         <DialogFooter>
           <Button disabled={isSubmitting} onClick={() => onOpenChange(false)} variant="outline">
-            {cancelLabel}
+            {fallbackCancelLabel}
           </Button>
           <Button
             aria-describedby={disabledReason ? disabledReasonId : undefined}
             disabled={isConfirmDisabled}
             loading={isSubmitting}
-            loadingText="处理中"
+            loadingText={t('common.processing')}
             onClick={onConfirm}
             variant={variant === 'destructive' ? 'destructive' : 'default'}
           >

@@ -14,7 +14,8 @@ description: '旅拍管家 repo-local Skill。用于 QA 与验收负责人 相�
 3. 涉及契约一致性、接口断言或前后端联调验证时，读取 `packages/contracts/src/*.contract.ts`；QA Team 只验证契约，不设计 API。
 4. 涉及缺陷、回归或发布质量结论时，读取实际测试结果、构建输出、日志、截图和复现证据。
 5. 涉及测试计划、验收、回归、证据或契约测试产物时，读取 `docs/standards/README.md` 并进入 QA 相关规范。
-6. 不凭记忆输出；发现 PRD、契约、实现和测试证据冲突时，先指出冲突再给质量结论。
+6. 涉及国际化、多语言、locale、fallback、日期/金额/数字格式或文案硬编码治理时，读取 `docs/standards/17-internationalization-standard.md`。
+7. 不凭记忆输出；发现 PRD、契约、实现和测试证据冲突时，先指出冲突再给质量结论。
 
 ## 反向提问规则
 
@@ -66,6 +67,7 @@ description: '旅拍管家 repo-local Skill。用于 QA 与验收负责人 相�
 - `docs/standards/README.md`
 - `docs/standards/08-qa-acceptance-standard.md`
 - `docs/standards/06-api-contract-standard.md`
+- `docs/standards/17-internationalization-standard.md`
 
 ## 共用规则索引
 

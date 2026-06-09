@@ -3,6 +3,7 @@ import type { DateRange } from 'react-day-picker'
 
 import { match } from 'ts-pattern'
 
+import { useI18n } from '../i18n'
 import { DatePickerCalendar } from './date-picker-calendar'
 import { formatDateRangeValue, formatDateValue } from './date-picker-format'
 import { DatePickerTrigger } from './date-picker-trigger'
@@ -15,6 +16,7 @@ import { Popover, PopoverContent } from './popover'
 
 /** 支持单日期和日期范围选择的弹出式日期选择器。 */
 function DatePicker(props: DatePickerProps) {
+  const { locale, t } = useI18n()
   const {
     className,
     calendarClassName,
@@ -47,11 +49,17 @@ function DatePicker(props: DatePickerProps) {
   const triggerText = match({ isRange })
     .with(
       { isRange: true },
-      () => formatDateRangeValue(selectedRangeValue) || placeholder || '选择日期范围',
+      () =>
+        formatDateRangeValue(selectedRangeValue, locale) ||
+        placeholder ||
+        t('datePicker.placeholder.range'),
     )
     .with(
       { isRange: false },
-      () => formatDateValue(selectedSingleValue) || placeholder || '选择日期',
+      () =>
+        formatDateValue(selectedSingleValue, locale) ||
+        placeholder ||
+        t('datePicker.placeholder.single'),
     )
     .exhaustive()
   const calendarDefaultMonth =
@@ -133,6 +141,7 @@ function DatePicker(props: DatePickerProps) {
         readOnly={readOnly}
         triggerText={triggerText}
         onClear={handleClear}
+        clearLabel={t('datePicker.clear')}
       />
       <PopoverContent align="start" className="w-auto p-0" sideOffset={4}>
         {isRange ? (

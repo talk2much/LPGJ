@@ -57,6 +57,7 @@ React 共享组件进入实现或评审前，`mmw-wang-xizhi-ui-system-engineer`
 - API 说明：导出组件中文 TSDoc、导出 `*Props` 新增字段中文注释、受控/非受控边界、事件语义。
 - 状态模型：Loading、Empty、Error、Disabled、Selected / Active、Readonly 等适用状态和禁用原因。
 - 文案来源：通用 fallback 文案和业务页面传入文案的边界。
+- 国际化来源：是否使用 `I18nProvider` / `useI18n`，以及 locale-aware 日期、金额、数字格式化边界。
 - 测试计划：测试文件位置、Red/Green 范围、用户可观察断言、coverage 命令。
 
 缺少产品来源时，不允许把业务规则写进 `packages/lp-design`；缺少状态或文案时，不允许以可选 props 堆叠绕过；缺少测试计划时，不进入实现。
@@ -74,6 +75,8 @@ React 共享组件进入实现或评审前，`mmw-wang-xizhi-ui-system-engineer`
 - Readonly。
 
 状态文案由 `$mmw-li-qingzhao-copywriter` 提供或校验。组件内部只承载通用 fallback 文案；业务语境强的空态、错误态和成功反馈由页面传入。
+
+带默认文案的 React 共享组件必须通过 `useI18n()` 读取 fallback 文案；直接由调用方传入 children 的组件不强制绑定翻译 key。日期、金额和数字格式化不得在组件中手写固定语言格式。
 
 ## 样式与设计 token
 

@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
+import { I18nProvider } from '../i18n/i18n-provider'
 import { ModeToggle } from './mode-toggle'
 import { ThemeProvider, useTheme } from './theme-provider'
 
@@ -115,6 +116,23 @@ describe('ThemeProvider', () => {
     expect(() => render(<ThemeProbe />)).toThrow('useTheme must be used within a ThemeProvider')
 
     consoleError.mockRestore()
+  })
+
+  it('uses localized menu labels from the i18n provider', async () => {
+    const user = userEvent.setup()
+    installMatchMedia(false)
+
+    render(
+      <I18nProvider locale="en-US">
+        <ThemeProvider defaultTheme="light" storageKey="toggle-theme-en">
+          <ModeToggle />
+        </ThemeProvider>
+      </I18nProvider>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Switch color mode' }))
+    await user.click(screen.getByRole('menuitem', { name: /Dark/ }))
+    expect(document.documentElement).toHaveClass('dark')
   })
 })
 
