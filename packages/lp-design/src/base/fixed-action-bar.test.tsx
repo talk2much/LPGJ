@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
+import { I18nProvider } from '../i18n'
 import { FixedActionBar } from './fixed-action-bar'
 
 describe('FixedActionBar', () => {
@@ -60,5 +61,15 @@ describe('FixedActionBar', () => {
 
     expect(screen.getByRole('button', { name: /处理中/ })).toBeDisabled()
     expect(screen.getAllByRole('button', { name: '预览' })).toHaveLength(1)
+  })
+
+  it('uses localized loading text for actions', () => {
+    render(
+      <I18nProvider locale="en-US">
+        <FixedActionBar primaryAction={{ label: 'Save', loading: true, onClick: vi.fn() }} />
+      </I18nProvider>,
+    )
+
+    expect(screen.getByRole('button', { name: /Processing/ })).toBeDisabled()
   })
 })

@@ -1,13 +1,8 @@
 import type { DateRange } from 'react-day-picker'
 
-import type { Locale } from '../i18n'
+import { type Locale, defaultMessages } from '../i18n'
 
 const defaultLocale: Locale = 'zh-CN'
-
-const rangeEndLabels: Record<Locale, string> = {
-  'en-US': 'End date',
-  'zh-CN': '结束日期',
-}
 
 function createDateFormatter(locale: Locale) {
   return new Intl.DateTimeFormat(locale, {
@@ -21,13 +16,17 @@ function formatDateValue(value?: Date, locale: Locale = defaultLocale) {
   return value ? createDateFormatter(locale).format(value) : ''
 }
 
-function formatDateRangeValue(value?: DateRange, locale: Locale = defaultLocale) {
+function formatDateRangeValue(
+  value?: DateRange,
+  locale: Locale = defaultLocale,
+  rangeEndLabel = defaultMessages[locale]['datePicker.rangeEnd'],
+) {
   if (!value?.from) {
     return ''
   }
 
   if (!value.to) {
-    return `${formatDateValue(value.from, locale)} - ${rangeEndLabels[locale]}`
+    return `${formatDateValue(value.from, locale)} - ${rangeEndLabel}`
   }
 
   return `${formatDateValue(value.from, locale)} - ${formatDateValue(value.to, locale)}`

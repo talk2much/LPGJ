@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { EmptyState } from '../base/empty-state'
+import { I18nProvider } from '../i18n'
 import { AnalyticsPageTemplate } from './analytics-page-template'
 import { DetailWorkspaceTemplate } from './detail-workspace-template'
 import { SettingsPageTemplate } from './settings-page-template'
@@ -84,5 +85,23 @@ describe('workspace templates', () => {
     expect(screen.getByRole('heading', { name: '财务大盘' })).toBeVisible()
     expect(screen.getByText('收入图表')).toBeVisible()
     expect(screen.getByRole('heading', { name: '账号安全' })).toBeVisible()
+  })
+
+  it('uses localized template landmarks and default state text', () => {
+    render(
+      <I18nProvider locale="en-US">
+        <DetailWorkspaceTemplate
+          breadcrumb={<a href="/orders">Orders</a>}
+          content={<div>Readonly detail</div>}
+          title="Order detail"
+        />
+        <AnalyticsPageTemplate charts={<div>Revenue chart</div>} title="Revenue dashboard" />
+        <SettingsPageTemplate content={<div>Security form</div>} dirty title="Security" />
+      </I18nProvider>,
+    )
+
+    expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Charts' })).toBeVisible()
+    expect(screen.getByText('Unsaved changes')).toBeVisible()
   })
 })

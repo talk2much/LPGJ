@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '../base/dialog'
+import { useI18n } from '../i18n'
 
 type AuditDecision = {
   /** 决策值。 */
@@ -51,22 +52,24 @@ type AuditDecisionDialogProps = {
 }
 
 /** 用于商户、专家、提现和风控审核场景提交通过或拒绝决策的弹窗。 */
-function AuditDecisionDialog({
-  decisions,
-  error,
-  onDecisionChange,
-  onOpenChange,
-  onReasonChange,
-  onSubmit,
-  open,
-  reason = '',
-  reasonRequired = false,
-  selectedDecision,
-  subject,
-  submitLabel = '提交审核结果',
-  submitting = false,
-  title,
-}: AuditDecisionDialogProps) {
+function AuditDecisionDialog(props: AuditDecisionDialogProps) {
+  const { t } = useI18n()
+  const {
+    decisions,
+    error,
+    onDecisionChange,
+    onOpenChange,
+    onReasonChange,
+    onSubmit,
+    open,
+    reason = '',
+    reasonRequired = false,
+    selectedDecision,
+    subject,
+    submitLabel = t('audit.submit'),
+    submitting = false,
+    title,
+  } = props
   const isSubmitDisabled =
     submitting || !selectedDecision || (reasonRequired && reason.trim().length === 0)
 
@@ -78,7 +81,7 @@ function AuditDecisionDialog({
           <DialogDescription>{subject}</DialogDescription>
         </DialogHeader>
         <fieldset className="space-y-2">
-          <legend className="text-sm font-medium">审核决策</legend>
+          <legend className="text-sm font-medium">{t('audit.decisionLegend')}</legend>
           {decisions.map((decision) => (
             <label className="flex gap-2 rounded-md border p-3" key={decision.value}>
               <input
@@ -99,7 +102,7 @@ function AuditDecisionDialog({
         </fieldset>
         {onReasonChange ? (
           <label className="block space-y-2 text-sm font-medium">
-            <span>{reasonRequired ? '拒绝原因' : '审核备注'}</span>
+            <span>{reasonRequired ? t('audit.rejectReason') : t('audit.note')}</span>
             <textarea
               className="min-h-24 w-full rounded-md border bg-background p-3 text-sm"
               onChange={(event) => onReasonChange(event.target.value)}
@@ -112,12 +115,12 @@ function AuditDecisionDialog({
         ) : null}
         <DialogFooter>
           <Button disabled={submitting} onClick={() => onOpenChange(false)} variant="outline">
-            取消
+            {t('common.cancel')}
           </Button>
           <Button
             disabled={isSubmitDisabled}
             loading={submitting}
-            loadingText="提交中"
+            loadingText={t('audit.submitting')}
             onClick={onSubmit}
           >
             {submitLabel}

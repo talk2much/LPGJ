@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useI18n } from '../i18n'
 import { cn } from '../lib/utils'
 
 type DetailWorkspaceTemplateProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -34,9 +35,11 @@ function DetailWorkspaceTemplate({
   title,
   ...props
 }: DetailWorkspaceTemplateProps) {
+  const { t } = useI18n()
+
   return (
     <div className={cn('space-y-4', className)} {...props}>
-      {breadcrumb ? <nav aria-label="面包屑">{breadcrumb}</nav> : null}
+      {breadcrumb ? <nav aria-label={t('breadcrumb.label')}>{breadcrumb}</nav> : null}
       <header className="space-y-3">
         <h1 className="text-2xl font-semibold tracking-normal">{title}</h1>
         {summary ? <div className="rounded-md border bg-background p-4">{summary}</div> : null}

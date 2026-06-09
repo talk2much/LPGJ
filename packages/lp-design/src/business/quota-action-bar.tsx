@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import { FixedActionBar } from '../base/fixed-action-bar'
+import { useI18n } from '../i18n'
 
 type QuotaActionBarProps = React.HTMLAttributes<HTMLDivElement> & {
   /** 当前已选择数量。 */
@@ -36,6 +37,8 @@ function QuotaActionBar({
   uploadedCount,
   ...props
 }: QuotaActionBarProps) {
+  const { t } = useI18n()
+
   return (
     <FixedActionBar
       error={error}
@@ -46,7 +49,12 @@ function QuotaActionBar({
         loading: submitting,
         onClick: onAction,
       }}
-      summary={`已选候选 ${selectedCount} / ${requiredCount}，上传完成 ${uploadedCount} / ${totalUploadCount}`}
+      summary={t('quota.summary', {
+        requiredCount,
+        selectedCount,
+        totalUploadCount,
+        uploadedCount,
+      })}
       {...props}
     />
   )

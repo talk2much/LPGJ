@@ -4,6 +4,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { type VariantProps, cva } from 'class-variance-authority'
 import { X } from 'lucide-react'
 
+import { useI18n } from '../i18n'
 import { cn } from '../lib/utils'
 
 /** 用于控制抽屉打开状态的根组件。 */
@@ -58,24 +59,28 @@ type DrawerContentProps = React.ComponentPropsWithoutRef<typeof DialogPrimitive.
 const DrawerContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   DrawerContentProps
->(({ children, className, side = 'right', showClose = true, ...props }, ref) => (
-  <DrawerPortal>
-    <DrawerOverlay />
-    <DialogPrimitive.Content
-      className={cn(drawerContentVariants({ side }), className)}
-      ref={ref}
-      {...props}
-    >
-      {children}
-      {showClose ? (
-        <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring disabled:pointer-events-none">
-          <X className="size-4" />
-          <span className="sr-only">关闭</span>
-        </DialogPrimitive.Close>
-      ) : null}
-    </DialogPrimitive.Content>
-  </DrawerPortal>
-))
+>(({ children, className, side = 'right', showClose = true, ...props }, ref) => {
+  const { t } = useI18n()
+
+  return (
+    <DrawerPortal>
+      <DrawerOverlay />
+      <DialogPrimitive.Content
+        className={cn(drawerContentVariants({ side }), className)}
+        ref={ref}
+        {...props}
+      >
+        {children}
+        {showClose ? (
+          <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring disabled:pointer-events-none">
+            <X className="size-4" />
+            <span className="sr-only">{t('common.close')}</span>
+          </DialogPrimitive.Close>
+        ) : null}
+      </DialogPrimitive.Content>
+    </DrawerPortal>
+  )
+})
 DrawerContent.displayName = DialogPrimitive.Content.displayName
 
 /** 抽屉头部区域，通常放置标题和说明。 */

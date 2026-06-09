@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useI18n } from '../i18n'
 import { cn } from '../lib/utils'
 
 type WorkbenchShellProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -25,12 +26,18 @@ function WorkbenchShell({
   sidebar,
   ...props
 }: WorkbenchShellProps) {
+  const { t } = useI18n()
+
   return (
     <div
       className={cn('grid min-h-screen grid-cols-[16rem_1fr] bg-muted/30', className)}
       {...props}
     >
-      <aside aria-label="主导航" className="border-r bg-background" role="complementary">
+      <aside
+        aria-label={t('workbench.navigation')}
+        className="border-r bg-background"
+        role="complementary"
+      >
         {sidebar}
       </aside>
       <div className="flex min-w-0 flex-col">
@@ -39,7 +46,7 @@ function WorkbenchShell({
         </header>
         {breadcrumb ? (
           <nav
-            aria-label="面包屑"
+            aria-label={t('breadcrumb.label')}
             className="border-b bg-background px-5 py-2 text-sm text-muted-foreground"
           >
             {breadcrumb}

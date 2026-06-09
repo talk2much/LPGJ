@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import { Button } from '../base/button'
+import { useI18n } from '../i18n'
 import { cn } from '../lib/utils'
 
 type UploadDropzoneItem = {
@@ -38,35 +39,37 @@ type UploadDropzoneProps = React.HTMLAttributes<HTMLDivElement> & {
 }
 
 /** 用于商家底片批量上传入口、上传队列和失败重试摘要的组件。 */
-function UploadDropzone({
-  browseLabel = '选择文件夹',
-  className,
-  disabled = false,
-  disabledReason,
-  dragging = false,
-  items = [],
-  onBrowse,
-  onRemoveItem,
-  onRetryItem,
-  uploading = false,
-  ...props
-}: UploadDropzoneProps) {
+function UploadDropzone(props: UploadDropzoneProps) {
+  const { t } = useI18n()
+  const {
+    browseLabel = t('upload.browse'),
+    className,
+    disabled = false,
+    disabledReason,
+    dragging = false,
+    items = [],
+    onBrowse,
+    onRemoveItem,
+    onRetryItem,
+    uploading = false,
+    ...restProps
+  } = props
   const isBrowseDisabled = disabled || uploading || Boolean(disabledReason)
 
   return (
     <div
       aria-busy={uploading || undefined}
-      aria-label="底片上传"
+      aria-label={t('upload.region')}
       className={cn(
         'space-y-3 rounded-md border border-dashed bg-background p-4',
         dragging && 'border-primary bg-primary/5',
         className,
       )}
       role="region"
-      {...props}
+      {...restProps}
     >
       <div className="space-y-2 text-center">
-        <p className="text-sm font-medium text-foreground">拖拽底片到这里，或选择文件夹</p>
+        <p className="text-sm font-medium text-foreground">{t('upload.prompt')}</p>
         {disabledReason ? <p className="text-sm text-muted-foreground">{disabledReason}</p> : null}
         <Button
           disabled={isBrowseDisabled}
@@ -90,12 +93,12 @@ function UploadDropzone({
                 <div className="flex shrink-0 gap-2">
                   {item.error && onRetryItem ? (
                     <Button onClick={() => onRetryItem(item)} size="sm" variant="outline">
-                      重试
+                      {t('common.retry')}
                     </Button>
                   ) : null}
                   {onRemoveItem ? (
                     <Button onClick={() => onRemoveItem(item)} size="sm" variant="ghost">
-                      移除
+                      {t('upload.remove')}
                     </Button>
                   ) : null}
                 </div>

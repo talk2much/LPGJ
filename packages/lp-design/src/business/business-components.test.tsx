@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { Button } from '../base/button'
 import { EmptyState } from '../base/empty-state'
 import { ErrorState } from '../base/error-state'
+import { I18nProvider } from '../i18n'
 import { AlbumSummaryPanel } from './album-summary-panel'
 import { AuditDecisionDialog } from './audit-decision-dialog'
 import { EntityTableShell } from './entity-table-shell'
@@ -342,5 +343,84 @@ describe('business components', () => {
     await user.click(screen.getByLabelText('通过'))
 
     expect(onDecisionChange).toHaveBeenCalledWith('approve')
+  })
+
+  it('uses localized fallback text across business components', () => {
+    render(
+      <I18nProvider locale="en-US">
+        <MetricStrip metrics={[{ id: 'orders', label: 'Orders', value: 8 }]} />
+        <UploadDropzone
+          items={[
+            {
+              error: 'Unsupported format',
+              id: 'failed',
+              name: 'IMG_001.raw',
+              statusLabel: 'Failed',
+            },
+          ]}
+          onRemoveItem={vi.fn()}
+          onRetryItem={vi.fn()}
+        />
+        <PhotoAssetGrid
+          assets={[
+            {
+              assetTypeLabel: 'Raw photo',
+              id: 'raw-1',
+              inAlbum: true,
+              selected: true,
+              starred: true,
+              statusLabel: 'Ready',
+              thumbnailAlt: 'Raw photo 1',
+              thumbnailSrc: '/raw-1.jpg',
+            },
+          ]}
+        />
+        <QuotaActionBar
+          actionLabel="Start production"
+          onAction={vi.fn()}
+          requiredCount={5}
+          selectedCount={3}
+          totalUploadCount={120}
+          uploadedCount={120}
+        />
+        <RiskSeverityBadge deadline="24 hours" owner="Operations" severity="critical" />
+      </I18nProvider>,
+    )
+
+    expect(screen.getByRole('region', { name: 'Metric summary' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Photo upload' })).toBeVisible()
+    expect(screen.getByText('Drag photos here, or choose a folder')).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Choose folder' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Remove' })).toBeVisible()
+    expect(screen.getByText('In album')).toBeVisible()
+    expect(screen.getByText('Starred')).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Selected' })).toBeVisible()
+    expect(screen.getByText('Selected candidates 3 / 5, uploads complete 120 / 120')).toBeVisible()
+    expect(screen.getByText('Critical risk')).toHaveAccessibleDescription(
+      'Owner: Operations, Deadline: 24 hours',
+    )
+
+    render(
+      <I18nProvider locale="en-US">
+        <AuditDecisionDialog
+          decisions={[{ label: 'Reject', value: 'reject' }]}
+          onDecisionChange={vi.fn()}
+          onOpenChange={vi.fn()}
+          onReasonChange={vi.fn()}
+          onSubmit={vi.fn()}
+          open
+          reasonRequired
+          selectedDecision="reject"
+          subject="Withdrawal request"
+          title="Audit"
+        />
+      </I18nProvider>,
+    )
+
+    expect(screen.getByText('Audit decision')).toBeVisible()
+    expect(screen.getByLabelText('Rejection reason')).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Cancel' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Submit audit result' })).toBeVisible()
   })
 })

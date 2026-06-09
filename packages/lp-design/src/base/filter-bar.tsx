@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useI18n } from '../i18n'
 import { cn } from '../lib/utils'
 import { Button } from './button'
 
@@ -21,25 +22,28 @@ type FilterBarProps = React.HTMLAttributes<HTMLElement> & {
 }
 
 /** 用于列表页高密度筛选字段、已选条件和辅助操作编排的筛选工具条。 */
-function FilterBar({
-  actions,
-  activeFilters,
-  'aria-label': ariaLabel = '筛选条件',
-  className,
-  disabled = false,
-  fields,
-  loading = false,
-  onReset,
-  resetLabel = '清空筛选',
-  ...props
-}: FilterBarProps) {
+function FilterBar(props: FilterBarProps) {
+  const { t } = useI18n()
+  const {
+    actions,
+    activeFilters,
+    'aria-label': ariaLabel = t('filterBar.label'),
+    className,
+    disabled = false,
+    fields,
+    loading = false,
+    onReset,
+    resetLabel = t('filterBar.reset'),
+    ...restProps
+  } = props
+
   return (
     <section
       aria-busy={loading || undefined}
       aria-label={ariaLabel}
       className={cn('rounded-md border bg-background p-3', className)}
       role="search"
-      {...props}
+      {...restProps}
     >
       <fieldset className="min-w-0" disabled={disabled || loading}>
         <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">

@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useI18n } from '../i18n'
 import { cn } from '../lib/utils'
 import { Button, type ButtonProps } from './button'
 
@@ -39,6 +40,7 @@ function ActionButton({
   primary?: boolean
 }) {
   const descriptionId = React.useId()
+  const { t } = useI18n()
 
   return (
     <>
@@ -46,7 +48,7 @@ function ActionButton({
         aria-describedby={action.disabledReason ? descriptionId : undefined}
         disabled={action.disabled}
         loading={action.loading}
-        loadingText="处理中"
+        loadingText={t('common.processing')}
         onClick={action.onClick}
         size={primary ? 'default' : 'sm'}
         variant={action.variant ?? (primary ? 'default' : 'outline')}

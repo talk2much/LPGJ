@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import { StatusBadge } from '../base/status-badge'
+import { useI18n } from '../i18n'
 import { cn } from '../lib/utils'
 
 type PhotoAssetGridItem = {
@@ -54,6 +55,8 @@ function PhotoAssetGrid({
   onSelectPhoto,
   ...props
 }: PhotoAssetGridProps) {
+  const { t } = useI18n()
+
   if (errorState) return <div className={className}>{errorState}</div>
   if (assets.length === 0 && emptyState) return <div className={className}>{emptyState}</div>
 
@@ -88,8 +91,8 @@ function PhotoAssetGrid({
                 />
               </div>
               <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
-                {asset.inAlbum ? <span>已入册</span> : null}
-                {asset.starred ? <span>已标记</span> : null}
+                {asset.inAlbum ? <span>{t('photo.inAlbum')}</span> : null}
+                {asset.starred ? <span>{t('photo.starred')}</span> : null}
                 {asset.meta}
               </div>
               <button
@@ -100,7 +103,7 @@ function PhotoAssetGrid({
                 onClick={() => onSelectPhoto?.(asset)}
                 type="button"
               >
-                {asset.selected ? '已选择' : '选择照片'}
+                {asset.selected ? t('photo.selected') : t('photo.select')}
               </button>
               {asset.disabledReason ? (
                 <p className="text-xs text-muted-foreground" id={reasonId}>

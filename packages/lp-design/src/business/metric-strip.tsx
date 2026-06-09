@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useI18n } from '../i18n'
 import { cn } from '../lib/utils'
 
 type MetricStripItem = {
@@ -29,20 +30,23 @@ type MetricStripProps = React.HTMLAttributes<HTMLElement> & {
 }
 
 /** 用于概览、运营大盘、财务和经营分析页面展示关键指标的组件。 */
-function MetricStrip({
-  className,
-  error,
-  label = '指标摘要',
-  loading = false,
-  metrics,
-  ...props
-}: MetricStripProps) {
+function MetricStrip(props: MetricStripProps) {
+  const { t } = useI18n()
+  const {
+    className,
+    error,
+    label = t('metricStrip.label'),
+    loading = false,
+    metrics,
+    ...restProps
+  } = props
+
   return (
     <section
       aria-busy={loading || undefined}
       aria-label={label}
       className={cn('grid gap-3 sm:grid-cols-2 xl:grid-cols-4', className)}
-      {...props}
+      {...restProps}
     >
       {error ? (
         <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">

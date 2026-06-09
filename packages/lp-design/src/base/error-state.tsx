@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useI18n } from '../i18n'
 import { cn } from '../lib/utils'
 import { Button } from './button'
 
@@ -17,15 +18,18 @@ type ErrorStateProps = React.HTMLAttributes<HTMLDivElement> & {
 }
 
 /** 用于页面、表格和上传摘要中展示失败原因与重试入口的错误态组件。 */
-function ErrorState({
-  className,
-  inline = false,
-  onRetry,
-  reason,
-  retryLabel = '重试',
-  title,
-  ...props
-}: ErrorStateProps) {
+function ErrorState(props: ErrorStateProps) {
+  const { t } = useI18n()
+  const {
+    className,
+    inline = false,
+    onRetry,
+    reason,
+    retryLabel = t('common.retry'),
+    title,
+    ...restProps
+  } = props
+
   return (
     <div
       className={cn(
@@ -34,7 +38,7 @@ function ErrorState({
         className,
       )}
       role="alert"
-      {...props}
+      {...restProps}
     >
       <div className="space-y-1">
         <h2 className="text-sm font-semibold">{title}</h2>

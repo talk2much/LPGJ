@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
+import { I18nProvider } from '../i18n'
 import { ErrorState } from './error-state'
 
 describe('ErrorState', () => {
@@ -36,5 +37,15 @@ describe('ErrorState', () => {
     render(<ErrorState inline reason="上传队列暂停。" title="上传失败" />)
 
     expect(screen.getByRole('alert')).toHaveClass('flex', 'px-3', 'py-2')
+  })
+
+  it('uses localized default retry label', () => {
+    render(
+      <I18nProvider locale="en-US">
+        <ErrorState onRetry={vi.fn()} title="Upload failed" />
+      </I18nProvider>,
+    )
+
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeVisible()
   })
 })

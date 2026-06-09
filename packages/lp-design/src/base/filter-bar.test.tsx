@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
+import { I18nProvider } from '../i18n'
 import { Button } from './button'
 import { FilterBar } from './filter-bar'
 import { Input } from './input'
@@ -39,5 +40,16 @@ describe('FilterBar', () => {
 
     expect(search).toHaveAttribute('aria-busy', 'true')
     expect(screen.getByRole('textbox', { name: '订单编号' })).toBeDisabled()
+  })
+
+  it('uses localized default aria label and reset action', () => {
+    render(
+      <I18nProvider locale="en-US">
+        <FilterBar fields={<Input aria-label="Merchant name" />} onReset={vi.fn()} />
+      </I18nProvider>,
+    )
+
+    expect(screen.getByRole('search', { name: 'Filter criteria' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Clear filters' })).toBeVisible()
   })
 })

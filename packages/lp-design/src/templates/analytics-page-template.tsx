@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useI18n } from '../i18n'
 import { cn } from '../lib/utils'
 
 type AnalyticsPageTemplateProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -37,6 +38,8 @@ function AnalyticsPageTemplate({
   title,
   ...props
 }: AnalyticsPageTemplateProps) {
+  const { t } = useI18n()
+
   return (
     <div className={cn('space-y-4', className)} {...props}>
       <header className="space-y-1">
@@ -45,7 +48,7 @@ function AnalyticsPageTemplate({
       </header>
       {filters ? <div>{filters}</div> : null}
       {metrics ? <div>{metrics}</div> : null}
-      <section aria-label="图表区" className="rounded-md border bg-background p-4">
+      <section aria-label={t('analytics.charts')} className="rounded-md border bg-background p-4">
         {isEmpty && emptyState ? emptyState : charts}
       </section>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">

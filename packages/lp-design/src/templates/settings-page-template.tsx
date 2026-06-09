@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { useI18n } from '../i18n'
 import { cn } from '../lib/utils'
 
 type SettingsPageTemplateProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -31,12 +32,14 @@ function SettingsPageTemplate({
   title,
   ...props
 }: SettingsPageTemplateProps) {
+  const { t } = useI18n()
+
   return (
     <div className={cn('space-y-4', className)} {...props}>
       <header className="space-y-1">
         <h1 className="text-2xl font-semibold tracking-normal">{title}</h1>
         {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
-        {dirty ? <p className="text-sm text-amber-600">当前修改尚未保存</p> : null}
+        {dirty ? <p className="text-sm text-amber-600">{t('settings.unsavedChanges')}</p> : null}
       </header>
       <div className="grid gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
         {navigation ? (

@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
+import { I18nProvider } from '../i18n'
 import {
   Drawer,
   DrawerContent,
@@ -56,5 +57,27 @@ describe('Drawer', () => {
     await user.click(screen.getByRole('button', { name: '打开筛选面板' }))
 
     expect(screen.getByRole('dialog', { name: '筛选面板' })).toHaveClass('rounded-t-lg', 'border-t')
+  })
+
+  it('uses localized close action label', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <I18nProvider locale="en-US">
+        <Drawer>
+          <DrawerTrigger asChild>
+            <button type="button">Open details</button>
+          </DrawerTrigger>
+          <DrawerContent>
+            <DrawerTitle>Order details</DrawerTitle>
+            <DrawerDescription>Review order context</DrawerDescription>
+          </DrawerContent>
+        </Drawer>
+      </I18nProvider>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Open details' }))
+
+    expect(screen.getByRole('button', { name: 'Close' })).toBeVisible()
   })
 })

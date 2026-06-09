@@ -50,7 +50,7 @@ function DatePicker(props: DatePickerProps) {
     .with(
       { isRange: true },
       () =>
-        formatDateRangeValue(selectedRangeValue, locale) ||
+        formatDateRangeValue(selectedRangeValue, locale, t('datePicker.rangeEnd')) ||
         placeholder ||
         t('datePicker.placeholder.range'),
     )
