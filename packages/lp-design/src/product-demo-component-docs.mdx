@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/blocks'
+
+<Meta title="Docs/Product Demo 组件优先映射" />
+
+# Product Demo 组件优先映射
+
+本页用于 Product Demo 编写前的组件查验。Demo 页面只负责 fixtures、ViewModel、本地 store、路由和页面编排；跨页面业务 UI 优先消费 `lp-design`，不能在 Demo 内临时自写表格、上传区、照片网格、弹窗、抽屉或固定保存栏。
+
+## 主责边界
+
+- 王羲之负责判断 `lp-design` 是否已有组件可覆盖，并在确有缺口时输出组件补充计划。
+- 张择端负责把 Demo 页面状态映射为组件 props，不在 Demo 中新增业务组件。
+- 毕昇负责 dialog、drawer、dirty、submit、校验和未保存提醒等表单与交互机制。
+- 鲁班负责实现前门禁，确认组件映射和缺口处理完成。
+- 包拯负责验收 Demo 是否绕过组件库。
+
+## 当前 Demo 映射
+
+| Demo 自写风险         | 优先组件                                                                     | Storybook 入口                                                                                                    | 状态覆盖                                 |
+| --------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| 原生业务表格          | `EntityTableShell` + `Table`                                                 | `Business/EntityTableShell`、`Components/Table`                                                                   | 默认、空态、错误、加载、行操作           |
+| 自写上传队列          | `UploadDropzone`                                                             | `Business/UploadDropzone`                                                                                         | 默认、拖拽中、上传中、禁用、失败队列     |
+| 自写照片选择 / 热力墙 | `PhotoAssetGrid`                                                             | `Business/PhotoAssetGrid`                                                                                         | 默认、空态、错误、加载、选中、禁用原因   |
+| 自写财务审核弹窗      | `AuditDecisionDialog`                                                        | `Business/AuditDecisionDialog`                                                                                    | 默认、拒绝原因必填、提交中、错误         |
+| 自写风险抽屉          | `Drawer`                                                                     | `Components/Drawer`                                                                                               | 右侧详情、底部抽屉、触发器               |
+| 自写固定保存栏        | `FixedActionBar`                                                             | `Components/FixedActionBar`                                                                                       | 保存栏、禁用原因、提交中、错误、批量操作 |
+| 自写设置分组          | `SettingsPageTemplate`                                                       | `Templates/SettingsPageTemplate`                                                                                  | 默认、未保存、无侧栏                     |
+| 自写列表页结构        | `ListPageTemplate`                                                           | `Templates/ListPageTemplate`                                                                                      | 默认、空态                               |
+| 自写经营分析结构      | `AnalyticsPageTemplate`、`MetricStrip`、`FunnelInsight`、`AlbumSummaryPanel` | `Templates/AnalyticsPageTemplate`、`Business/MetricStrip`、`Business/FunnelInsight`、`Business/AlbumSummaryPanel` | 指标、漏斗、相册摘要、加载、错误、空态   |
+| 自写状态标签          | `StatusBadge`                                                                | `Components/StatusBadge`                                                                                          | 语义矩阵、辅助说明、高密度列表           |
+| 自写流程进度          | `PipelineProgress`                                                           | `Business/PipelineProgress`                                                                                       | 默认、异常、加载                         |
+
+## 缺口处理规则
+
+发现现有组件 API 不足时，先停止 Demo 替换，不允许在 Demo 页面内补一个临时业务组件完成视觉效果。组件补充计划必须先写清：
+
+- 组件职责和复用范围。
+- Props/API、事件语义和受控边界。
+- Default、Loading、Empty、Error、Disabled、Selected / Active、Readonly 中适用的状态。
+- 可访问名称、键盘操作、禁用原因和状态反馈。
+- 测试文件、Storybook 状态、人工验收方式。
+- 不做范围：API 请求、权限、状态机、计费、租户、订单流转和持久化。
+
+## 验收口径
+
+Demo 提交前至少确认：
+
+- 页面内没有自写业务 `<table>`、`role="dialog"`、上传队列、照片网格、固定抽屉或固定保存栏。
+- 页面组件来自 `@lpgj/lp-design`，Demo 只做状态映射和内容编排。
+- 关键交互仍由本地 demo store 驱动，不调用真实 API、不写数据库、不修改 contracts。
+- 对应组件在 Storybook 中有可走查状态；缺失时先补 Storybook 文档或组件计划。

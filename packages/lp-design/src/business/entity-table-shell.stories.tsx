@@ -4,34 +4,64 @@ import { Button } from '../base/button'
 import { EmptyState } from '../base/empty-state'
 import { ErrorState } from '../base/error-state'
 import { Input } from '../base/input'
+import { StatusBadge, type StatusBadgeTone } from '../base/status-badge'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../base/table'
 import { EntityTableShell } from './entity-table-shell'
 
 function DemoTable() {
+  const rows: Array<{
+    amount: string
+    customer: string
+    order: string
+    status: string
+    tone: StatusBadgeTone
+  }> = [
+    {
+      amount: '¥3,980',
+      customer: '林小姐',
+      order: 'LP20260609001',
+      status: '待排期',
+      tone: 'warning',
+    },
+    {
+      amount: '¥6,880',
+      customer: '陈先生',
+      order: 'LP20260609002',
+      status: '精修中',
+      tone: 'info',
+    },
+    {
+      amount: '¥4,280',
+      customer: '王小姐',
+      order: 'LP20260609003',
+      status: '待交付',
+      tone: 'success',
+    },
+  ]
+
   return (
-    <table className="w-full text-sm">
-      <thead className="bg-muted/40 text-left text-muted-foreground">
-        <tr>
-          <th className="px-4 py-3 font-medium">订单</th>
-          <th className="px-4 py-3 font-medium">客户</th>
-          <th className="px-4 py-3 font-medium">状态</th>
-          <th className="px-4 py-3 text-right font-medium">金额</th>
-        </tr>
-      </thead>
-      <tbody className="divide-y">
-        {[
-          ['LP20260609001', '林小姐', '待排期', '¥3,980'],
-          ['LP20260609002', '陈先生', '精修中', '¥6,880'],
-          ['LP20260609003', '王小姐', '待交付', '¥4,280'],
-        ].map(([order, customer, status, amount]) => (
-          <tr key={order}>
-            <td className="px-4 py-3 font-medium">{order}</td>
-            <td className="px-4 py-3 text-muted-foreground">{customer}</td>
-            <td className="px-4 py-3">{status}</td>
-            <td className="px-4 py-3 text-right">{amount}</td>
-          </tr>
+    <Table aria-label="订单列表">
+      <TableHeader>
+        <TableRow>
+          <TableHead>订单</TableHead>
+          <TableHead>客户</TableHead>
+          <TableHead>状态</TableHead>
+          <TableHead className="text-right">金额</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map((row) => (
+          <TableRow key={row.order}>
+            <TableCell className="font-medium">{row.order}</TableCell>
+            <TableCell className="text-muted-foreground">{row.customer}</TableCell>
+            <TableCell>
+              <StatusBadge label={row.status} status={row.status} tone={row.tone} />
+            </TableCell>
+            <TableCell className="text-right">{row.amount}</TableCell>
+          </TableRow>
         ))}
-      </tbody>
-    </table>
+      </TableBody>
+    </Table>
   )
 }
 
@@ -41,7 +71,8 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: '实体列表外壳，负责标题、筛选、批量操作、列表内容、空态、错误态和分页布局。',
+        component:
+          '实体列表外壳，负责标题、筛选、批量操作、列表内容、空态、错误态和分页布局。列表内容建议组合 Table 组件，业务列、查询和分页状态由调用方注入。',
       },
     },
   },
