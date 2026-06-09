@@ -1,0 +1,4 @@
+interface:
+  display_name: "徐霞客｜业务调研与竞品分析"
+  short_description: "调研旅拍行业流程、竞品形态、用户角色和业务常识输入"
+  default_prompt: "Use $mmw-xu-xiake-business-researcher to research a lpgj business scenario or competitor pattern."

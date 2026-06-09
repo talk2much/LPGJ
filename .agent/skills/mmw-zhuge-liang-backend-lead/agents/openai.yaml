@@ -1,0 +1,4 @@
+interface:
+  display_name: '诸葛亮｜后端架构负责人'
+  short_description: '按 TDD 统筹旅拍管家后端模型、接口、权限和状态机'
+  default_prompt: 'Use $mmw-zhuge-liang-backend-lead to plan backend architecture for a lpgj feature with TDD.'

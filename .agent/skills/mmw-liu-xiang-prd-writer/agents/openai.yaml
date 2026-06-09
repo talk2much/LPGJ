@@ -1,0 +1,4 @@
+interface:
+  display_name: "刘向｜PRD 与需求文档"
+  short_description: "编写旅拍管家 PRD、页面说明、组件需求和变更记录"
+  default_prompt: "Use $mmw-liu-xiang-prd-writer to draft lpgj PRD, page specs, or component requirements."

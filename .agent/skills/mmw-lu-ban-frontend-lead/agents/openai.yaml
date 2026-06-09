@@ -1,0 +1,4 @@
+interface:
+  display_name: "鲁班｜前端应用负责人"
+  short_description: "按 TDD 统筹旅拍管家前端、设计到实现、组件和多端交付"
+  default_prompt: "Use $mmw-lu-ban-frontend-lead to coordinate lpgj design-to-frontend implementation and delivery with TDD."

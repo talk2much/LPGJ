@@ -1,0 +1,4 @@
+interface:
+  display_name: "扁鹊｜回归诊断"
+  short_description: "复现旅拍管家缺陷、定位风险、设计回归检查和健康诊断"
+  default_prompt: "Use $mmw-bian-que-regression-diagnostician to diagnose and regress lpgj bugs."

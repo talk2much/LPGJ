@@ -1,0 +1,4 @@
+interface:
+  display_name: "魏征｜风险与阻塞审计"
+  short_description: "审计旅拍管家项目风险、阻塞项、延期原因、决策盲点和复盘建议"
+  default_prompt: "Use $mmw-wei-zheng-risk-auditor to audit lpgj project risks, blockers, and retrospectives."

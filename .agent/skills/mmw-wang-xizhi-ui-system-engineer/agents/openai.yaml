@@ -1,0 +1,4 @@
+interface:
+  display_name: "王羲之｜设计系统与组件封装"
+  short_description: "按 TDD 封装旅拍管家设计系统、组件 API、token 和复用边界"
+  default_prompt: "Use $mmw-wang-xizhi-ui-system-engineer to design lpgj reusable UI components, tokens, and component APIs with TDD."

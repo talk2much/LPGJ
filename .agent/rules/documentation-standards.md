@@ -118,7 +118,7 @@
 #### 3.1.3 专有名词
 
 - **保持大小写一致性**：`TypeScript`, `JavaScript`, `API`, `JSON`, `HTTP`
-- **产品名称使用官方写法**：`Fastify`, `Prisma`, `React`, `Taro`
+- **产品名称使用官方写法**：`Fastify`, `Prisma`, `React`, `微信小程序`
 - **首次出现附加英文原文**：领域驱动设计 (Domain-Driven Design, DDD)
 
 ### 3.2 标题层级

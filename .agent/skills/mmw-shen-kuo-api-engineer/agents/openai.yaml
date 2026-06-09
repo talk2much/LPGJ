@@ -1,0 +1,4 @@
+interface:
+  display_name: '沈括｜API 契约工程师'
+  short_description: '按 TDD 设计旅拍管家 API 契约、接口边界和联调口径'
+  default_prompt: 'Use $mmw-shen-kuo-api-engineer to design or update lpgj API contracts with TDD.'

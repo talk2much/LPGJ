@@ -25,3 +25,7 @@
 - [系统映射](./system-map.md)
 - [实现规则](./implementation-rules.md)
 - [任务路径](./task-playbooks.md)
+- [mmw Skill 体系](./mmw-skill-system.md)
+- [mmw 共用规则](./mmw-shared-rules.md)
+- [mmw Skill 操作手册](../skills/README.md)
+- [mmw 工作规范库](../standards/README.md)

@@ -1,0 +1,4 @@
+interface:
+  display_name: "徐光启｜可观测性工程师"
+  short_description: "设计旅拍管家日志、监控、指标、告警、追踪和故障定位方案"
+  default_prompt: "Use $mmw-xu-guangqi-observability to improve lpgj logs, metrics, or alerts."

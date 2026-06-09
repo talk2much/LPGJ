@@ -1,0 +1,4 @@
+interface:
+  display_name: "管仲｜产品负责人"
+  short_description: "统筹旅拍管家产品边界、商业闭环、端间职责和需求优先级"
+  default_prompt: "Use $mmw-guan-zhong-product-lead to define product boundaries and coordinate a lpgj feature plan."

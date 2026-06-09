@@ -1,0 +1,4 @@
+interface:
+  display_name: "狄仁杰｜业务验收规划"
+  short_description: "设计旅拍管家业务验收场景、异常路径、风险清单和判定口径"
+  default_prompt: "Use $mmw-di-renjie-acceptance-planner to create lpgj acceptance scenarios."

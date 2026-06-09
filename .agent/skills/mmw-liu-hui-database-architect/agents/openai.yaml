@@ -1,0 +1,4 @@
+interface:
+  display_name: '刘徽｜数据库与模型设计'
+  short_description: '按 TDD 设计旅拍管家数据结构、约束和 Prisma 模型'
+  default_prompt: 'Use $mmw-liu-hui-database-architect to design or review lpgj data models with TDD.'

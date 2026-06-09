@@ -1,0 +1,4 @@
+interface:
+  display_name: "张择端｜Web 与桌面页面工程师"
+  short_description: "按 TDD 实现旅拍管家 Web、Admin、Electron 页面和业务组件"
+  default_prompt: "Use $mmw-zhang-zeduan-web-desktop-engineer to implement lpgj Web, Admin, or Electron pages with TDD."

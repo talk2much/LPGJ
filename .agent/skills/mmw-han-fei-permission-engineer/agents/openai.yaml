@@ -1,0 +1,4 @@
+interface:
+  display_name: '韩非｜权限规则工程师'
+  short_description: '按 TDD 治理旅拍管家多租户、角色权限和访问控制'
+  default_prompt: 'Use $mmw-han-fei-permission-engineer to define lpgj permissions and access rules with TDD.'

@@ -1,0 +1,4 @@
+interface:
+  display_name: "包拯｜QA 与验收负责人"
+  short_description: "统筹旅拍管家测试策略、验收计划、风险判断和质量结论"
+  default_prompt: "Use $mmw-bao-zheng-qa-lead to plan or review lpgj quality acceptance."

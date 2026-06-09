@@ -1,0 +1,4 @@
+interface:
+  display_name: "毕昇｜路由表单工程师"
+  short_description: "按 TDD 封装旅拍管家路由、状态、表单组件、校验和提交反馈"
+  default_prompt: "Use $mmw-bi-sheng-routing-form-engineer to build lpgj routing, state, form components, or validation flows with TDD."

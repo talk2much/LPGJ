@@ -1,0 +1,4 @@
+interface:
+  display_name: "张仪｜变更管理"
+  short_description: "管理旅拍管家需求变更、影响评估、范围控制和优先级调整"
+  default_prompt: "Use $mmw-zhang-yi-change-manager to assess lpgj requirement changes and scope impact."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "蔡襄｜持续集成工程师"
+  short_description: "维护旅拍管家 CI、构建流水线、自动检查、发布门禁和回滚流程"
+  default_prompt: "Use $mmw-cai-xiang-ci-engineer to design or fix lpgj CI pipelines."

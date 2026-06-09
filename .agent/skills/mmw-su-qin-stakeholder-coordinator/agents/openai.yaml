@@ -1,0 +1,4 @@
+interface:
+  display_name: "苏秦｜干系人协作"
+  short_description: "协调旅拍管家客户、产品、研发、测试和运维之间的信息同步"
+  default_prompt: "Use $mmw-su-qin-stakeholder-coordinator to align lpgj stakeholders and record decisions."

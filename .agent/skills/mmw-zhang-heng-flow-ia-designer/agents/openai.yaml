@@ -1,0 +1,4 @@
+interface:
+  display_name: "张衡｜流程与信息架构设计"
+  short_description: "设计旅拍管家流程、信息架构、页面结构和原型说明"
+  default_prompt: "Use $mmw-zhang-heng-flow-ia-designer to map lpgj workflows, page structure, and prototype notes."

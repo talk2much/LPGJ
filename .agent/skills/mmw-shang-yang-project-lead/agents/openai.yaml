@@ -1,0 +1,4 @@
+interface:
+  display_name: "商鞅｜项目管理负责人"
+  short_description: "统筹旅拍管家阶段计划、里程碑、任务拆解、协作推进和项目约束"
+  default_prompt: "Use $mmw-shang-yang-project-lead to coordinate lpgj project plans, milestones, and team execution."

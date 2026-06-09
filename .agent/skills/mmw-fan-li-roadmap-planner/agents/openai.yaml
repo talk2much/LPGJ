@@ -1,0 +1,4 @@
+interface:
+  display_name: "范蠡｜路线图规划"
+  short_description: "规划旅拍管家版本路线图、阶段边界、商业节奏和交付目标"
+  default_prompt: "Use $mmw-fan-li-roadmap-planner to shape lpgj roadmap, release phases, and delivery goals."

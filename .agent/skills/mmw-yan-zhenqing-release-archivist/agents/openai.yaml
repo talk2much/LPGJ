@@ -1,0 +1,4 @@
+interface:
+  display_name: "颜真卿｜发布档案官"
+  short_description: "维护旅拍管家发布记录、变更记录、回滚证据和运维文档"
+  default_prompt: "Use $mmw-yan-zhenqing-release-archivist to document lpgj releases and rollback evidence."

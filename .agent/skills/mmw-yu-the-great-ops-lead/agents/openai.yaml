@@ -1,0 +1,4 @@
+interface:
+  display_name: "大禹｜运维发布负责人"
+  short_description: "统筹旅拍管家环境、部署、持续集成、监控、备份和发布安全"
+  default_prompt: "Use $mmw-yu-the-great-ops-lead to coordinate lpgj operations and release readiness."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "司马迁｜证据归档"
+  short_description: "整理旅拍管家截图、日志、测试报告、复审材料和证据链"
+  default_prompt: "Use $mmw-sima-qian-evidence-archivist to organize lpgj test evidence and reports."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "蔡伦｜小程序工程师"
+  short_description: "按 TDD 实现旅拍管家小程序页面、组件和移动端通用能力"
+  default_prompt: "Use $mmw-cai-lun-miniapp-engineer to implement lpgj miniapp pages, components, or mobile UX with TDD."
