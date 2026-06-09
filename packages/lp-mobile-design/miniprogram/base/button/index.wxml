@@ -5,5 +5,5 @@
   open-type="{{openType}}"
   bindtap="handleTap"
 >
-  <slot>{{text}}</slot>
+  <slot>{{resolvedText}}</slot>
 </button>

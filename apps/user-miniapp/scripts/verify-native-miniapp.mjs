@@ -7,6 +7,7 @@ const requiredFiles = [
   'src/app.js',
   'src/app.json',
   'src/app.wxss',
+  'src/i18n.js',
   'src/pages/index/index.js',
   'src/pages/index/index.json',
   'src/pages/index/index.wxml',

@@ -1,3 +1,5 @@
+const { t } = require('../../i18n')
+
 const requestHello = () =>
   new Promise((resolve, reject) => {
     wx.request({
@@ -10,16 +12,18 @@ const requestHello = () =>
 
 Page({
   data: {
-    message: 'Loading...',
+    message: t('user.index.loading'),
   },
 
   async onLoad() {
+    wx.setNavigationBarTitle({ title: t('app.name') })
+
     try {
       const response = await requestHello()
       const hello = response?.data?.hello || response?.data?.body?.hello
       this.setData({ message: hello || 'world' })
     } catch {
-      this.setData({ message: 'Error' })
+      this.setData({ message: t('user.index.error') })
     }
   },
 })

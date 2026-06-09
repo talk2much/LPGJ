@@ -1,9 +1,12 @@
 import simulate from 'miniprogram-simulate'
+import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const componentRoot = dirname(fileURLToPath(import.meta.url))
+const require = createRequire(import.meta.url)
+const { defaultLocale, defaultMessages, t } = require('./i18n')
 const attachedComponents: Array<ReturnType<typeof simulate.render>> = []
 const componentIds = new Map<string, string>()
 let componentId = 0
@@ -66,6 +69,20 @@ afterEach(() => {
 })
 
 describe('lp-mobile-design component behavior', () => {
+  it('resolves miniapp i18n messages with locale defaults, app overrides, and zh fallback', () => {
+    expect(defaultLocale).toBe('zh-CN')
+    expect(defaultMessages['en-US']['common.loading']).toBe('Loading')
+    expect(t('en-US', 'common.processing')).toBe('Processing')
+    expect(
+      t('en-US', 'custom.action', undefined, { 'en-US': { 'custom.action': 'Archive' } }),
+    ).toBe('Archive')
+    expect(
+      t('en-US', 'custom.zhFallback', undefined, { 'zh-CN': { 'custom.zhFallback': '回退' } }),
+    ).toBe('回退')
+    expect(t('fr-FR', 'common.loading')).toBe('加载中')
+    expect(t('en-US', 'unknown.key')).toBe('unknown.key')
+  })
+
   it('Button exposes its label and emits tap when users press an enabled button', async () => {
     const component = renderComponent('base/button', { text: '提交审核' })
     const onTap = vi.fn()
@@ -96,6 +113,21 @@ describe('lp-mobile-design component behavior', () => {
     expect(onLoadingTap).not.toHaveBeenCalled()
   })
 
+  it('Button resolves localized text keys and loading fallback', () => {
+    const keyedButton = renderComponent('base/button', {
+      locale: 'en-US',
+      messages: { 'en-US': { 'actions.submit': 'Submit review' } },
+      textKey: 'actions.submit',
+    })
+    const loadingButton = renderComponent('base/button', {
+      loading: true,
+      locale: 'en-US',
+    })
+
+    expect(keyedButton.data.resolvedText).toBe('Submit review')
+    expect(loadingButton.data.resolvedText).toBe('Processing')
+  })
+
   it('StatusTag reflects text and tone through the rendered instance', () => {
     const component = renderComponent('business/status-tag', {
       text: '已确认',
@@ -106,6 +138,21 @@ describe('lp-mobile-design component behavior', () => {
     )
 
     expect(component.data.text).toBe('已确认')
+    expect(attr(tag, 'class')).toContain('lp-mobile-status-tag--success')
+  })
+
+  it('StatusTag resolves localized text keys while preserving tone classes', () => {
+    const component = renderComponent('business/status-tag', {
+      locale: 'en-US',
+      messages: { 'en-US': { 'order.confirmed': 'Confirmed' } },
+      textKey: 'order.confirmed',
+      tone: 'success',
+    })
+    const tag = findNode(renderedTree(component), (node) =>
+      String(attr(node, 'class')).includes('lp-mobile-status-tag'),
+    )
+
+    expect(component.data.resolvedText).toBe('Confirmed')
     expect(attr(tag, 'class')).toContain('lp-mobile-status-tag--success')
   })
 
@@ -131,5 +178,29 @@ describe('lp-mobile-design component behavior', () => {
       String(attr(node, 'class')).includes('lp-mobile-page-shell__body'),
     )
     expect(body).toBeTruthy()
+  })
+
+  it('PageShell resolves localized loading, error, and empty state text', () => {
+    const component = renderComponent('templates/page-shell', {
+      emptyTextKey: 'orders.empty',
+      errorTextKey: 'orders.error',
+      locale: 'en-US',
+      loading: true,
+      messages: {
+        'en-US': {
+          'orders.empty': 'No orders',
+          'orders.error': 'Unable to load orders',
+        },
+      },
+      title: 'Orders',
+    })
+
+    expect(textContent(renderedTree(component))).toContain('Loading')
+
+    component.setData({ loading: false, errorTextKey: 'orders.error' })
+    expect(textContent(renderedTree(component))).toContain('Unable to load orders')
+
+    component.setData({ errorTextKey: '' })
+    expect(textContent(renderedTree(component))).toContain('No orders')
   })
 })
