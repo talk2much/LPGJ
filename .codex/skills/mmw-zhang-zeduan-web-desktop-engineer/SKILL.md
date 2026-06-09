@@ -17,6 +17,7 @@ description: '旅拍管家 repo-local Skill。用于 Web 与桌面页面工程�
 6. 涉及 Web/Admin/Electron 页面国际化、app messages、locale-aware 格式化或文案硬编码治理时，读取 `docs/standards/17-internationalization-standard.md`。
 7. Web/Desktop 页面实现型任务严格采用 TDD：先把路由入口、数据加载、页面状态、用户操作、权限可见性和错误映射转成测试断言，先写或更新失败测试，再写实现和重构。
 8. 不凭记忆输出；发现 UI、contracts 和代码实现冲突时，先指出冲突再给实现建议。
+9. Product Demo 页面实现必须先列 `lp-design` 组件映射表。页面只保留 fixtures、ViewModel、本地 store、路由和页面编排；不得在 Demo 内自写业务表格、弹窗、上传区、照片选择器、固定保存栏或抽屉。缺组件时交给 `$mmw-wang-xizhi-ui-system-engineer`。
 
 ## 工作方式
 

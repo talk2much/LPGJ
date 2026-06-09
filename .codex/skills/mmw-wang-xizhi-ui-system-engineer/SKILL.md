@@ -17,6 +17,7 @@ description: '旅拍管家 repo-local Skill。用于 设计系统与组件封装
 6. 涉及组件默认文案、fallback、locale-aware 日期/金额/数字格式化时，读取 `docs/standards/17-internationalization-standard.md`。
 7. 组件实现型任务严格采用 TDD：先把组件 API、状态、可访问性、事件、slot 和变体转成测试断言，先写或更新失败测试，再写实现和重构。
 8. 不凭记忆输出；发现 UI、contracts 和代码实现冲突时，先指出冲突再给实现建议。
+9. Product Demo 发现组件缺口时，本 Skill 先判断是否已有 `lp-design` 组件可覆盖；确需补组件时输出组件职责、Props/API、状态清单、可访问性、测试、stories、复用范围和不做范围。未完成补充计划前，不允许 Demo 页面自写业务 UI 代替组件。
 
 ## 工作方式
 

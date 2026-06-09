@@ -16,6 +16,7 @@ description: '旅拍管家 repo-local Skill。用于 路由表单工程师 相�
 5. 涉及前端实现、组件、设计交接或文案产物时，读取 `docs/standards/README.md` 并进入前端相关规范。
 6. 路由、状态和表单实现型任务严格采用 TDD：先把字段 schema、校验、提交中、重复提交、接口错误映射、跳转和回退转成测试断言，先写或更新失败测试，再写实现和重构。
 7. 不凭记忆输出；发现 UI、contracts 和代码实现冲突时，先指出冲突再给实现建议。
+8. Product Demo 的弹窗、抽屉、dirty 提醒、提交禁用、重复提交和错误反馈必须优先复用 `lp-design` 现有 Dialog、Drawer、FixedActionBar、AuditDecisionDialog 和表单基础组件；不得在 Demo 内自写表单机制绕过组件库。
 
 ## 工作方式
 

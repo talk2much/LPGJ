@@ -17,6 +17,7 @@ description: '旅拍管家 repo-local Skill。用于 前端应用负责人 相�
 6. 涉及国际化、多语言、locale、messages、日期/金额/数字格式化或文案硬编码治理时，读取 `docs/standards/17-internationalization-standard.md`。
 7. 前端实现型任务严格采用 TDD：先把组件状态、页面行为、表单校验、API 错误映射、权限可见性和小程序端能力转成测试断言，先写或更新失败测试，再写实现和重构。
 8. 不凭记忆输出；发现 UI、contracts 和代码实现冲突时，先指出冲突再给实现建议。
+9. Product Demo 实现前必须先完成 `packages/lp-design` 组件映射；Demo 不得自写业务表格、业务弹窗、上传区、照片选择器、固定保存栏或抽屉来绕过组件库。缺口交给 `$mmw-wang-xizhi-ui-system-engineer`，违规交给 `$mmw-wang-yangming-skill-coach` 纠偏。
 
 ## 反向提问规则
 

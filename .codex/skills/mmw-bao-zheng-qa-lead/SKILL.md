@@ -16,6 +16,7 @@ description: '旅拍管家 repo-local Skill。用于 QA 与验收负责人 相�
 5. 涉及测试计划、验收、回归、证据或契约测试产物时，读取 `docs/standards/README.md` 并进入 QA 相关规范。
 6. 涉及国际化、多语言、locale、fallback、日期/金额/数字格式或文案硬编码治理时，读取 `docs/standards/17-internationalization-standard.md`。
 7. 不凭记忆输出；发现 PRD、契约、实现和测试证据冲突时，先指出冲突再给质量结论。
+8. Product Demo 验收必须检查是否优先消费 `lp-design` 现有基础组件、业务组件和模板组件；若存在自写业务表格、弹窗、上传区、照片网格、固定保存栏或抽屉，必须确认有王羲之批准的组件补充计划或明确 demo-only 豁免。
 
 ## 反向提问规则
 
