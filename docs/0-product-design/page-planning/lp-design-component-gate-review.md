@@ -17,20 +17,20 @@ last_updated: 2026-06-09
 主责 Skill：`$mmw-lu-ban-frontend-lead`、`$mmw-bao-zheng-qa-lead`  
 协作 Skill：`$mmw-wang-xizhi-ui-system-engineer`
 
-已实现的 `lp-design` 新增组件可以追溯到 [lp-design 组件需求说明](./lp-design-component-requirements.md)，并满足当前组件文档门禁、React 组件实施规范和 QA 组件验收专项。`business` 层组件尚未进入实现范围，因此本次不按缺陷处理；后续实现 `PhotoAssetGrid`、`UploadDropzone`、`QuotaActionBar`、`PipelineProgress` 等业务组件前，必须继续以组件需求说明作为产品来源。
+已实现的 `lp-design` 组件可以追溯到 [lp-design 组件需求说明](./lp-design-component-requirements.md)，并满足当前组件文档门禁、React 组件实施规范和 QA 组件验收专项。`base`、`business` 和 `templates` 层的本轮规划组件均已进入实现范围。
 
 ## 2. 审查范围
 
 本次审查覆盖已实现的新组件：
 
-| 层级        | 组件                                                                                                    | 产品来源                              | 实现状态 |
-| ----------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------- | -------- |
-| `base`      | `IconButton`、`EmptyState`、`ErrorState`、`ConfirmDialog`、`StatusBadge`、`FilterBar`、`FixedActionBar` | `lp-design-component-requirements.md` | 已对齐   |
-| `templates` | `WorkbenchShell`、`ListPageTemplate`                                                                    | `lp-design-component-requirements.md` | 已对齐   |
+| 层级        | 组件                                                                                                                                                                                                          | 产品来源                              | 实现状态 |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | -------- |
+| `base`      | `IconButton`、`EmptyState`、`ErrorState`、`ConfirmDialog`、`StatusBadge`、`FilterBar`、`FixedActionBar`                                                                                                       | `lp-design-component-requirements.md` | 已对齐   |
+| `business`  | `MetricStrip`、`EntityTableShell`、`PhotoAssetGrid`、`UploadDropzone`、`QuotaActionBar`、`PipelineProgress`、`AlbumSummaryPanel`、`FunnelInsight`、`MoneySummary`、`AuditDecisionDialog`、`RiskSeverityBadge` | `lp-design-component-requirements.md` | 已对齐   |
+| `templates` | `WorkbenchShell`、`ListPageTemplate`、`DetailWorkspaceTemplate`、`AnalyticsPageTemplate`、`SettingsPageTemplate`                                                                                              | `lp-design-component-requirements.md` | 已对齐   |
 
 本次未覆盖：
 
-- `business` 层规划组件，因为当前 `packages/lp-design/src/business/index.ts` 仍为空出口。
 - Storybook 人工视觉走查，因为本轮目标是文档门禁、组件行为测试和 coverage 门禁。
 - Web/Electron 页面接入效果，因为页面实现不在本轮范围。
 
@@ -58,9 +58,9 @@ QA 验收结论：通过。
 
 | 命令                                             | 结果                                           |
 | ------------------------------------------------ | ---------------------------------------------- |
-| `pnpm --filter @lpgj/lp-design test`             | 25 个测试文件、70 条测试通过                   |
-| `pnpm --filter @lpgj/lp-design coverage`         | 25 个测试文件、70 条测试通过                   |
-| `pnpm --filter @lpgj/lp-design check:components` | 39 个组件文件检查通过                          |
+| `pnpm --filter @lpgj/lp-design test`             | 27 个测试文件、81 条测试通过                   |
+| `pnpm --filter @lpgj/lp-design coverage`         | 27 个测试文件、81 条测试通过                   |
+| `pnpm --filter @lpgj/lp-design check:components` | 53 个组件文件检查通过                          |
 | `pnpm test:frontend`                             | `lp-design` 与 `lp-mobile-design` 前端测试通过 |
 | `pnpm exec prettier --check ...`                 | 文档格式检查通过                               |
 | `git diff --check`                               | 通过                                           |
@@ -69,14 +69,13 @@ Coverage 四项数据：
 
 | 指标       | 结果   | 门禁   |
 | ---------- | ------ | ------ |
-| Statements | 97.66% | >= 90% |
-| Branches   | 95.29% | >= 90% |
-| Functions  | 91.89% | >= 90% |
-| Lines      | 97.66% | >= 90% |
+| Statements | 98.19% | >= 90% |
+| Branches   | 94.94% | >= 90% |
+| Functions  | 93.10% | >= 90% |
+| Lines      | 98.19% | >= 90% |
 
 残余风险：
 
-- `business` 层核心业务组件尚未实现；实现前必须继续按产品侧组件需求说明补齐 API、TSDoc 和测试。
 - 本轮没有做浏览器截图或 Storybook a11y 人工走查；若组件进入真实页面，应在页面接入阶段补页面级视觉和交互验收。
 - `pnpm test:frontend` 中 `lp-mobile-design` 仍有 Vite CJS deprecated warning，不影响本次通过结论。
 
@@ -84,9 +83,8 @@ Coverage 四项数据：
 
 交给 `$mmw-wang-xizhi-ui-system-engineer`：
 
-- 下一批优先实现 `PhotoAssetGrid`、`UploadDropzone`、`QuotaActionBar`、`PipelineProgress`。
-- 实现前先写失败测试，测试路径放在 `packages/lp-design/src/business/*.test.tsx`。
-- 每个组件必须在 TSDoc 中说明用途，新增 props 必须有中文注释。
+- 后续新增组件仍必须先写失败测试，并放在同目录 `*.test.tsx`。
+- 每个新增组件必须在 TSDoc 中说明用途，新增 props 必须有中文注释。
 
 交给 `$mmw-lu-ban-frontend-lead`：
 

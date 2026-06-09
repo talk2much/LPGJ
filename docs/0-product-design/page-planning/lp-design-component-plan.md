@@ -22,7 +22,8 @@ last_updated: 2026-06-09
 当前包状态：
 
 - `base` 已有 Button、Badge、Card、Dialog、Drawer、Input、Select、Table、Tabs、Tooltip 等基础组件。
-- `business/index.ts` 和 `templates/index.ts` 当前为空出口，适合承载本轮跨页面组件规划。
+- `business` 已承载 MetricStrip、EntityTableShell、PhotoAssetGrid、UploadDropzone、QuotaActionBar、PipelineProgress、AlbumSummaryPanel、FunnelInsight、MoneySummary、AuditDecisionDialog、RiskSeverityBadge。
+- `templates` 已承载 WorkbenchShell、ListPageTemplate、DetailWorkspaceTemplate、AnalyticsPageTemplate、SettingsPageTemplate。
 - Web/Admin/Electron 样式入口已有 `styles/merchant.css`、`styles/platform.css`、`styles/expert.css`。
 
 ## 2. 规划原则
