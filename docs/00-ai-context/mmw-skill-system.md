@@ -1,6 +1,6 @@
 # mmw Skill 体系
 
-本文件是旅拍管家（lpgj）的项目 Skill 总览。`.agent/skills/mmw-*` 是当前唯一项目 Skill 体系；旧组件工厂体系不再作为入口。
+本文件是旅拍管家（lpgj）的项目 Skill 总览。`.codex/skills/mmw-*` 是当前唯一项目 Skill 体系；旧组件工厂体系不再作为入口。
 
 团队成员如何选择、调用、组合和交接 Skill，见 [mmw Skill 操作手册](../skills/README.md)。所有 `mmw-*` Skill 的共用规则见 [mmw 共用规则](./mmw-shared-rules.md)。各 Skill 的产物格式、质量标准和验收口径，见 [mmw 工作规范库](../standards/README.md)。
 
@@ -78,4 +78,4 @@ mmw
 
 ## 与保留旧技能的关系
 
-`.trae/skills/lp-design-image-expert` 和 `.trae/skills/stitch-expert` 暂时保留，但它们不是项目 Skill 主入口。涉及旅拍管家的设计、原型和组件开发时，优先使用 `.agent/skills/mmw-*`。
+`.trae/skills/lp-design-image-expert` 和 `.trae/skills/stitch-expert` 暂时保留，但它们不是项目 Skill 主入口。涉及旅拍管家的设计、原型和组件开发时，优先使用 `.codex/skills/mmw-*`。

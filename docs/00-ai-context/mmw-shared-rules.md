@@ -1,6 +1,6 @@
 # mmw 共用规则
 
-本文件是所有 `.agent/skills/mmw-*` Skill 的共用规则源。单个 Skill 不复制这些规则全文，只索引本文件。
+本文件是所有 `.codex/skills/mmw-*` Skill 的共用规则源。单个 Skill 不复制这些规则全文，只索引本文件。
 
 ## 适用范围
 
