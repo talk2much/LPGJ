@@ -22,6 +22,11 @@ describe('date picker formatting helpers', () => {
       }),
     ).toBe('2026/06/02 - 结束日期')
   })
+
+  it('formats missing single and range values as empty text', () => {
+    expect(formatDateValue()).toBe('')
+    expect(formatDateRangeValue()).toBe('')
+  })
 })
 
 describe('DatePicker', () => {
@@ -55,6 +60,41 @@ describe('DatePicker', () => {
     )
 
     expect(screen.getByRole('button', { name: '2026/06/01 - 2026/06/07' })).toBeVisible()
+  })
+
+  it('uses default placeholders when no value is selected', () => {
+    render(
+      <>
+        <DatePicker />
+        <DatePicker mode="range" />
+      </>,
+    )
+
+    expect(screen.getByRole('button', { name: '选择日期' })).toBeVisible()
+    expect(screen.getByRole('button', { name: '选择日期范围' })).toBeVisible()
+  })
+
+  it('clears uncontrolled single and range values back to their placeholders', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <>
+        <DatePicker defaultValue={new Date('2026-06-02')} />
+        <DatePicker
+          defaultValue={{
+            from: new Date('2026-06-01'),
+            to: new Date('2026-06-07'),
+          }}
+          mode="range"
+        />
+      </>,
+    )
+
+    await user.click(screen.getAllByRole('button', { name: '清空日期' })[0])
+    await user.click(screen.getAllByRole('button', { name: '清空日期' })[0])
+
+    expect(screen.getByRole('button', { name: '选择日期' })).toBeVisible()
+    expect(screen.getByRole('button', { name: '选择日期范围' })).toBeVisible()
   })
 
   it('exposes readonly semantics and disables direct interaction', () => {
