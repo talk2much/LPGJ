@@ -40,13 +40,19 @@ const buttonVariants = cva(
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
   VariantProps<typeof buttonVariants> & {
+    /** 是否将样式和行为透传给子元素。 */
     asChild?: boolean
+    /** 是否展示加载态并禁用交互。 */
     loading?: boolean
+    /** 加载态覆盖显示的文案。 */
     loadingText?: string
+    /** 按钮文字左侧展示的图标。 */
     leadingIcon?: React.ReactNode
+    /** 按钮文字右侧展示的图标。 */
     trailingIcon?: React.ReactNode
   }
 
+/** 用于触发主要、次要、危险或图标操作的按钮组件。 */
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {

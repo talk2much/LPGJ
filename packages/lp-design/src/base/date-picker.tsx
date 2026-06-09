@@ -1,67 +1,19 @@
 import * as React from 'react'
-import type { DateRange, Matcher } from 'react-day-picker'
+import type { DateRange } from 'react-day-picker'
 
-import { CalendarDays, X } from 'lucide-react'
+import { match } from 'ts-pattern'
 
-import { cn } from '../lib/utils'
-import { Calendar } from './calendar'
-import { formControlTriggerClasses } from './form-control'
-import { Popover, PopoverContent, PopoverTrigger } from './popover'
+import { DatePickerCalendar } from './date-picker-calendar'
+import { formatDateRangeValue, formatDateValue } from './date-picker-format'
+import { DatePickerTrigger } from './date-picker-trigger'
+import type {
+  DatePickerProps,
+  DatePickerRangeProps,
+  DatePickerSingleProps,
+} from './date-picker-types'
+import { Popover, PopoverContent } from './popover'
 
-type DatePickerSharedProps = {
-  className?: string
-  calendarClassName?: string
-  placeholder?: string
-  disabled?: boolean
-  readOnly?: boolean
-  disabledDates?: Matcher | Matcher[]
-  clearable?: boolean
-  defaultMonth?: Date
-  startMonth?: Date
-  endMonth?: Date
-  captionLayout?: 'label' | 'dropdown' | 'dropdown-months' | 'dropdown-years'
-}
-
-type DatePickerSingleProps = DatePickerSharedProps & {
-  mode?: 'single'
-  value?: Date
-  defaultValue?: Date
-  onChange?: (value: Date | undefined) => void
-}
-
-type DatePickerRangeProps = DatePickerSharedProps & {
-  mode: 'range'
-  value?: DateRange
-  defaultValue?: DateRange
-  onChange?: (value: DateRange | undefined) => void
-  min?: number
-  max?: number
-}
-
-type DatePickerProps = DatePickerSingleProps | DatePickerRangeProps
-
-const dateFormatter = new Intl.DateTimeFormat('zh-CN', {
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-})
-
-function formatDateValue(value?: Date) {
-  return value ? dateFormatter.format(value) : ''
-}
-
-function formatDateRangeValue(value?: DateRange) {
-  if (!value?.from) {
-    return ''
-  }
-
-  if (!value.to) {
-    return `${formatDateValue(value.from)} - 结束日期`
-  }
-
-  return `${formatDateValue(value.from)} - ${formatDateValue(value.to)}`
-}
-
+/** 支持单日期和日期范围选择的弹出式日期选择器。 */
 function DatePicker(props: DatePickerProps) {
   const {
     className,
@@ -92,9 +44,16 @@ function DatePicker(props: DatePickerProps) {
   const hasValue = isRange
     ? Boolean(selectedRangeValue?.from || selectedRangeValue?.to)
     : Boolean(selectedSingleValue)
-  const triggerText = isRange
-    ? formatDateRangeValue(selectedRangeValue) || placeholder || '选择日期范围'
-    : formatDateValue(selectedSingleValue) || placeholder || '选择日期'
+  const triggerText = match({ isRange })
+    .with(
+      { isRange: true },
+      () => formatDateRangeValue(selectedRangeValue) || placeholder || '选择日期范围',
+    )
+    .with(
+      { isRange: false },
+      () => formatDateValue(selectedSingleValue) || placeholder || '选择日期',
+    )
+    .exhaustive()
   const calendarDefaultMonth =
     defaultMonth ??
     (isRange ? (selectedRangeValue?.from ?? new Date()) : (selectedSingleValue ?? new Date()))
@@ -142,19 +101,22 @@ function DatePicker(props: DatePickerProps) {
         return
       }
 
-      if (isRange) {
-        if (!isControlled) {
-          setRangeValue(undefined)
-        }
+      match({ isRange })
+        .with({ isRange: true }, () => {
+          if (!isControlled) {
+            setRangeValue(undefined)
+          }
 
-        props.onChange?.(undefined)
-      } else {
-        if (!isControlled) {
-          setSingleValue(undefined)
-        }
+          props.onChange?.(undefined)
+        })
+        .with({ isRange: false }, () => {
+          if (!isControlled) {
+            setSingleValue(undefined)
+          }
 
-        props.onChange?.(undefined)
-      }
+          props.onChange?.(undefined)
+        })
+        .exhaustive()
 
       setOpen(false)
     },
@@ -163,63 +125,37 @@ function DatePicker(props: DatePickerProps) {
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <div className="relative w-full">
-        <PopoverTrigger asChild>
-          <button
-            className={cn(
-              formControlTriggerClasses,
-              'justify-start py-1.5 text-left font-normal',
-              !hasValue && 'text-muted-foreground',
-              isNonInteractive && '[&_svg]:text-[color:var(--text-disabled)]',
-              hasValue && clearable && 'pr-10',
-              className,
-            )}
-            aria-readonly={readOnly || undefined}
-            data-readonly={readOnly ? 'true' : undefined}
-            disabled={isNonInteractive}
-            type="button"
-          >
-            <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
-            <span className="truncate">{triggerText}</span>
-          </button>
-        </PopoverTrigger>
-        {hasValue && clearable ? (
-          <button
-            aria-label="清空日期"
-            className="absolute top-1/2 right-3 inline-flex size-4 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            disabled={isNonInteractive}
-            onClick={handleClear}
-            type="button"
-          >
-            <X className="size-3.5" />
-          </button>
-        ) : null}
-      </div>
+      <DatePickerTrigger
+        className={className}
+        clearable={clearable}
+        disabled={disabled}
+        hasValue={hasValue}
+        readOnly={readOnly}
+        triggerText={triggerText}
+        onClear={handleClear}
+      />
       <PopoverContent align="start" className="w-auto p-0" sideOffset={4}>
         {isRange ? (
-          <Calendar
+          <DatePickerCalendar
+            calendarClassName={calendarClassName}
             captionLayout={captionLayout}
-            className={calendarClassName}
             defaultMonth={calendarDefaultMonth}
-            disabled={disabledDates}
-            excludeDisabled
-            mode="range"
-            numberOfMonths={2}
-            resetOnSelect
+            disabledDates={disabledDates}
             endMonth={endMonth}
-            selected={selectedRangeValue}
+            mode="range"
+            selectedValue={selectedRangeValue}
             startMonth={startMonth}
             onSelect={handleRangeSelect}
           />
         ) : (
-          <Calendar
+          <DatePickerCalendar
+            calendarClassName={calendarClassName}
             captionLayout={captionLayout}
-            className={calendarClassName}
             defaultMonth={calendarDefaultMonth}
-            disabled={disabledDates}
+            disabledDates={disabledDates}
             endMonth={endMonth}
             mode="single"
-            selected={selectedSingleValue}
+            selectedValue={selectedSingleValue}
             startMonth={startMonth}
             onSelect={handleSingleSelect}
           />

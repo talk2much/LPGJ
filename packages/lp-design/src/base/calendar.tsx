@@ -8,6 +8,7 @@ import { buttonVariants } from './button'
 
 type CalendarProps = React.ComponentProps<typeof DayPicker>
 
+/** 基于 DayPicker 封装的旅拍管家日期日历组件。 */
 function Calendar({
   className,
   classNames,

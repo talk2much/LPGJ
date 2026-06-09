@@ -5,8 +5,11 @@ import { X } from 'lucide-react'
 
 import { cn } from '../lib/utils'
 
+/** 用于控制模态弹窗打开状态的根组件。 */
 const Dialog = DialogPrimitive.Root
+/** 用于打开模态弹窗的触发器。 */
 const DialogTrigger = DialogPrimitive.Trigger
+/** 用于关闭模态弹窗的按钮或触发器。 */
 const DialogClose = DialogPrimitive.Close
 
 const DialogPortal = DialogPrimitive.Portal
@@ -26,6 +29,7 @@ const DialogOverlay = React.forwardRef<
 ))
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
+/** 模态弹窗主体内容容器，内置遮罩和关闭按钮。 */
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
@@ -50,11 +54,13 @@ const DialogContent = React.forwardRef<
 ))
 DialogContent.displayName = DialogPrimitive.Content.displayName
 
+/** 模态弹窗头部区域，通常放置标题和说明。 */
 function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return <div className={cn('flex flex-col space-y-1.5 text-left', className)} {...props} />
 }
 DialogHeader.displayName = 'DialogHeader'
 
+/** 模态弹窗底部操作区域。 */
 function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
@@ -65,6 +71,7 @@ function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
 }
 DialogFooter.displayName = 'DialogFooter'
 
+/** 模态弹窗标题文本。 */
 const DialogTitle = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Title>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
@@ -77,6 +84,7 @@ const DialogTitle = React.forwardRef<
 ))
 DialogTitle.displayName = DialogPrimitive.Title.displayName
 
+/** 模态弹窗的辅助说明文本。 */
 const DialogDescription = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Description>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>

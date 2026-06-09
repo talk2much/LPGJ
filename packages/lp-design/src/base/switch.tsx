@@ -4,6 +4,7 @@ import * as SwitchPrimitive from '@radix-ui/react-switch'
 
 import { cn } from '../lib/utils'
 
+/** 用于开关型布尔设置的切换组件。 */
 const Switch = React.forwardRef<
   React.ElementRef<typeof SwitchPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof SwitchPrimitive.Root>

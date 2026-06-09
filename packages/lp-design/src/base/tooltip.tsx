@@ -4,10 +4,14 @@ import * as TooltipPrimitive from '@radix-ui/react-tooltip'
 
 import { cn } from '../lib/utils'
 
+/** 用于配置 tooltip 打开延迟和上下文的提供者。 */
 const TooltipProvider = TooltipPrimitive.Provider
+/** 用于控制 tooltip 打开状态的根组件。 */
 const Tooltip = TooltipPrimitive.Root
+/** 用于触发 tooltip 的元素。 */
 const TooltipTrigger = TooltipPrimitive.Trigger
 
+/** tooltip 浮层内容容器。 */
 const TooltipContent = React.forwardRef<
   React.ElementRef<typeof TooltipPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>

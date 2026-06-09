@@ -5,6 +5,7 @@ import { Check } from 'lucide-react'
 
 import { cn } from '../lib/utils'
 
+/** 用于二元选择或批量选择的复选框组件。 */
 const Checkbox = React.forwardRef<
   React.ElementRef<typeof CheckboxPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>

@@ -6,8 +6,10 @@ import { Check, ChevronDown, ChevronUp } from 'lucide-react'
 import { cn } from '../lib/utils'
 import { formControlTriggerClasses } from './form-control'
 
+/** 用于控制选择器状态的根组件。 */
 const Select = SelectPrimitive.Root
 
+/** 选择器当前值展示区域。 */
 const SelectValue = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Value>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Value>
@@ -20,6 +22,7 @@ const SelectValue = React.forwardRef<
 ))
 SelectValue.displayName = SelectPrimitive.Value.displayName
 
+/** 用于打开选择器浮层的触发按钮。 */
 const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger>
@@ -65,6 +68,7 @@ const SelectScrollDownButton = React.forwardRef<
 ))
 SelectScrollDownButton.displayName = SelectPrimitive.ScrollDownButton.displayName
 
+/** 选择器浮层内容容器。 */
 const SelectContent = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content>
@@ -97,6 +101,7 @@ const SelectContent = React.forwardRef<
 ))
 SelectContent.displayName = SelectPrimitive.Content.displayName
 
+/** 选择器中的单个可选项。 */
 const SelectItem = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item>

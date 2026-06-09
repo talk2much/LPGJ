@@ -6,8 +6,11 @@ import { X } from 'lucide-react'
 
 import { cn } from '../lib/utils'
 
+/** 用于控制抽屉打开状态的根组件。 */
 const Drawer = DialogPrimitive.Root
+/** 用于打开抽屉的触发器。 */
 const DrawerTrigger = DialogPrimitive.Trigger
+/** 用于关闭抽屉的按钮或触发器。 */
 const DrawerClose = DialogPrimitive.Close
 const DrawerPortal = DialogPrimitive.Portal
 
@@ -47,9 +50,11 @@ const drawerContentVariants = cva(
 
 type DrawerContentProps = React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> &
   VariantProps<typeof drawerContentVariants> & {
+    /** 是否展示右上角关闭按钮。 */
     showClose?: boolean
   }
 
+/** 抽屉主体内容容器，支持从不同方向进入。 */
 const DrawerContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   DrawerContentProps
@@ -73,11 +78,13 @@ const DrawerContent = React.forwardRef<
 ))
 DrawerContent.displayName = DialogPrimitive.Content.displayName
 
+/** 抽屉头部区域，通常放置标题和说明。 */
 function DrawerHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return <div className={cn('flex flex-col gap-1.5 text-left', className)} {...props} />
 }
 DrawerHeader.displayName = 'DrawerHeader'
 
+/** 抽屉底部操作区域。 */
 function DrawerFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
@@ -88,6 +95,7 @@ function DrawerFooter({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
 }
 DrawerFooter.displayName = 'DrawerFooter'
 
+/** 抽屉标题文本。 */
 const DrawerTitle = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Title>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
@@ -100,6 +108,7 @@ const DrawerTitle = React.forwardRef<
 ))
 DrawerTitle.displayName = DialogPrimitive.Title.displayName
 
+/** 抽屉的辅助说明文本。 */
 const DrawerDescription = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Description>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>

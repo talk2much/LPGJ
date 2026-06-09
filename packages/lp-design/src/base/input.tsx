@@ -3,6 +3,7 @@ import * as React from 'react'
 import { cn } from '../lib/utils'
 import { formControlInlineClasses } from './form-control'
 
+/** 用于表单单行文本、数值或文件输入的基础输入框。 */
 const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
   ({ className, type, ...props }, ref) => (
     <input

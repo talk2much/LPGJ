@@ -4,11 +4,16 @@ import * as PopoverPrimitive from '@radix-ui/react-popover'
 
 import { cn } from '../lib/utils'
 
+/** 用于控制轻量浮层打开状态的根组件。 */
 const Popover = PopoverPrimitive.Root
+/** 用于打开轻量浮层的触发器。 */
 const PopoverTrigger = PopoverPrimitive.Trigger
+/** 用于定位轻量浮层的锚点。 */
 const PopoverAnchor = PopoverPrimitive.Anchor
+/** 用于关闭轻量浮层的按钮或触发器。 */
 const PopoverClose = PopoverPrimitive.Close
 
+/** 轻量浮层内容容器。 */
 const PopoverContent = React.forwardRef<
   React.ElementRef<typeof PopoverPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>

@@ -23,6 +23,7 @@ const badgeVariants = cva(
 
 type BadgeProps = React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof badgeVariants>
 
+/** 用于展示状态、分类或轻量标记的徽标组件。 */
 function Badge({ className, variant, ...props }: BadgeProps) {
   return <div className={cn(badgeVariants({ variant }), className)} {...props} />
 }

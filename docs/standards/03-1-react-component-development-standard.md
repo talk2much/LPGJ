@@ -32,11 +32,16 @@
 - 优先组合和 children，不用深层继承或过度配置；容器组件负责组合，基础组件保持职责单一。
 - state 默认就近放置；只在跨组件协作真实需要时上提，不把 hover、临时输入、展开态等短生命周期状态放进全局状态。
 - `memo`、`useMemo`、`useCallback` 是性能优化手段，不是默认写法；只有组件频繁以相同输入重渲染且有可感知成本时才使用。
+- 组件文件超过 200 行时必须拆分子组件、helper 或类型文件；确实不能拆分时，必须添加 `@component-size-exception` 中文说明。
+- 复杂状态分支、模式切换和 discriminated union 渲染优先使用 `ts-pattern`，但简单三元表达式和普通 class variant 映射不强制替换。
 
 ## 组件 API
 
+- 每个导出的 React 组件必须有中文 TSDoc 简介，说明组件用途和主要使用场景。
+- 导出的 `*Props` 类型中，每个本组件新增字段必须有中文 TSDoc 注释；继承自 React、Radix 或第三方组件的原生 props 不逐字段重写。
 - props 使用业务语义命名，不暴露内部 DOM、Radix 实现、CSS selector 或 token 细节。
 - 变体使用明确枚举，例如 `variant="destructive"`、`size="sm"`；避免多个 boolean props 组合出隐性状态机。
+- 多状态、多模式组件优先使用 discriminated union、variant model 或 state model 建模，不用一组 optional props 表达互斥模式。
 - 事件命名表达用户动作，例如 `onSubmit`、`onSelectPhoto`、`onOpenChange`。
 - 受控和非受控模式不要混用；确需两者时明确优先级、默认值和变更事件。
 - 展示组件不请求业务 API，不读取业务权限，不内置订单状态机、计费规则或租户规则。
@@ -102,8 +107,13 @@ Radix 或 Portal 组件必须通过真实 trigger 打开，不直接调用内部
 
 ## 验收清单
 
+- 导出组件有中文 TSDoc 简介。
+- 导出 `*Props` 的本组件新增字段有中文 TSDoc 注释。
 - 已说明组件归属：base、business、templates 或页面局部组件。
 - API 语义清楚，变体枚举明确。
+- 互斥模式用 discriminated union、variant model 或 state model 表达，未退化成 optional props 堆叠。
+- 复杂分支和模式匹配已使用 `ts-pattern`，或能说明只是简单分支。
+- 组件文件不超过 200 行，或已拆分子组件、helper 和类型文件。
 - 状态、文案和空/错/禁用路径完整。
 - 样式消费 `packages/tokens`，未新增裸色和第二套主题。
 - 可访问名称、键盘交互和焦点状态达标。
@@ -115,6 +125,12 @@ Radix 或 Portal 组件必须通过真实 trigger 打开，不直接调用内部
 
 ```bash
 pnpm --filter @lpgj/lp-design test
+```
+
+React 组件规范检查：
+
+```bash
+pnpm check:react-components
 ```
 
 跨前端集合验证：
@@ -129,3 +145,4 @@ pnpm test:frontend
 - Testing Library 官方文档：[Guiding Principles](https://testing-library.com/docs/guiding-principles/)、[About Queries](https://testing-library.com/docs/queries/about/)。
 - WAI-ARIA：[Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)。
 - Storybook 官方文档：[Accessibility tests](https://storybook.js.org/docs/writing-tests/accessibility-testing)。
+- ts-pattern 官方文档：[ts-pattern](https://github.com/gvergnaud/ts-pattern)。

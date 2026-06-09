@@ -2,6 +2,7 @@ import { Toaster as Sonner, toast } from 'sonner'
 
 type ToasterProps = React.ComponentProps<typeof Sonner>
 
+/** 用于承载全局 toast 消息的通知容器。 */
 function Toaster(props: ToasterProps) {
   return (
     <Sonner

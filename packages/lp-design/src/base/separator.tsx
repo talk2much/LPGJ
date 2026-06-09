@@ -4,6 +4,7 @@ import * as SeparatorPrimitive from '@radix-ui/react-separator'
 
 import { cn } from '../lib/utils'
 
+/** 用于分隔内容区域的水平或垂直分隔线。 */
 const Separator = React.forwardRef<
   React.ElementRef<typeof SeparatorPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof SeparatorPrimitive.Root>
