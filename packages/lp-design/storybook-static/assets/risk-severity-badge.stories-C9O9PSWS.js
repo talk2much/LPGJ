@@ -1,0 +1,8 @@
+import{j as e}from"./jsx-runtime-Z5uAzocK.js";import{R as r}from"./risk-severity-badge-Dk0KBwmw.js";import"./index-pP6CS22B.js";import"./_commonjsHelpers-Cpj98o6Y.js";import"./status-badge-DsPO34br.js";import"./utils-DclmTqRz.js";import"./index-DQHfBcw3.js";import"./i18n-provider-DUcMWCgn.js";const w={title:"Business/RiskSeverityBadge",component:r,parameters:{docs:{description:{component:"风险严重程度标签，用于风控中心、商户详情和财务审核中的紧凑风险提示。"}}},args:{deadline:"今日 18:00 前",owner:"平台运营",severity:"high"}},i={},s={render:()=>e.jsxs("div",{className:"flex flex-wrap gap-3",children:[e.jsx(r,{owner:"商家",severity:"low"}),e.jsx(r,{deadline:"48 小时内",owner:"商家",severity:"medium"}),e.jsx(r,{deadline:"今日 18:00 前",owner:"平台运营",severity:"high"}),e.jsx(r,{deadline:"立即处理",owner:"风控负责人",severity:"critical"})]})};var a,t,o;i.parameters={...i.parameters,docs:{...(a=i.parameters)==null?void 0:a.docs,source:{originalSource:"{}",...(o=(t=i.parameters)==null?void 0:t.docs)==null?void 0:o.source}}};var n,d,m;s.parameters={...s.parameters,docs:{...(n=s.parameters)==null?void 0:n.docs,source:{originalSource:`{
+  render: () => <div className="flex flex-wrap gap-3">
+      <RiskSeverityBadge owner="商家" severity="low" />
+      <RiskSeverityBadge deadline="48 小时内" owner="商家" severity="medium" />
+      <RiskSeverityBadge deadline="今日 18:00 前" owner="平台运营" severity="high" />
+      <RiskSeverityBadge deadline="立即处理" owner="风控负责人" severity="critical" />
+    </div>
+}`,...(m=(d=s.parameters)==null?void 0:d.docs)==null?void 0:m.source}}};const S=["Playground","SeverityMatrix"];export{i as Playground,s as SeverityMatrix,S as __namedExportsOrder,w as default};

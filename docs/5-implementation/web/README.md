@@ -8,7 +8,7 @@ last_updated: { { DATE } }
 
 # Web 前端实现指南
 
-本文档描述基于 **React + Vite + Tailwind CSS v4 + `@lpgj/lp-design`** 的 Web 前端实现规范。
+本文档描述基于 **React + Vite + Tailwind CSS v4 + TanStack Query + `@lpgj/lp-design` + `@lpgj/lp-form`** 的 Web 前端实现规范。
 
 ---
 
@@ -188,30 +188,34 @@ export const queryClient = new QueryClient({
 
 ```typescript
 // features/tenant/hooks/useTenants.ts
-import { useQuery } from '@tanstack/react-query';
-import { getTenants } from '../api/tenant.api';
+import { useQuery } from '@tanstack/react-query'
 
 export function useTenants() {
   return useQuery({
     queryKey: ['tenants'],
-    queryFn: getTenants,
-  });
+    queryFn: async () => {
+      const response = await apiClient.tenant.listTenants.query()
+      return response.body
+    },
+  })
 }
 
 // features/tenant/components/TenantList.tsx
-export function TenantList() {
-  const { data: tenants, isLoading, error } = useTenants();
+import { ErrorState, Skeleton } from '@lpgj/lp-design'
 
-  if (isLoading) return <Spinner />;
-  if (error) return <Alert status="error">{error.message}</Alert>;
+export function TenantList() {
+  const { data: tenants, isLoading, error } = useTenants()
+
+  if (isLoading) return <Skeleton className="h-24 w-full" />
+  if (error) return <ErrorState title="租户加载失败" description="请稍后重试。" />
 
   return (
-    <VStack spacing={4}>
+    <div className="grid gap-3">
       {tenants?.map((tenant) => (
         <Card key={tenant.id}>{tenant.name}</Card>
       ))}
-    </VStack>
-  );
+    </div>
+  )
 }
 ```
 
@@ -241,41 +245,73 @@ export const router = createBrowserRouter([
 ]);
 ```
 
-### 3. 表单状态 (React Hook Form)
+### 3. 表单状态 (TanStack Form)
 
-```typescript
+Web、Admin 和 Electron 页面默认使用 `@lpgj/lp-form`。表单 schema 使用 Zod，但字段类型和枚举必须从 `packages/contracts/src/*.contract.ts` 的 body/query 类型派生或显式对齐。
+
+```tsx
 // features/tenant/components/TenantForm.tsx
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import { FormErrorSummary, useLpForm } from '@lpgj/lp-form'
+import { z } from 'zod'
 
 const tenantSchema = z.object({
   name: z.string().min(2, '名称至少2个字符'),
-  type: z.enum(['ELDERLY_CARE', 'HOSPITAL', 'NURSING_HOME']),
+  type: z.enum(['STUDIO', 'AGENCY']),
   contactPhone: z.string().regex(/^1[3-9]\d{9}$/, '手机号格式错误'),
-});
+})
 
-type TenantFormData = z.infer<typeof tenantSchema>;
+type TenantFormData = z.infer<typeof tenantSchema>
 
 export function TenantForm() {
-  const { register, handleSubmit, formState: { errors } } = useForm<TenantFormData>({
-    resolver: zodResolver(tenantSchema),
-  });
-
-  const onSubmit = (data: TenantFormData) => {
-    console.log(data);
-  };
+  const form = useLpForm({
+    defaultValues: {
+      contactPhone: '',
+      name: '',
+      type: 'STUDIO',
+    } satisfies TenantFormData,
+    validators: {
+      onChange: tenantSchema,
+    },
+    onSubmit: async ({ value }) => {
+      await apiClient.tenant.createTenant.mutation({ body: value })
+    },
+  })
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <FormControl isInvalid={!!errors.name}>
-        <FormLabel>租户名称</FormLabel>
-        <Input {...register('name')} />
-        <FormErrorMessage>{errors.name?.message}</FormErrorMessage>
-      </FormControl>
-      <Button type="submit">提交</Button>
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+        event.stopPropagation()
+        form.handleSubmit()
+      }}
+    >
+      <FormErrorSummary error={form.state.errorMap.onSubmit} />
+      <form.AppField
+        name="name"
+        children={(field) => <field.TextField label="租户名称" required />}
+      />
+      <form.AppField
+        name="contactPhone"
+        children={(field) => <field.TextField label="联系人手机号" required />}
+      />
+      <form.AppField
+        name="type"
+        children={(field) => (
+          <field.SelectField
+            label="商家类型"
+            options={[
+              { label: '工作室', value: 'STUDIO' },
+              { label: '机构', value: 'AGENCY' },
+            ]}
+            required
+          />
+        )}
+      />
+      <form.AppForm>
+        <form.SubmitButton>保存租户</form.SubmitButton>
+      </form.AppForm>
     </form>
-  );
+  )
 }
 ```
 
@@ -283,39 +319,17 @@ export function TenantForm() {
 
 ## API 调用
 
-### API 客户端
+### ts-rest Query Client
 
 ```typescript
 // lib/api-client.ts
-import axios from 'axios'
+import { contract } from '@lpgj/contracts'
+import { initQueryClient } from '@ts-rest/react-query'
 
-export const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
-  headers: {
-    'Content-Type': 'application/json',
-  },
+export const apiClient = initQueryClient(contract, {
+  baseUrl: import.meta.env.VITE_API_URL ?? 'http://localhost:3000',
+  baseHeaders: {},
 })
-
-// 请求拦截器
-apiClient.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token')
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`
-  }
-  return config
-})
-
-// 响应拦截器
-apiClient.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response?.status === 401) {
-      // 跳转到登录页
-      window.location.href = '/login'
-    }
-    return Promise.reject(error)
-  },
-)
 ```
 
 ### API 层
@@ -324,21 +338,12 @@ apiClient.interceptors.response.use(
 // features/tenant/api/tenant.api.ts
 import { apiClient } from '@lib/api-client'
 
-import type { CreateTenantDto, Tenant } from '../types'
-
-export async function getTenants(): Promise<Tenant[]> {
-  const { data } = await apiClient.get<Tenant[]>('/tenants')
-  return data
+export function useTenantsQuery() {
+  return apiClient.tenant.listTenants.useQuery(['tenants'])
 }
 
-export async function getTenantById(id: string): Promise<Tenant> {
-  const { data } = await apiClient.get<Tenant>(`/tenants/${id}`)
-  return data
-}
-
-export async function createTenant(dto: CreateTenantDto): Promise<Tenant> {
-  const { data } = await apiClient.post<Tenant>('/tenants', dto)
-  return data
+export function useCreateTenantMutation() {
+  return apiClient.tenant.createTenant.useMutation()
 }
 ```
 
@@ -376,17 +381,17 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
 
 ```typescript
 // routes/ProtectedRoute.tsx
-import { Navigate } from 'react-router';
-import { useAuth } from '@hooks/useAuth';
-import { Spinner } from '@chakra-ui/react';
+import { Skeleton } from '@lpgj/lp-design'
+import { Navigate } from 'react-router'
+import { useAuth } from '@hooks/useAuth'
 
 export function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { user, isLoading } = useAuth();
+  const { user, isLoading } = useAuth()
 
-  if (isLoading) return <Spinner />;
-  if (!user) return <Navigate to="/login" replace />;
+  if (isLoading) return <Skeleton className="h-16 w-full" />
+  if (!user) return <Navigate to="/login" replace />
 
-  return <>{children}</>;
+  return <>{children}</>
 }
 ```
 
@@ -441,17 +446,17 @@ test('创建租户流程', async ({ page }) => {
 
 ```typescript
 // App.tsx
-import { lazy, Suspense } from 'react';
-import { Spinner } from '@chakra-ui/react';
+import { Skeleton } from '@lpgj/lp-design'
+import { lazy, Suspense } from 'react'
 
-const TenantList = lazy(() => import('@features/tenant/components/TenantList'));
+const TenantList = lazy(() => import('@features/tenant/components/TenantList'))
 
 export function App() {
   return (
-    <Suspense fallback={<Spinner />}>
+    <Suspense fallback={<Skeleton className="h-24 w-full" />}>
       <TenantList />
     </Suspense>
-  );
+  )
 }
 ```
 

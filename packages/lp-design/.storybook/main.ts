@@ -5,7 +5,11 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const config: StorybookConfig = {
-  stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
+  stories: [
+    '../src/**/*.mdx',
+    '../src/**/*.stories.@(ts|tsx)',
+    '../../lp-form/src/**/*.stories.@(ts|tsx)',
+  ],
   addons: ['@storybook/addon-essentials', '@storybook/addon-a11y', '@storybook/addon-themes'],
   framework: {
     name: '@storybook/react-vite',
@@ -14,6 +18,7 @@ const config: StorybookConfig = {
   async viteFinal(baseConfig) {
     const configDir = path.dirname(fileURLToPath(import.meta.url))
     const packageRoot = path.resolve(configDir, '..')
+    const formPackageRoot = path.resolve(packageRoot, '../lp-form')
 
     return {
       ...baseConfig,
@@ -23,13 +28,14 @@ const config: StorybookConfig = {
         alias: {
           ...(baseConfig.resolve?.alias ?? {}),
           '@lpgj/lp-design': path.resolve(packageRoot, 'src/index.ts'),
+          '@lpgj/lp-form': path.resolve(formPackageRoot, 'src/index.ts'),
         },
       },
       server: {
         ...baseConfig.server,
         fs: {
           ...baseConfig.server?.fs,
-          allow: [...(baseConfig.server?.fs?.allow ?? []), packageRoot],
+          allow: [...(baseConfig.server?.fs?.allow ?? []), packageRoot, formPackageRoot],
         },
       },
     }
