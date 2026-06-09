@@ -48,6 +48,19 @@
 - `className` 可作为布局和少量组合扩展入口，但不得成为绕过组件语义 API 的主要方式。
 - 图标按钮必须要求调用方提供 `aria-label` 或等价可访问名称。
 
+## 实现侧文档门禁
+
+React 共享组件进入实现或评审前，`mmw-wang-xizhi-ui-system-engineer` 必须确认以下信息齐全：
+
+- 组件归属：`base`、`business`、`templates` 或页面局部组件。
+- 产品来源：对应 feature packet、页面说明、设计交接或组件需求说明。
+- API 说明：导出组件中文 TSDoc、导出 `*Props` 新增字段中文注释、受控/非受控边界、事件语义。
+- 状态模型：Loading、Empty、Error、Disabled、Selected / Active、Readonly 等适用状态和禁用原因。
+- 文案来源：通用 fallback 文案和业务页面传入文案的边界。
+- 测试计划：测试文件位置、Red/Green 范围、用户可观察断言、coverage 命令。
+
+缺少产品来源时，不允许把业务规则写进 `packages/lp-design`；缺少状态或文案时，不允许以可选 props 堆叠绕过；缺少测试计划时，不进入实现。
+
 ## 状态与文案
 
 每个可复用 React 组件至少明确：
@@ -110,7 +123,9 @@ Radix 或 Portal 组件必须通过真实 trigger 打开，不直接调用内部
 - 导出组件有中文 TSDoc 简介。
 - 导出 `*Props` 的本组件新增字段有中文 TSDoc 注释。
 - 已说明组件归属：base、business、templates 或页面局部组件。
+- 已说明产品来源和组件需求说明路径。
 - API 语义清楚，变体枚举明确。
+- TSDoc 和 `*Props` 字段中文注释完整。
 - 互斥模式用 discriminated union、variant model 或 state model 表达，未退化成 optional props 堆叠。
 - 复杂分支和模式匹配已使用 `ts-pattern`，或能说明只是简单分支。
 - 组件文件不超过 200 行，或已拆分子组件、helper 和类型文件。
@@ -125,6 +140,12 @@ Radix 或 Portal 组件必须通过真实 trigger 打开，不直接调用内部
 
 ```bash
 pnpm --filter @lpgj/lp-design test
+```
+
+覆盖率门禁：
+
+```bash
+pnpm --filter @lpgj/lp-design coverage
 ```
 
 React 组件规范检查：

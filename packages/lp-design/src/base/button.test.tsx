@@ -86,4 +86,17 @@ describe('Button', () => {
     expect(leadingIcon.compareDocumentPosition(label)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
     expect(label.compareDocumentPosition(trailingIcon)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
+
+  it('passes disabled semantics to child controls when rendered asChild', () => {
+    render(
+      <Button asChild disabled>
+        <a href="/orders">打开订单</a>
+      </Button>,
+    )
+
+    const link = screen.getByRole('link', { name: '打开订单' })
+    expect(link).toHaveAttribute('aria-disabled', 'true')
+    expect(link).toHaveAttribute('data-disabled')
+    expect(link).not.toHaveAttribute('type')
+  })
 })

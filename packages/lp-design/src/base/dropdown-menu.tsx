@@ -32,12 +32,21 @@ DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName
 const DropdownMenuItem = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item>
->(({ className, ...props }, ref) => (
+>(({ className, disabled, onClick, ...props }, ref) => (
   <DropdownMenuPrimitive.Item
     className={cn(
       'relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
       className,
     )}
+    disabled={disabled}
+    onClick={(event) => {
+      if (disabled) {
+        event.preventDefault()
+        return
+      }
+
+      onClick?.(event)
+    }}
     ref={ref}
     {...props}
   />

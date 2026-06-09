@@ -12,7 +12,9 @@ last_updated: 2026-06-09
 
 ## 1. 结论
 
-`packages/lp-design` 继续保持 `base / business / templates` 三层。本轮只规划组件职责、复用边界和验收口径，不实现组件，不改 token，不做 Demo。
+`packages/lp-design` 继续保持 `base / business / templates` 三层。本文档记录组件职责、复用边界和验收口径；当前本轮规划组件已进入实现范围，但仍不改 token，不做 Demo。
+
+产品侧组件需求说明见 [lp-design 组件需求说明](./lp-design-component-requirements.md)。后续公共组件实现必须先能追溯到该需求说明或等价页面说明，再进入组件 API、TSDoc 和测试断言设计。
 
 主责 Skill：`$mmw-wang-xizhi-ui-system-engineer`  
 协作 Skill：`$mmw-lu-ban-frontend-lead`、`$mmw-zhang-zeduan-web-desktop-engineer`、`$mmw-bi-sheng-routing-form-engineer`
@@ -20,7 +22,8 @@ last_updated: 2026-06-09
 当前包状态：
 
 - `base` 已有 Button、Badge、Card、Dialog、Drawer、Input、Select、Table、Tabs、Tooltip 等基础组件。
-- `business/index.ts` 和 `templates/index.ts` 当前为空出口，适合承载本轮跨页面组件规划。
+- `business` 已承载 MetricStrip、EntityTableShell、PhotoAssetGrid、UploadDropzone、QuotaActionBar、PipelineProgress、AlbumSummaryPanel、FunnelInsight、MoneySummary、AuditDecisionDialog、RiskSeverityBadge。
+- `templates` 已承载 WorkbenchShell、ListPageTemplate、DetailWorkspaceTemplate、AnalyticsPageTemplate、SettingsPageTemplate。
 - Web/Admin/Electron 样式入口已有 `styles/merchant.css`、`styles/platform.css`、`styles/expert.css`。
 
 ## 2. 规划原则
@@ -137,6 +140,7 @@ last_updated: 2026-06-09
 
 ```bash
 rg "IconButton|UploadDropzone|AuditDecisionDialog|WorkbenchShell|Demo" docs/0-product-design/page-planning/lp-design-component-plan.md
+rg "组件需求说明|产品验收用例草案|不应内置的业务规则" docs/0-product-design/page-planning/lp-design-component-requirements.md
 ```
 
 验收口径：

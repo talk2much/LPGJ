@@ -74,6 +74,22 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const Comp = asChild ? Slot : 'button'
     const isDisabled = disabled || loading
     const hasLoadingOverlay = loading && Boolean(loadingText)
+
+    if (asChild) {
+      return (
+        <Slot
+          aria-busy={loading || undefined}
+          aria-disabled={isDisabled || undefined}
+          className={cn(buttonVariants({ variant, size, className }))}
+          data-disabled={isDisabled ? '' : undefined}
+          ref={ref}
+          {...props}
+        >
+          {children}
+        </Slot>
+      )
+    }
+
     const content = (
       <span
         className={cn(
@@ -100,8 +116,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(buttonVariants({ variant, size, className }))}
         data-disabled={isDisabled ? '' : undefined}
         ref={ref}
-        type={asChild ? undefined : (type ?? 'button')}
-        {...(!asChild ? { disabled: isDisabled } : { 'aria-disabled': isDisabled || undefined })}
+        disabled={isDisabled}
+        type={type ?? 'button'}
         {...props}
       >
         {content}
