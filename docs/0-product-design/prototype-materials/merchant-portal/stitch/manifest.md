@@ -10,12 +10,12 @@
 ## 输入来源
 
 - `docs/00-ai-context/README.md`
-- `docs/0-product-design/ui-facts/global-ui.md`
-- `docs/0-product-design/ui-facts/merchant-portal.md`
+- `docs/0-product-design/lp-design-facts/global-ui.md`
+- `docs/0-product-design/lp-design-facts/merchant-portal.md`
 - `docs/0-product-design/prototype-adapters/stitch.md`
 - `docs/3-technical-architecture/design-token-spec.md`
 - `packages/tokens/src/tokens.json`
-- `packages/ui/src/styles/generated/merchant-tokens.css`
+- `packages/lp-design/src/styles/generated/merchant-tokens.css`
 
 ## 覆盖范围
 
@@ -47,6 +47,6 @@
 
 ## 复用建议
 
-- 如果 Stitch 输出不满意，优先回到 `docs/0-product-design/ui-facts/merchant-portal.md` 修正事实
+- 如果 Stitch 输出不满意，优先回到 `docs/0-product-design/lp-design-facts/merchant-portal.md` 修正事实
 - 如果事实没问题但 Stitch 长期误解，再调整 `docs/0-product-design/prototype-adapters/stitch.md`
 - 不要直接把本目录文件反向当成新的设计事实源长期维护

@@ -3,10 +3,10 @@
 详细的技术组件明细。
 
 - **开发语言**: TypeScript (全栈应用)
-- **前端架构**: 
+- **前端架构**:
   - Admin/Expert: Next.js 14+ (App Router)
-  - Miniapp: Taro + React
-  - UI Library: Vant UI (Miniapp), Shadcn UI (Web)
+  - Miniapp: 原生微信小程序
+  - UI Library: `@lpgj/lp-mobile-design` (Miniapp), `@lpgj/lp-design` (Web/Admin/Electron)
 - **后端架构**:
   - NestJS (推荐) / Prisma (ORM)
 - **基础设施**:
@@ -20,6 +20,7 @@
 本章节记录 Prisma Schema 的核心设计思路。
 
 ## 核心实体设计
+
 - **User/Profile**: 多角色认证模型。
 - **Album**: 相册聚合根。
 - **Photo**: 单体文件状态管理（原图 vs 精修）。

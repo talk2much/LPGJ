@@ -5,11 +5,11 @@
 ## 事实来源
 
 1. `docs/0-product-design/product-overview.md`
-2. `docs/0-product-design/ui-facts/global-ui.md`
-3. `docs/0-product-design/ui-facts/merchant-portal.md`
+2. `docs/0-product-design/lp-design-facts/global-ui.md`
+3. `docs/0-product-design/lp-design-facts/merchant-portal.md`
 4. `docs/3-technical-architecture/design-token-spec.md`
 5. `packages/tokens/src/tokens.json`
-6. `packages/ui/src/styles/generated/merchant-tokens.css`
+6. `packages/lp-design/src/styles/generated/merchant-tokens.css`
 
 ## 使用方式
 

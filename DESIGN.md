@@ -89,7 +89,7 @@ AI 处理设计任务时，优先按以下顺序查阅：
 
 实现入口：
 
-- `@lpgj/ui/styles/merchant.css`
+- `@lpgj/lp-design/styles/merchant.css`
 
 ## 3. Customer Miniapp
 
@@ -153,7 +153,7 @@ AI 处理设计任务时，优先按以下顺序查阅：
 
 实现入口：
 
-- `@lpgj/ui/styles/expert.css`
+- `@lpgj/lp-design/styles/expert.css`
 
 ## 5. Platform Console
 
@@ -184,7 +184,7 @@ AI 处理设计任务时，优先按以下顺序查阅：
 
 实现入口：
 
-- `@lpgj/ui/styles/platform.css`
+- `@lpgj/lp-design/styles/platform.css`
 
 ## 6. Growth Editorial
 
@@ -227,23 +227,22 @@ AI 处理设计任务时，优先按以下顺序查阅：
 6. `packages/contracts/src/*.contract.ts`。
 7. `apps/` 与 `packages/` 当前代码。
 
-当前 token 的唯一事实来源是 `packages/tokens/src/tokens.json`。Figma 变量映射参考 `docs/3-technical-architecture/pc-design-tokens.md`，token 结构与生成链路参考 `docs/3-technical-architecture/design-token-spec.md`。新增页面优先复用 `@lpgj/ui`、Tailwind、Radix 和语义 token。
+当前 token 的唯一事实来源是 `packages/tokens/src/tokens.json`。Figma 变量映射参考 `docs/3-technical-architecture/pc-design-tokens.md`，token 结构与生成链路参考 `docs/3-technical-architecture/design-token-spec.md`。新增页面优先复用 `@lpgj/lp-design`、Tailwind、Radix 和语义 token。
 
 本轮设计升级先作为视觉策略与展示规范落地，不直接替换真实业务 app 的全局 token，不修改 `packages/contracts`，不新增后端 API。
 
 ## 8. Style 入口与 Token 策略
 
-PC 端样式采用“唯一 token 源 + 生成样式入口”的结构。`packages/tokens/src/tokens.json` 是唯一事实源，`packages/ui/src/styles/base.css` 与端级入口只消费生成出来的 CSS variables，不再手写 token 值。
+PC 端样式采用“唯一 token 源 + 生成样式入口”的结构。`packages/tokens/src/tokens.json` 是唯一事实源，`packages/lp-design/src/styles/base.css` 与端级入口只消费生成出来的 CSS variables，不再手写 token 值。
 
 当前入口：
 
-| 入口                                | 使用方         | 职责                                          |
-| ----------------------------------- | -------------- | --------------------------------------------- |
-| `@lpgj/ui/styles.css`               | 兼容旧入口     | 只导入 `base.css`，不作为新 app 首选          |
-| `@lpgj/ui/styles/merchant.css`      | 商家后台       | Studio Operating System / Merchant Operations |
-| `@lpgj/ui/styles/platform.css`      | 平台后台       | Operations Command                            |
-| `@lpgj/ui/styles/ui-guidelines.css` | UI 规范展示台  | 展示 5 套方案和 showcase 局部 utility         |
-| `@lpgj/ui/styles/expert.css`        | 专家工作台预留 | Retouch Pro Console                           |
+| 入口                                       | 使用方         | 职责                                          |
+| ------------------------------------------ | -------------- | --------------------------------------------- |
+| `@lpgj/lp-design/styles/merchant.css`      | 商家后台       | Studio Operating System / Merchant Operations |
+| `@lpgj/lp-design/styles/platform.css`      | 平台后台       | Operations Command                            |
+| `@lpgj/lp-design/styles/ui-guidelines.css` | UI 规范展示台  | 展示 5 套方案和 showcase 局部 utility         |
+| `@lpgj/lp-design/styles/expert.css`        | 专家工作台预留 | Retouch Pro Console                           |
 
 新增 PC 端时必须新增对应 style 入口，并在入口中声明自己的 Tailwind `@source`。不要把所有 app 的扫描范围重新堆回 `base.css`。
 
@@ -259,8 +258,8 @@ Token 文档分工：
 
 - 唯一源：`packages/tokens/src/tokens.json`
 - TS 产物：`packages/tokens/src/generated/index.ts`
-- CSS 产物：`packages/ui/src/styles/generated/*.css`
-- `apps/ui-guidelines` 与 `@lpgj/ui` 都只消费产物，不再维护第二份 token 值
+- CSS 产物：`packages/lp-design/src/styles/generated/*.css`
+- `apps/ui-guidelines` 与 `@lpgj/lp-design` 都只消费产物，不再维护第二份 token 值
 
 落地规则：
 
@@ -268,7 +267,7 @@ Token 文档分工：
 - 端级 token 只能在端级入口中覆盖；共享组件不要直接依赖某个端的裸色值。
 - 如果某个端变体需要稳定沉淀，应先新增语义 token，而不是在业务组件中散落裸色值。
 - 状态色必须语义化，例如 `success`、`warning`、`info`、`processing`、`risk`，不得用 `green`、`orange` 作为业务名称。
-- 方案预览可使用局部 CSS 变量或 inline preview style，但不得污染 `@lpgj/ui` 导出接口。
+- 方案预览可使用局部 CSS 变量或 inline preview style，但不得污染 `@lpgj/lp-design` 导出接口。
 - token 值只能修改 `packages/tokens/src/tokens.json`，不得直接改生成物。
 - AI 与实现默认遵守 `design-token-spec.md` 中的分层与命名，不允许跳过 `semantic` 直接把 `foundation` 裸色写入业务页面。
 
@@ -477,7 +476,7 @@ Token 落地：
 - 是否读过对应 feature packet 或回退源文档。
 - 页面是否属于正确产品端。
 - 业务状态是否与领域模型和契约一致。
-- 是否复用 `@lpgj/ui` 和语义 token。
+- 是否复用 `@lpgj/lp-design` 和语义 token。
 - 是否选择了正确端变体。
 - 是否有 loading、empty、error、partial failure 状态。
 - 主操作、次操作和危险操作是否清楚。

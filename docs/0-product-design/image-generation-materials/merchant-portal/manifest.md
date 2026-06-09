@@ -12,11 +12,11 @@
 
 - `docs/00-ai-context/README.md`
 - `docs/0-product-design/product-overview.md`
-- `docs/0-product-design/ui-facts/global-ui.md`
-- `docs/0-product-design/ui-facts/merchant-portal.md`
+- `docs/0-product-design/lp-design-facts/global-ui.md`
+- `docs/0-product-design/lp-design-facts/merchant-portal.md`
 - `docs/3-technical-architecture/design-token-spec.md`
 - `packages/tokens/src/tokens.json`
-- `packages/ui/src/styles/generated/merchant-tokens.css`
+- `packages/lp-design/src/styles/generated/merchant-tokens.css`
 
 ## 覆盖范围
 

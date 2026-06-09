@@ -6,7 +6,7 @@
 
 - `packages/tokens/src/tokens.json`：唯一可编辑 token 源
 - `packages/tokens/src/generated/index.ts`：供 TS/React 消费的生成产物
-- `packages/ui/src/styles/generated/*.css`：供 `@lpgj/ui` 样式入口消费的生成产物
+- `packages/lp-design/src/styles/generated/*.css`：供 `@lpgj/lp-design` 样式入口消费的生成产物
 
 文档不再手写 token 事实值；文档负责解释规则，值以唯一源为准。
 

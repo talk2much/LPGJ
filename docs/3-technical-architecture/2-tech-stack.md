@@ -23,31 +23,32 @@ last_updated: { { DATE } }
 
 ### 技术栈矩阵
 
-| 层次         | 技术            | 版本    | 说明          |
-| ------------ | --------------- | ------- | ------------- |
-| **Monorepo** | pnpm workspaces | ^9.0.0  | 包管理器      |
-|              | Turborepo       | ^2.0.0  | 构建系统      |
-| **后端**     | Node.js         | ^20.x   | 运行时        |
-|              | Fastify         | ^5.0.0  | Web 框架      |
-|              | Prisma          | ^6.0.0  | ORM           |
-|              | PostgreSQL      | ^16.0   | 数据库        |
-|              | Redis           | ^7.0    | 缓存          |
-| **Web 前端** | React           | ^18.3.0 | UI 框架       |
-|              | Vite            | ^6.0.0  | 构建工具      |
-|              | Chakra UI       | ^3.0.0  | 组件库        |
-|              | TanStack Query  | ^5.0.0  | 数据管理      |
-|              | React Router    | ^7.0.0  | 路由          |
-| **小程序**   | Taro            | ^4.0.0  | 跨端框架      |
-|              | React           | ^18.3.0 | UI 框架       |
-|              | NutUI           | ^4.0.0  | UI 组件库     |
-| **测试**     | Vitest          | ^2.0.0  | 单元/集成测试 |
-|              | Playwright      | ^1.48.0 | E2E 测试      |
-|              | Testcontainers  | ^10.0.0 | 测试容器      |
-| **DevOps**   | Docker          | ^27.0   | 容器化        |
-|              | GitHub Actions  | -       | CI/CD         |
-| **代码质量** | ESLint          | ^9.0.0  | 代码检查      |
-|              | Prettier        | ^3.0.0  | 代码格式化    |
-|              | TypeScript      | ^5.6.0  | 类型检查      |
+| 层次         | 技术                   | 版本      | 说明                 |
+| ------------ | ---------------------- | --------- | -------------------- |
+| **Monorepo** | pnpm workspaces        | ^9.0.0    | 包管理器             |
+|              | Turborepo              | ^2.0.0    | 构建系统             |
+| **后端**     | Node.js                | ^20.x     | 运行时               |
+|              | Fastify                | ^5.0.0    | Web 框架             |
+|              | Prisma                 | ^6.0.0    | ORM                  |
+|              | PostgreSQL             | ^16.0     | 数据库               |
+|              | Redis                  | ^7.0      | 缓存                 |
+| **Web 前端** | React                  | ^18.x     | UI 框架              |
+|              | Vite                   | ^6.0.0    | 构建工具             |
+|              | Tailwind CSS           | ^4.0.0    | 样式系统             |
+|              | @lpgj/lp-design        | workspace | Web/Desktop 设计系统 |
+|              | TanStack Query         | ^5.0.0    | 数据管理             |
+|              | React Router           | ^7.0.0    | 路由                 |
+| **小程序**   | 微信原生小程序         | -         | 小程序运行与页面框架 |
+|              | @lpgj/lp-mobile-design | workspace | 原生小程序组件包     |
+|              | @lpgj/miniapp-common   | workspace | 小程序公共能力       |
+| **测试**     | Vitest                 | ^2.0.0    | 单元/集成测试        |
+|              | Playwright             | ^1.48.0   | E2E 测试             |
+|              | Testcontainers         | ^10.0.0   | 测试容器             |
+| **DevOps**   | Docker                 | ^27.0     | 容器化               |
+|              | GitHub Actions         | -         | CI/CD                |
+| **代码质量** | ESLint                 | ^9.0.0    | 代码检查             |
+|              | Prettier               | ^3.0.0    | 代码格式化           |
+|              | TypeScript             | ^5.6.0    | 类型检查             |
 
 ---
 
@@ -136,12 +137,12 @@ generator client {
 
 ## Web 前端技术栈
 
-### React + Vite + Chakra UI
+### React + Vite + Tailwind CSS v4 + lp-design
 
 **选择理由**：
 
 - ⚡ **Vite**：极速的开发体验
-- 🎨 **Chakra UI**：现代化的组件库
+- 🎨 **lp-design**：沉淀 Web/Admin/Electron 公共组件和主题入口
 - 🔥 **React 18**：并发渲染、Suspense
 - 📦 **TypeScript**：类型安全
 
@@ -152,7 +153,7 @@ generator client {
   "react": "^18.3.0",
   "react-dom": "^18.3.0",
   "vite": "^6.0.0",
-  "@chakra-ui/react": "^3.0.0",
+  "@lpgj/lp-design": "workspace:*",
   "@tanstack/react-query": "^5.0.0",
   "react-router": "^7.0.0"
 }
@@ -191,42 +192,41 @@ apps/web/
 
 ## 小程序技术栈
 
-### Taro + React
+### 原生微信小程序
 
 **选择理由**：
 
-- 📱 **多端支持**：微信、支付宝、H5 等
-- ⚛️ **React 语法**：与 Web 端统一技术栈
-- 📦 **组件复用**：共享业务逻辑
+- 📱 **微信原生能力**：直接使用页面栈、授权、订阅消息和小程序 npm 能力
+- 🧩 **lp-mobile-design**：沉淀原生小程序组件，不照搬 Web 组件
+- 📦 **miniapp-common**：共享请求、鉴权和小程序公共能力
 
 **核心依赖**：
 
 ```json
 {
-  "@tarojs/taro": "^4.0.0",
-  "@tarojs/components": "^4.0.0",
-  "@tarojs/runtime": "^4.0.0",
-  "@tarojs/react": "^4.0.0",
-  "@nutui/nutui-react-taro": "^4.0.0"
+  "@lpgj/contracts": "workspace:*",
+  "@lpgj/lp-mobile-design": "workspace:*",
+  "@lpgj/miniapp-common": "workspace:*"
 }
 ```
 
 **项目结构**：
 
 ```
-apps/miniapp/
+apps/user-miniapp/
 ├── src/
+│   ├── app.js
+│   ├── app.json
+│   ├── app.wxss
 │   ├── pages/                # 页面
 │   │   ├── index/
 │   │   └── ...
-│   ├── components/           # 组件
+│   ├── components/           # 页面局部组件
 │   ├── services/             # API 服务
-│   ├── hooks/                # 自定义 Hooks
 │   ├── utils/                # 工具函数
-│   └── app.tsx               # 入口文件
-├── config/                   # Taro 配置
-│   ├── dev.ts
-│   └── prod.ts
+│   └── sitemap.json
+├── scripts/
+│   └── verify-native-miniapp.mjs
 └── project.config.json       # 小程序配置
 ```
 
@@ -384,14 +384,14 @@ services:
 
 ## 架构决策记录 (ADR)
 
-| ADR     | 决策           | 理由                             |
-| ------- | -------------- | -------------------------------- |
-| ADR-001 | 使用 Monorepo  | 统一管理、代码复用、原子提交     |
-| ADR-002 | 选择 Fastify   | 性能、TypeScript 支持、插件生态  |
-| ADR-003 | 选择 Prisma    | 类型安全、迁移管理、测试友好     |
-| ADR-004 | 选择 Chakra UI | 组件丰富、可定制、无障碍支持     |
-| ADR-005 | 选择 Taro      | 多端统一、React 语法、生态成熟   |
-| ADR-006 | 选择 Vitest    | 速度快、Vite 原生集成、Jest 兼容 |
+| ADR     | 决策                             | 理由                                   |
+| ------- | -------------------------------- | -------------------------------------- |
+| ADR-001 | 使用 Monorepo                    | 统一管理、代码复用、原子提交           |
+| ADR-002 | 选择 Fastify                     | 性能、TypeScript 支持、插件生态        |
+| ADR-003 | 选择 Prisma                      | 类型安全、迁移管理、测试友好           |
+| ADR-004 | 选择 lp-design + Tailwind CSS v4 | Web/Admin/Electron 组件体系和主题统一  |
+| ADR-005 | 选择原生微信小程序               | 贴近微信能力，避免 Taro 构建和运行抽象 |
+| ADR-006 | 选择 Vitest                      | 速度快、Vite 原生集成、Jest 兼容       |
 
 ---
 
@@ -399,7 +399,7 @@ services:
 
 - [Fastify 官方文档](https://fastify.dev/)
 - [Prisma 官方文档](https://www.prisma.io/docs)
-- [Chakra UI 文档](https://chakra-ui.com/)
-- [Taro 文档](https://taro-docs.jd.com/)
+- [Tailwind CSS 文档](https://tailwindcss.com/)
+- [微信小程序文档](https://developers.weixin.qq.com/miniprogram/dev/framework/)
 - [Vitest 文档](https://vitest.dev/)
 - [Playwright 文档](https://playwright.dev/)

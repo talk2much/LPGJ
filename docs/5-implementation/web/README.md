@@ -1,14 +1,14 @@
 ---
 title: Web 前端实现指南
-description: 基于 React + Vite + Chakra UI 的 Web 前端开发规范
-tags: [web, react, vite, chakra-ui, implementation]
+description: 基于 React + Vite + Tailwind CSS v4 + lp-design 的 Web 前端开发规范
+tags: [web, react, vite, tailwind, lp-design, implementation]
 version: 1.0.0
 last_updated: { { DATE } }
 ---
 
 # Web 前端实现指南
 
-本文档描述基于 **React + Vite + Chakra UI** 的 Web 前端实现规范。
+本文档描述基于 **React + Vite + Tailwind CSS v4 + `@lpgj/lp-design`** 的 Web 前端实现规范。
 
 ---
 
@@ -55,8 +55,7 @@ apps/web/
 │   ├── stores/               # 全局状态 (如需要)
 │   │   └── auth.store.ts
 │   ├── styles/               # 全局样式
-│   │   ├── theme.ts          # Chakra UI 主题
-│   │   └── global.css        # 全局 CSS
+│   │   └── global.css        # 全局 CSS 与 lp-design 样式入口
 │   ├── types/                # 全局类型
 │   │   └── index.ts
 │   ├── App.tsx               # 根组件
@@ -136,63 +135,30 @@ export default defineConfig({
 
 ---
 
-## Chakra UI 配置
+## lp-design 配置
 
-### 主题定制
+### 样式入口
 
-```typescript
-// styles/theme.ts
-import { type ThemeConfig, extendTheme } from '@chakra-ui/react'
-
-const config: ThemeConfig = {
-  initialColorMode: 'light',
-  useSystemColorMode: false,
-}
-
-const colors = {
-  brand: {
-    50: '#e3f2fd',
-    100: '#bbdefb',
-    500: '#2196f3',
-    600: '#1e88e5',
-    700: '#1976d2',
-  },
-}
-
-const theme = extendTheme({
-  config,
-  colors,
-  fonts: {
-    heading: 'Inter, sans-serif',
-    body: 'Inter, sans-serif',
-  },
-  components: {
-    Button: {
-      defaultProps: {
-        colorScheme: 'brand',
-      },
-    },
-  },
-})
-
-export default theme
+```css
+/* src/index.css */
+@import '@lpgj/lp-design/styles/merchant.css';
 ```
 
 ### 使用主题
 
 ```typescript
 // main.tsx
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { ChakraProvider } from '@chakra-ui/react';
-import App from './App';
-import theme from './styles/theme';
+import { ThemeProvider } from '@lpgj/lp-design'
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App'
+import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <ChakraProvider theme={theme}>
+    <ThemeProvider defaultTheme="system" storageKey="lpgj-merchant-theme">
       <App />
-    </ChakraProvider>
+    </ThemeProvider>
   </React.StrictMode>
 );
 ```
@@ -382,26 +348,16 @@ export async function createTenant(dto: CreateTenantDto): Promise<Tenant> {
 
 ### 组件模板
 
-```typescript
-// components/ui/Card.tsx
-import { Box, BoxProps } from '@chakra-ui/react';
+```tsx
+// packages/lp-design/src/base/card.tsx
+import * as React from 'react'
 
-export interface CardProps extends BoxProps {
-  variant?: 'outline' | 'filled';
-}
+import { cn } from '../lib/utils'
 
-export function Card({ variant = 'outline', children, ...props }: CardProps) {
+export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <Box
-      borderWidth={variant === 'outline' ? '1px' : '0'}
-      borderRadius="lg"
-      p={6}
-      bg={variant === 'filled' ? 'gray.50' : 'white'}
-      {...props}
-    >
-      {children}
-    </Box>
-  );
+    <div className={cn('rounded-lg border bg-card text-card-foreground', className)} {...props} />
+  )
 }
 ```
 
@@ -521,6 +477,6 @@ VITE_APP_NAME=门门瘟管理系统
 
 - [React 官方文档](https://react.dev/)
 - [Vite 官方文档](https://vitejs.dev/)
-- [Chakra UI 文档](https://chakra-ui.com/)
+- [Tailwind CSS 文档](https://tailwindcss.com/)
 - [TanStack Query 文档](https://tanstack.com/query/latest)
 - [React Router 文档](https://reactrouter.com/)
