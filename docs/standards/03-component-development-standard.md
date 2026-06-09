@@ -12,6 +12,7 @@
 - 对应 UI spec 和组件需求说明
 - `packages/lp-design`、`packages/lp-mobile-design` 当前代码
 - `docs/standards/15-frontend-testing-standard.md`
+- React 组件实施细则读 `docs/standards/03-1-react-component-development-standard.md`
 - Web 组件测试细则读 `docs/standards/15-2-web-component-testing-standard.md`；小程序组件测试细则读 `docs/standards/15-4-miniapp-component-testing-standard.md`
 
 ## 开发范式：严格 TDD
@@ -74,6 +75,8 @@
 - 状态变化需要可感知反馈。
 
 ## Web 代码质量规范
+
+React 组件实施细则见 `docs/standards/03-1-react-component-development-standard.md`。本节只保留通用底线：
 
 - 遵循 React 官方 hooks 规则。
 - effect 只用于同步外部系统，不用来计算可派生状态。
