@@ -1,6 +1,6 @@
 # mmw 共用规则
 
-本文件是所有 `.codex/skills/mmw-*` Skill 的共用规则源。单个 Skill 不复制这些规则全文，只索引本文件。
+本文件是所有 `mmw-*` Skill 的共用规则源。`.codex/skills/mmw-*` 是唯一事实源；`.claude/skills/mmw-*` 和 `.trae/skills/mmw-*` 只是 Claude Code / Trae 的项目级适配入口。单个 Skill 和适配器不复制这些规则全文，只索引本文件。
 
 ## 适用范围
 

@@ -1,6 +1,6 @@
 # mmw Skill 体系
 
-本文件是旅拍管家（lpgj）的项目 Skill 总览。`.codex/skills/mmw-*` 是当前唯一项目 Skill 体系；旧组件工厂体系不再作为入口。
+本文件是旅拍管家（lpgj）的项目 Skill 总览。`.codex/skills/mmw-*` 是当前 `mmw-*` Skill 的唯一事实源；`.claude/skills/mmw-*` 和 `.trae/skills/mmw-*` 是从 `.codex` 生成的项目级适配入口，用于让 Claude Code 和 Trae 同步发现同一套角色。旧组件工厂体系不再作为入口。
 
 团队成员如何选择、调用、组合和交接 Skill，见 [mmw Skill 操作手册](../skills/README.md)。所有 `mmw-*` Skill 的共用规则见 [mmw 共用规则](./mmw-shared-rules.md)。各 Skill 的产物格式、质量标准和验收口径，见 [mmw 工作规范库](../standards/README.md)。
 
@@ -21,7 +21,18 @@
 - 运维 Team 关注环境、CI、部署、监控、备份、发布和回滚。
 - 涉及产物规范时，读取 `docs/standards/README.md` 并进入对应 Team 的规范。
 - 跨 Skill 协作、追问和调用记录等共用规则，统一索引 `docs/00-ai-context/mmw-shared-rules.md`，不要复制到每个 Skill。
+- 修改 `mmw-*` Skill 行为时，只修改 `.codex/skills/mmw-*/SKILL.md` 和必要的 `agents/openai.yaml`；修改后运行 `node tools/sync-mmw-skill-adapters.mjs` 同步 Claude Code / Trae 适配器。
 - 发现职责相关事实源冲突时，先指出冲突，再按事实来源优先级处理。
+
+## 多工具适配
+
+| 工具        | 项目级入口             | 维护方式                                                                  |
+| ----------- | ---------------------- | ------------------------------------------------------------------------- |
+| Codex       | `.codex/skills/mmw-*`  | 唯一事实源，包含完整 `SKILL.md` 和 Codex `agents/openai.yaml`             |
+| Claude Code | `.claude/skills/mmw-*` | 由 `tools/sync-mmw-skill-adapters.mjs` 生成轻量 `SKILL.md`，指向 `.codex` |
+| Trae        | `.trae/skills/mmw-*`   | 由 `tools/sync-mmw-skill-adapters.mjs` 生成轻量 `SKILL.md`，指向 `.codex` |
+
+适配器只保留 `name`、`description` 和读取唯一事实源的规则，避免 32 个角色在多个工具目录里维护多份正文。Claude Code 和 Trae 触发适配器后，必须继续读取对应 `.codex/skills/mmw-*/SKILL.md`。
 
 ## Team 架构
 
@@ -106,4 +117,4 @@ mmw
 
 ## 与保留旧技能的关系
 
-`.trae/skills/lp-design-image-expert` 和 `.trae/skills/stitch-expert` 暂时保留，但它们不是项目 Skill 主入口。涉及旅拍管家的设计、原型和组件开发时，优先使用 `.codex/skills/mmw-*`。
+`.trae/skills/ui-image-expert` 和 `.trae/skills/stitch-expert` 暂时保留，但它们不是项目 Skill 主入口。涉及旅拍管家的设计、原型和组件开发时，优先使用 `mmw-*` Skill；在 Codex、Claude Code 和 Trae 中分别从对应项目级入口触发同名角色。

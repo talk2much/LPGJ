@@ -1,8 +1,22 @@
 # mmw Skill 操作手册
 
-本目录是给团队成员使用的 Skill Cookbook。它回答一个问题：当你要推进旅拍管家项目时，应该如何选择、调用、组合和交接 `.codex/skills/mmw-*`。
+本目录是给团队成员使用的 Skill Cookbook。它回答一个问题：当你要推进旅拍管家项目时，应该如何选择、调用、组合和交接 `mmw-*` Skill。
 
 Skill 是角色化工作流入口，不是事实源。事实源仍然是仓库里的产品文档、领域文档、接口契约和实际代码。任何 Skill 在给结论前，都应该按 `docs/00-ai-context/README.md` 读取相关事实；共用规则以 [mmw 共用规则](../00-ai-context/mmw-shared-rules.md) 为准；涉及具体产物时，再按 [mmw 工作规范库](../standards/README.md) 检查格式、质量标准和验收口径。
+
+## 工具入口
+
+| 工具        | 入口目录               | 说明                                                           |
+| ----------- | ---------------------- | -------------------------------------------------------------- |
+| Codex       | `.codex/skills/mmw-*`  | 唯一事实源，完整维护角色职责、开工规则、事实源和输出要求       |
+| Claude Code | `.claude/skills/mmw-*` | 项目级适配器，只负责让 Claude Code 发现 Skill，并指向 `.codex` |
+| Trae        | `.trae/skills/mmw-*`   | 项目级适配器，只负责让 Trae 发现 Skill，并指向 `.codex`        |
+
+修改 `mmw-*` Skill 时，只改 `.codex/skills/mmw-*/SKILL.md`；需要同步 Claude Code / Trae 入口时运行：
+
+```bash
+node tools/sync-mmw-skill-adapters.mjs
+```
 
 ## 快速选择
 
