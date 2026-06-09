@@ -14,6 +14,8 @@ last_updated: 2026-06-09
 
 `packages/lp-design` 继续保持 `base / business / templates` 三层。本轮只规划组件职责、复用边界和验收口径，不实现组件，不改 token，不做 Demo。
 
+产品侧组件需求说明见 [lp-design 组件需求说明](./lp-design-component-requirements.md)。后续公共组件实现必须先能追溯到该需求说明或等价页面说明，再进入组件 API、TSDoc 和测试断言设计。
+
 主责 Skill：`$mmw-wang-xizhi-ui-system-engineer`  
 协作 Skill：`$mmw-lu-ban-frontend-lead`、`$mmw-zhang-zeduan-web-desktop-engineer`、`$mmw-bi-sheng-routing-form-engineer`
 
@@ -137,6 +139,7 @@ last_updated: 2026-06-09
 
 ```bash
 rg "IconButton|UploadDropzone|AuditDecisionDialog|WorkbenchShell|Demo" docs/0-product-design/page-planning/lp-design-component-plan.md
+rg "组件需求说明|产品验收用例草案|不应内置的业务规则" docs/0-product-design/page-planning/lp-design-component-requirements.md
 ```
 
 验收口径：

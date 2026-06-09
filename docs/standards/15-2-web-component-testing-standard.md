@@ -36,7 +36,21 @@
 - 不调用组件内部 render 方法，不绕过用户交互。
 - jsdom 缺少的浏览器 API 在 `src/test/setup.ts` 中做最小 polyfill。
 
+## 覆盖率门禁
+
+`packages/lp-design` 的组件行为覆盖率门禁为四项均不低于 90%：
+
+- Statements >= 90%。
+- Branches >= 90%。
+- Functions >= 90%。
+- Lines >= 90%。
+
+覆盖率口径只衡量可交互组件、模板、theme 行为和稳定工具逻辑；无行为的 barrel export、纯类型文件、测试 setup 和 Storybook 不纳入分母。覆盖率报告必须和行为测试一起看，不能为了覆盖率断言私有 DOM、内部 state 或无业务含义的大快照。
+
+`mmw-wang-xizhi-ui-system-engineer` 负责补齐组件行为测试；`mmw-lu-ban-frontend-lead` 负责前端集合门禁；`mmw-bao-zheng-qa-lead` 负责在验收结论中记录四项覆盖率数据和未覆盖范围。
+
 ## 命令
 
 - `pnpm --filter @lpgj/lp-design test`
+- `pnpm --filter @lpgj/lp-design coverage`
 - 跨包前端集合：`pnpm test:frontend`

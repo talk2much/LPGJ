@@ -33,6 +33,19 @@
 - 涉及接口时必须核对 contract。
 - 涉及 UI 时必须提供截图或可复审证据。
 
+## 组件验收专项
+
+当验收对象是 `packages/lp-design`、`packages/lp-mobile-design` 或跨页面共享组件时，QA Team 必须把组件文档和自动化结果一起纳入结论：
+
+- 组件需求来源：是否存在产品侧组件需求说明、页面说明或设计交接。
+- 组件实现文档：是否有组件归属、API/TSDoc、状态模型、文案边界和不内置业务规则说明。
+- 行为覆盖：是否覆盖默认渲染、关键状态、事件、禁用/加载/空态/错误态、可访问名称和公开样式契约。
+- 覆盖率数据：`lp-design` 必须记录 Statements、Branches、Functions、Lines 四项 coverage。
+- 端边界：Web/Admin/Electron 共享组件进入 `lp-design`；原生小程序组件进入 `lp-mobile-design`；页面局部组件不提前上移。
+- 残余风险：未覆盖状态、视觉走查缺口、依赖浏览器能力或 Storybook 仅人工走查的范围必须单独列出。
+
+QA Team 不设计组件 API，也不替前端修实现；若组件需求说明缺失，验收结论最高只能是“有条件通过”。若 `lp-design` coverage 四项任一低于 `docs/standards/15-2-web-component-testing-standard.md` 的门禁，结论不得为“通过”。
+
 ## 自动化规则
 
 - 优先验证用户可见行为，不依赖实现细节。

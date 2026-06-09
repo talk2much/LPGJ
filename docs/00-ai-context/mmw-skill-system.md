@@ -76,6 +76,19 @@ mmw
 - 表单机制、路由机制、提交状态和接口错误映射归 `mmw-bi-sheng-routing-form-engineer`。
 - 组件需求先由产品 Team 明确业务目标、状态和文案，再由前端 Team 实现。
 
+## 组件文档协作链路
+
+组件任务必须先区分三类文档产物，不能互相替代：
+
+| 阶段     | 主责 Skill                                                                    | 必备产物                                                                                    | 不负责什么                                                         |
+| -------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| 产品输入 | `mmw-liu-xiang-prd-writer`、`mmw-guan-zhong-product-lead`                     | 组件需求说明：业务目标、使用场景、内容结构、状态、文案、复用范围、不属于组件的业务规则      | 不写 React props、组件内部状态、接口字段、数据库规则或测试脚本     |
+| 设计交接 | `mmw-zhang-heng-flow-ia-designer`、`mmw-li-qingzhao-copywriter`               | 设计交接：页面位置、信息优先级、视觉规则或 token、状态文案、空态/错误态/禁用态文案          | 不把原型图当完整需求，不用抽象形容词替代状态和文案                 |
+| 前端实现 | `mmw-wang-xizhi-ui-system-engineer`、对应端工程师、`mmw-lu-ban-frontend-lead` | 组件实现文档和代码：组件归属、API/TSDoc、状态模型、测试断言、Storybook 或走查入口、验证命令 | 不在展示组件内请求业务 API，不内置权限、订单状态机、计费或租户规则 |
+| QA 验收  | `mmw-bao-zheng-qa-lead`                                                       | 组件验收结论：测试命令、覆盖率四项数据、未覆盖范围、风险判断、通过/有条件通过/不通过        | 不替前端改组件 API，不用产品验收用例草案替代正式测试计划和执行证据 |
+
+公共组件进入 `packages/lp-design` 或 `packages/lp-mobile-design` 前，必须先有产品侧组件需求说明或等价页面说明；缺少产品输入时，前端 Team 只能提出待确认项，不能自行补写业务规则。组件实现完成后，QA Team 的验收结论必须引用实际测试输出；`lp-design` 的 coverage 门禁按 `docs/standards/15-2-web-component-testing-standard.md` 执行。
+
 ## 与保留旧技能的关系
 
 `.trae/skills/lp-design-image-expert` 和 `.trae/skills/stitch-expert` 暂时保留，但它们不是项目 Skill 主入口。涉及旅拍管家的设计、原型和组件开发时，优先使用 `.codex/skills/mmw-*`。
