@@ -4,12 +4,12 @@
 
 ## 管理者 / 项目负责人
 
-适用场景：排期、里程碑、变更、风险、复盘。
+适用场景：排期、里程碑、变更、风险、复盘、Skill 能力改进。
 
 - 先叫：`$mmw-shang-yang-project-lead`
-- 常用协作：`$mmw-fan-li-roadmap-planner`、`$mmw-zhang-yi-change-manager`、`$mmw-wei-zheng-risk-auditor`
+- 常用协作：`$mmw-fan-li-roadmap-planner`、`$mmw-zhang-yi-change-manager`、`$mmw-wei-zheng-risk-auditor`、`$mmw-wang-yangming-skill-coach`
 - 输入：阶段目标、当前进展、阻塞、团队容量、用户要求。
-- 输出：任务拆解、优先级、风险清单、行动项。
+- 输出：任务拆解、优先级、风险清单、行动项、Skill 能力改进建议。
 - 下一步：把具体任务交给产品、工程、测试或运维 Team Lead。
 - 合格标准：每个任务都有负责人 Skill、输入、输出和验收口径。
 

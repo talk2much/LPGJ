@@ -1,0 +1,4 @@
+interface:
+  display_name: '王阳明｜能力教练'
+  short_description: '诊断并改进旅拍管家 mmw Skill 的工作方式'
+  default_prompt: 'Use $mmw-wang-yangming-skill-coach to review and improve how lpgj mmw Skills work.'

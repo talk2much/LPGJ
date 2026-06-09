@@ -47,11 +47,13 @@ description: '旅拍管家 repo-local Skill。用于 项目管理负责人 相�
 - `$mmw-zhang-yi-change-manager`：张仪｜变更管理，负责需求变更识别、影响评估、范围控制和优先级调整。
 - `$mmw-fan-li-roadmap-planner`：范蠡｜路线图规划，负责版本路线图、阶段边界、商业节奏和交付目标。
 - `$mmw-wei-zheng-risk-auditor`：魏征｜风险与阻塞审计，负责风险清单、阻塞项、延期原因、决策盲点和复盘建议。
+- `$mmw-wang-yangming-skill-coach`：王阳明｜能力教练，负责诊断和改进其他 `mmw-*` Skill 的工作方式、角色毛病、协作质量和可沉淀规则建议。
 
 分流时先判断任务主责：
 
 - 产品 Team 决定“做什么、为什么、给谁用”。
 - 项目管理 Team 决定“什么时候做、谁先做、如何推进、变更怎么控、风险怎么暴露”。
+- 能力教练只改进 Skill 工作方式；发现交付风险时交给 `$mmw-wei-zheng-risk-auditor`，发现专业结论问题时交给对应 Team Lead。
 - 任务涉及实现细节时，明确交给后端、前端、测试或运维 Team 的 Lead。
 
 ## 事实源

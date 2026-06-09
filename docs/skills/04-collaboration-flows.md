@@ -75,3 +75,16 @@
 5. `$mmw-wei-zheng-risk-auditor` 做复盘和风险审计。
 
 合格输出：发布前有门禁，发布后有证据，失败时有回滚路径。
+
+## Skill 输出到能力改进
+
+适用场景：某个 `mmw-*` Skill 反复凭记忆、不会追问、职责越界、交接不可执行、验证缺失或输出格式不合格。
+
+1. `$mmw-wang-yangming-skill-coach` 读取被评估 Skill、本次对话、产物证据和质量规则。
+2. 按事实源不足、追问不足、职责越界、交接不可执行、验证缺失、输出格式不合格或规则漂移归因。
+3. 如果只是本次输出问题，给立即纠偏建议。
+4. 如果是 Skill 文案问题，建议更新对应 `SKILL.md` 或 `agents/openai.yaml`。
+5. 如果是共用交互规则问题，建议更新 `docs/00-ai-context/mmw-shared-rules.md`。
+6. 如果已经影响交付、上线或客户承诺，交给 `$mmw-wei-zheng-risk-auditor` 做风险审计。
+
+合格输出：问题有证据，改进有落点，不替目标 Skill 做专业结论。

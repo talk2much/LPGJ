@@ -15,6 +15,7 @@ Skill 是角色化工作流入口，不是事实源。事实源仍然是仓库�
 | 写页面、按钮、状态、错误文案   | `$mmw-li-qingzhao-copywriter`       | `$mmw-wang-xizhi-ui-system-engineer`、`$mmw-cai-lun-miniapp-engineer`                         |
 | 做国际化、语言包、locale 接入  | `$mmw-lu-ban-frontend-lead`         | `$mmw-li-qingzhao-copywriter`、`$mmw-wang-xizhi-ui-system-engineer`、`$mmw-bao-zheng-qa-lead` |
 | 拆项目计划、里程碑、风险       | `$mmw-shang-yang-project-lead`      | `$mmw-fan-li-roadmap-planner`、`$mmw-wei-zheng-risk-auditor`                                  |
+| 改进角色毛病、Skill 工作方式   | `$mmw-wang-yangming-skill-coach`    | `$mmw-shang-yang-project-lead`、`$mmw-wei-zheng-risk-auditor`                                 |
 | 设计后端模型、接口、权限、状态 | `$mmw-zhuge-liang-backend-lead`     | `$mmw-liu-hui-database-architect`、`$mmw-shen-kuo-api-engineer`                               |
 | 实现页面、组件、小程序能力     | `$mmw-lu-ban-frontend-lead`         | `$mmw-wang-xizhi-ui-system-engineer`、`$mmw-cai-lun-miniapp-engineer`                         |
 | 做验收计划、回归、证据报告     | `$mmw-bao-zheng-qa-lead`            | `$mmw-di-renjie-acceptance-planner`、`$mmw-sima-qian-evidence-archivist`                      |
@@ -40,6 +41,7 @@ Skill 是角色化工作流入口，不是事实源。事实源仍然是仓库�
 - 正式交接时，可以给目标、上下文、约束、期望产物和验收口径；不完整时由 Skill 追问补齐。
 - 输出必须能交给下一个人或下一个 Skill 使用。
 - 不要让 Skill 凭印象回答“当前系统是否支持”；必须查文档、契约和代码。
+- 发现某个 Skill 反复凭记忆、不会追问、职责越界、交接不可执行或验证缺失时，交给 `$mmw-wang-yangming-skill-coach` 做能力诊断和改进建议。
 - 设计、原型、组件开发统一走产品 Team + 前端 Team。
 - 后端 Team 实现型任务默认 TDD；交接和输出必须按 `docs/standards/16-backend-testing-standard.md` 选择 16-x 子规范，并包含测试层级、文件位置、失败/成功路径和最小验证命令。
 - 前端 Team 实现型任务严格 TDD；交接和输出必须按 `docs/standards/15-frontend-testing-standard.md` 选择 15-x 子规范，并包含测试层级、文件位置、失败/成功路径和最小验证命令。
