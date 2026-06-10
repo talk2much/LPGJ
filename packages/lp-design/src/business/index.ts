@@ -8,6 +8,12 @@ export {
   type AuditDecision,
   type AuditDecisionDialogProps,
 } from './audit-decision-dialog'
+export { ChartFrame, type ChartFrameProps } from './chart-frame'
+export {
+  EChartsChart,
+  type EChartsChartProps,
+  type EChartsRenderer,
+} from './echarts-chart'
 export { EntityTableShell, type EntityTableShellProps } from './entity-table-shell'
 export { FunnelInsight, type FunnelInsightProps, type FunnelInsightStep } from './funnel-insight'
 export { MetricStrip, type MetricStripItem, type MetricStripProps } from './metric-strip'

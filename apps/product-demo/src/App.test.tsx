@@ -64,6 +64,23 @@ describe('Product Demo merchant workspace prototype', () => {
     }
   })
 
+  it('shows merchant overview and analytics charts from local demo fixtures', async () => {
+    const user = userEvent.setup()
+    renderProductDemo(<App />)
+
+    await user.click(screen.getByRole('button', { name: '进入商家工作台' }))
+
+    expect(screen.getByRole('group', { name: '7 天经营趋势' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: '商家工作台 7 天经营趋势图' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: '经营分析' }))
+
+    expect(screen.getByRole('group', { name: '二销转化漏斗图' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: '二销转化漏斗图' })).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'ROI 与二销收入趋势' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'ROI 与二销收入趋势图' })).toBeInTheDocument()
+  })
+
   it('keeps order detail interactions local: candidate shortage, upload retry, and production launch', async () => {
     const user = userEvent.setup()
     renderProductDemo(<App />)
@@ -104,6 +121,17 @@ describe('Product Demo platform web management prototype', () => {
       await user.click(screen.getByRole('button', { name: navLabel }))
       expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument()
     }
+  })
+
+  it('shows platform operations dashboard chart without removing task actions', async () => {
+    const user = userEvent.setup()
+    renderProductDemo(<App />)
+
+    await user.click(screen.getByRole('button', { name: '进入平台 Web 管理' }))
+
+    expect(screen.getByRole('group', { name: '平台运营趋势' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: '平台 GMV、活跃商户和积压任务趋势图' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /华东修图任务积压 18 单/ })).toBeInTheDocument()
   })
 
   it('requires a rejection reason before updating a withdrawal audit locally', async () => {

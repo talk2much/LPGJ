@@ -8,6 +8,8 @@ import { ErrorState } from '../base/error-state'
 import { I18nProvider } from '../i18n'
 import { AlbumSummaryPanel } from './album-summary-panel'
 import { AuditDecisionDialog } from './audit-decision-dialog'
+import { ChartFrame } from './chart-frame'
+import { EChartsChart } from './echarts-chart'
 import { EntityTableShell } from './entity-table-shell'
 import { FunnelInsight } from './funnel-insight'
 import { MetricStrip } from './metric-strip'
@@ -422,5 +424,44 @@ describe('business components', () => {
     expect(screen.getByLabelText('Rejection reason')).toBeVisible()
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeVisible()
     expect(screen.getByRole('button', { name: 'Submit audit result' })).toBeVisible()
+  })
+
+  it('renders chart frame states and accessible chart surface', () => {
+    const onReady = vi.fn()
+
+    render(
+      <>
+        <ChartFrame description="近 7 天成交金额走势" timeRange="最近 7 天" title="7 天经营趋势">
+          <EChartsChart
+            description="展示每日成交金额"
+            label="7 天经营趋势图"
+            onChartReady={onReady}
+            option={{
+              series: [{ data: [42, 51, 48], type: 'bar' }],
+              xAxis: { data: ['D1', 'D2', 'D3'], type: 'category' },
+              yAxis: { type: 'value' },
+            }}
+          />
+        </ChartFrame>
+        <ChartFrame empty title="空图表" />
+        <ChartFrame error="趋势数据加载失败" title="错误图表" />
+        <ChartFrame insufficientData title="数据不足图表" />
+        <ChartFrame loading title="加载中图表" />
+      </>,
+    )
+
+    expect(screen.getByRole('group', { name: '7 天经营趋势' })).toHaveAccessibleDescription(
+      '近 7 天成交金额走势',
+    )
+    expect(screen.getByText('最近 7 天')).toBeVisible()
+    expect(screen.getByRole('img', { name: '7 天经营趋势图' })).toHaveAttribute(
+      'aria-description',
+      '展示每日成交金额',
+    )
+    expect(screen.getByRole('heading', { name: '暂无图表数据' })).toBeVisible()
+    expect(screen.getByRole('alert')).toHaveTextContent('趋势数据加载失败')
+    expect(screen.getByText('当前数据不足以形成趋势或对比')).toBeVisible()
+    expect(screen.getByText('图表加载中')).toBeVisible()
+    expect(onReady).toHaveBeenCalledTimes(1)
   })
 })

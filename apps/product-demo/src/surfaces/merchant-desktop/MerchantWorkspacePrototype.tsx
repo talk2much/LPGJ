@@ -8,6 +8,8 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  ChartFrame,
+  EChartsChart,
   EntityTableShell,
   FixedActionBar,
   FunnelInsight,
@@ -28,6 +30,11 @@ import {
 } from '@lpgj/lp-design'
 
 import type { DemoAction, MerchantWorkspaceState } from '../../demo-runtime/types'
+import {
+  merchantAddOnFunnelOption,
+  merchantOverviewTrendOption,
+  merchantRoiRevenueTrendOption,
+} from '../../fixtures/chart-fixtures'
 
 type MerchantViewKey =
   | 'overview'
@@ -190,14 +197,17 @@ function MerchantOverview({
   return (
     <AnalyticsPageTemplate
       charts={
-        <div className="grid h-44 grid-cols-7 items-end gap-2">
-          {[46, 64, 58, 72, 68, 82, 91].map((height, index) => (
-            <div className="flex h-full flex-col justify-end gap-2" key={height}>
-              <div className="rounded-t-md bg-primary/70" style={{ height: `${height}%` }} />
-              <span className="text-center text-xs text-muted-foreground">D{index + 1}</span>
-            </div>
-          ))}
-        </div>
+        <ChartFrame
+          description="以本地演示数据展示最近 7 天门店成交金额，辅助判断经营趋势。"
+          timeRange="最近 7 天"
+          title="7 天经营趋势"
+        >
+          <EChartsChart
+            description="柱状图展示 D1 到 D7 每日成交金额。"
+            label="商家工作台 7 天经营趋势图"
+            option={merchantOverviewTrendOption}
+          />
+        </ChartFrame>
       }
       description="门店经营、生产待办、二销表现和通知统一汇总。"
       details={
@@ -535,16 +545,46 @@ function MerchantAnalytics({ state }: { state: MerchantWorkspaceState }) {
   return (
     <AnalyticsPageTemplate
       charts={
-        <PhotoAssetGrid
-          assets={state.photos.map((photo) => ({
-            assetTypeLabel: photo.name,
-            id: photo.id,
-            meta: `热度 ${photo.heat}`,
-            statusLabel: photo.statusLabel,
-            thumbnailAlt: `${photo.name} 热力`,
-            thumbnailSrc: photo.thumbnailSrc,
-          }))}
-        />
+        <div className="grid gap-4 xl:grid-cols-2">
+          <ChartFrame
+            description="从相册访问到加购、成交的本地演示漏斗。"
+            timeRange="最近 7 天"
+            title="二销转化漏斗图"
+          >
+            <EChartsChart
+              description="漏斗图展示相册访问、加购转化和二销成交。"
+              label="二销转化漏斗图"
+              option={merchantAddOnFunnelOption}
+            />
+          </ChartFrame>
+          <ChartFrame
+            description="对比二销收入与 ROI 变化，辅助复盘套餐和素材策略。"
+            timeRange="最近 7 天"
+            title="ROI 与二销收入趋势"
+          >
+            <EChartsChart
+              description="折线图展示二销收入与 ROI 的 7 天变化。"
+              label="ROI 与二销收入趋势图"
+              option={merchantRoiRevenueTrendOption}
+            />
+          </ChartFrame>
+          <ChartFrame
+            className="xl:col-span-2"
+            description="照片热力仍使用设计系统照片网格展示，不下沉为图表组件业务逻辑。"
+            title="照片热力墙"
+          >
+            <PhotoAssetGrid
+              assets={state.photos.map((photo) => ({
+                assetTypeLabel: photo.name,
+                id: photo.id,
+                meta: `热度 ${photo.heat}`,
+                statusLabel: photo.statusLabel,
+                thumbnailAlt: `${photo.name} 热力`,
+                thumbnailSrc: photo.thumbnailSrc,
+              }))}
+            />
+          </ChartFrame>
+        </div>
       }
       description="二销漏斗、ROI、照片热力和相册排行辅助商家复盘。"
       details={

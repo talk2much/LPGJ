@@ -9,12 +9,14 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  ChartFrame,
   Drawer,
   DrawerContent,
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
+  EChartsChart,
   EntityTableShell,
   ListPageTemplate,
   MetricStrip,
@@ -30,6 +32,7 @@ import {
 } from '@lpgj/lp-design'
 
 import type { DemoAction, PlatformManagementState } from '../../demo-runtime/types'
+import { platformOperationsTrendOption } from '../../fixtures/chart-fixtures'
 
 type PlatformViewKey =
   | 'operations'
@@ -174,36 +177,49 @@ function OperationsDashboard({
   return (
     <AnalyticsPageTemplate
       charts={
-        <EntityTableShell
-          table={
-            <div className="grid gap-3">
-              <button
-                className="rounded-md border p-4 text-left hover:bg-muted/50"
-                onClick={() => navigate('/platform/task-scheduling')}
-                type="button"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-medium">华东修图任务积压 18 单</span>
-                  <StatusBadge label="需调度" tone="warning" />
-                </div>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  当前专家：{state.activeTaskExpert}；点击进入任务调度台。
-                </p>
-              </button>
-              <button
-                className="rounded-md border p-4 text-left hover:bg-muted/50"
-                onClick={() => navigate('/platform/financial-audit')}
-                type="button"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-medium">提现审核等待 2 笔</span>
-                  <StatusBadge label="待审核" tone="info" />
-                </div>
-              </button>
-            </div>
-          }
-          title="积压任务"
-        />
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.65fr)]">
+          <ChartFrame
+            description="展示 GMV、活跃商户和积压任务的本地演示趋势。"
+            timeRange="最近 7 天"
+            title="平台运营趋势"
+          >
+            <EChartsChart
+              description="组合图展示平台 GMV、活跃商户和积压任务趋势。"
+              label="平台 GMV、活跃商户和积压任务趋势图"
+              option={platformOperationsTrendOption}
+            />
+          </ChartFrame>
+          <EntityTableShell
+            table={
+              <div className="grid gap-3">
+                <button
+                  className="rounded-md border p-4 text-left hover:bg-muted/50"
+                  onClick={() => navigate('/platform/task-scheduling')}
+                  type="button"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-medium">华东修图任务积压 18 单</span>
+                    <StatusBadge label="需调度" tone="warning" />
+                  </div>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    当前专家：{state.activeTaskExpert}；点击进入任务调度台。
+                  </p>
+                </button>
+                <button
+                  className="rounded-md border p-4 text-left hover:bg-muted/50"
+                  onClick={() => navigate('/platform/financial-audit')}
+                  type="button"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-medium">提现审核等待 2 笔</span>
+                    <StatusBadge label="待审核" tone="info" />
+                  </div>
+                </button>
+              </div>
+            }
+            title="积压任务"
+          />
+        </div>
       }
       description="平台 GMV、活跃商户、专家产能、积压任务和异常告警集中监控。"
       insights={
