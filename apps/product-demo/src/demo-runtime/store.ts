@@ -5,6 +5,230 @@ const cloneInitialState = (): DemoState => structuredClone(initialDemoState)
 
 function demoReducer(state: DemoState, action: DemoAction): DemoState {
   switch (action.type) {
+    case 'back-to-expert-hall':
+      return {
+        ...state,
+        expert: {
+          ...state.expert,
+          activeTaskId: undefined,
+        },
+      }
+
+    case 'claim-expert-task':
+      return {
+        ...state,
+        expert: {
+          ...state.expert,
+          activeTaskId: action.taskId,
+          tasks: state.expert.tasks.map((task) =>
+            task.id === action.taskId ? { ...task, status: '处理中' as const } : task,
+          ),
+        },
+      }
+
+    case 'select-expert-task':
+      return {
+        ...state,
+        expert: {
+          ...state.expert,
+          activeTaskId: action.taskId,
+        },
+      }
+
+    case 'submit-expert-task':
+      return {
+        ...state,
+        expert: {
+          activeTaskId: undefined,
+          tasks: state.expert.tasks.map((task) =>
+            task.id === action.taskId ? { ...task, status: '已完成' as const } : task,
+          ),
+        },
+      }
+
+    case 'update-expert-instruction':
+      return {
+        ...state,
+        expert: {
+          ...state.expert,
+          tasks: state.expert.tasks.map((task) =>
+            task.id === action.taskId ? { ...task, instruction: action.instruction } : task,
+          ),
+        },
+      }
+
+    case 'toggle-expert-selection':
+      return {
+        ...state,
+        expert: {
+          ...state.expert,
+          tasks: state.expert.tasks.map((task) => {
+            if (task.id !== action.taskId) return task
+            const selected = task.selectedExpertIds.includes(action.expertId)
+              ? task.selectedExpertIds.filter((id) => id !== action.expertId)
+              : task.selectedExpertIds.length < 3
+                ? [...task.selectedExpertIds, action.expertId]
+                : task.selectedExpertIds
+            return { ...task, selectedExpertIds: selected }
+          }),
+        },
+      }
+
+    case 'expert-start-processing':
+      return {
+        ...state,
+        expert: {
+          ...state.expert,
+          tasks: state.expert.tasks.map((task) =>
+            task.id === action.taskId ? { ...task, taskPhase: 'suggestion-generation' as const } : task,
+          ),
+        },
+      }
+
+    case 'expert-toggle-suggestion':
+      return {
+        ...state,
+        expert: {
+          ...state.expert,
+          tasks: state.expert.tasks.map((task) => {
+            if (task.id !== action.taskId) return task
+            const selected = task.selectedSuggestionIds.includes(action.suggestionId)
+              ? task.selectedSuggestionIds.filter((id) => id !== action.suggestionId)
+              : [...task.selectedSuggestionIds, action.suggestionId]
+            return { ...task, selectedSuggestionIds: selected }
+          }),
+        },
+      }
+
+    case 'expert-start-retouch': {
+      const newVersion = (task: typeof state.expert.tasks[number]) => {
+        // Truncate redo tail if user had undone before starting new round
+        const truncated = task.versionHistory.slice(0, task.currentVersion + 1)
+        const next = truncated.length
+        return {
+          ...task,
+          currentVersion: next,
+          taskPhase: 'result-viewing' as const,
+          viewMode: 'retouched' as const,
+          versionHistory: [
+            ...truncated,
+            {
+              label: `第${next}轮精修`,
+              version: next,
+              customInstruction: task.instruction || undefined,
+              selectedExpertIds: task.selectedExpertIds.length > 0 ? [...task.selectedExpertIds] : undefined,
+              selectedSuggestionIds: task.selectedSuggestionIds.length > 0 ? [...task.selectedSuggestionIds] : undefined,
+            },
+          ],
+        }
+      }
+      return {
+        ...state,
+        expert: {
+          ...state.expert,
+          tasks: state.expert.tasks.map((task) =>
+            task.id === action.taskId ? newVersion(task) : task,
+          ),
+        },
+      }
+    }
+
+    case 'expert-deliver':
+      return {
+        ...state,
+        expert: {
+          activeTaskId: undefined,
+          tasks: state.expert.tasks.map((task) =>
+            task.id === action.taskId
+              ? {
+                  ...task,
+                  status: '已完成' as const,
+                  taskPhase: 'result-viewing' as const,
+                  versionHistory: task.versionHistory.map((v, i) =>
+                    i === task.versionHistory.length - 1
+                      ? { ...v, label: `${v.label}（定稿）` }
+                      : v,
+                  ),
+                }
+              : task,
+          ),
+        },
+      }
+
+    case 'expert-full-reset':
+      return {
+        ...state,
+        expert: {
+          ...state.expert,
+          tasks: state.expert.tasks.map((task) => {
+            if (task.id !== action.taskId) return task
+            return {
+              ...task,
+              currentVersion: 0,
+              selectedExpertIds: [],
+              selectedSuggestionIds: [],
+              taskPhase: 'scene-expert-selection' as const,
+              versionHistory: [{ label: '原始图', version: 0 }],
+              viewMode: 'original' as const,
+            }
+          }),
+        },
+      }
+
+    case 'expert-retouch-again':
+      return {
+        ...state,
+        expert: {
+          ...state.expert,
+          tasks: state.expert.tasks.map((task) => {
+            if (task.id !== action.taskId) return task
+            return {
+              ...task,
+              selectedExpertIds: [],
+              selectedSuggestionIds: [],
+              taskPhase: 'scene-expert-selection' as const,
+            }
+          }),
+        },
+      }
+
+    case 'expert-undo':
+      return {
+        ...state,
+        expert: {
+          ...state.expert,
+          tasks: state.expert.tasks.map((task) => {
+            if (task.id !== action.taskId) return task
+            const prev = Math.max(0, task.currentVersion - 1)
+            return { ...task, currentVersion: prev }
+          }),
+        },
+      }
+
+    case 'expert-redo':
+      return {
+        ...state,
+        expert: {
+          ...state.expert,
+          tasks: state.expert.tasks.map((task) => {
+            if (task.id !== action.taskId) return task
+            const next = Math.min(task.versionHistory.length - 1, task.currentVersion + 1)
+            return { ...task, currentVersion: next }
+          }),
+        },
+      }
+
+    case 'set-expert-view-mode':
+      return {
+        ...state,
+        expert: {
+          ...state.expert,
+          tasks: state.expert.tasks.map((task) =>
+            task.id === action.taskId ? { ...task, viewMode: action.viewMode } : task,
+          ),
+        },
+      }
+
     case 'approve-withdrawal':
       return {
         ...state,

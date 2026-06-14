@@ -1,4 +1,5 @@
 import type { DemoAction, DemoState } from './demo-runtime/types'
+import { ExpertWorkspacePrototype } from './surfaces/expert-workbench/ExpertWorkspacePrototype'
 import { MerchantWorkspacePrototype } from './surfaces/merchant-desktop/MerchantWorkspacePrototype'
 import { DemoOverview } from './surfaces/overview/DemoOverview'
 import { PlatformAdminPrototype } from './surfaces/platform-admin/PlatformAdminPrototype'
@@ -11,6 +12,17 @@ type ProductDemoRoutesProps = {
 }
 
 function ProductDemoRoutes({ dispatch, navigate, path, state }: ProductDemoRoutesProps) {
+  if (path.startsWith('/expert')) {
+    return (
+      <ExpertWorkspacePrototype
+        dispatch={dispatch}
+        navigate={navigate}
+        path={path}
+        state={state.expert}
+      />
+    )
+  }
+
   if (path.startsWith('/merchant')) {
     return (
       <MerchantWorkspacePrototype
